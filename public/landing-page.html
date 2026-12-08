@@ -1,0 +1,805 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nafira Trans — Sewa Bus Pariwisata Yogyakarta</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#F26522',
+        'brand-orange-hover': '#D95314',
+        'charcoal': '#141210',
+        'charcoal-elevated': '#1E1B18',
+        'charcoal-text': '#1A1A1A',
+        'muted-slate': '#5A5A5A',
+        'soft-gray': '#F6F7F9',
+        'pure-white': '#FFFFFF',
+        'emerald-bg': '#ECFDF5',
+        'emerald-text': '#047857',
+        'status-blue-bg': '#EFF6FF',
+        'status-blue-text': '#1D4ED8',
+        'status-amber-bg': '#FEF3C7',
+        'status-amber-text': '#92400E',
+        'whatsapp': '#15803D',
+        'light-primary': '#A63B00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F26522',
+        'light-on-primary-container': '#4F1800',
+        'light-secondary': '#924A2C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCE',
+        'light-on-secondary-container': '#581E03',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1A1A1A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F6F7F9',
+        'light-surface-container': '#F3EDE9',
+        'light-surface-container-high': '#EDE7E3',
+        'light-on-surface': '#1A1A1A',
+        'light-on-surface-variant': '#5A5A5A',
+        'light-outline': '#8D7166',
+        'light-outline-variant': '#E5E7EB',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFB599',
+        'dark-on-primary': '#5A1C00',
+        'dark-primary-container': '#F26522',
+        'dark-on-primary-container': '#2A2A2A',
+        'dark-secondary': '#FFB599',
+        'dark-on-secondary': '#581E03',
+        'dark-background': '#141210',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#141210',
+        'dark-surface-container-low': '#1D1B19',
+        'dark-surface-container': '#211F1D',
+        'dark-surface-container-high': '#2C2927',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-variant': '#D6D3D1',
+        'dark-outline': '#A88A7F',
+        'dark-outline-variant': '#373432',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .hero-ambient-glow {
+      background-image: radial-gradient(circle at 75% 32%, rgba(242, 101, 34, 0.16) 0%, rgba(242, 101, 34, 0.05) 38%, rgba(20, 18, 16, 0) 68%);
+    }
+    .banner-ambient-glow {
+      background-image: radial-gradient(circle at 85% 50%, rgba(242, 101, 34, 0.18) 0%, rgba(20, 18, 16, 0) 60%);
+    }
+  </style>
+</head>
+<body class="bg-pure-white text-charcoal-text font-body antialiased selection:bg-brand-orange selection:text-pure-white">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. TOP NAVIGATION & HERO SECTION -->
+    <section id="beranda" class="relative bg-charcoal hero-ambient-glow text-pure-white pb-24 lg:pb-28">
+      <div class="max-w-7xl mx-auto px-page-margin pt-6">
+
+        <!-- Floating Header -->
+        <header class="flex flex-col lg:flex-row items-center justify-between gap-gutter-md mb-12 lg:mb-16">
+          <!-- White Logo Badge -->
+          <a href="#beranda" class="inline-flex items-center gap-gutter-sm bg-pure-white text-charcoal-text px-5 py-2.5 rounded-full shadow-lg shrink-0">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand-orange text-pure-white">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_bus</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-charcoal-text leading-none tracking-tight">NAFIRA TRANS</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tracking-wider mt-1">BUS PARIWISATA YOGYAKARTA</span>
+            </div>
+          </a>
+
+          <!-- Vibrant Orange Pill Navigation Bar -->
+          <nav aria-label="Navigasi Utama" class="w-full lg:w-auto bg-brand-orange rounded-full px-3 py-2 shadow-xl flex flex-wrap items-center justify-center lg:justify-between gap-gutter-xs lg:gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-center gap-gutter-xs lg:gap-gutter-sm px-2">
+              <a href="#beranda" data-design-text-token="label-sm" class="font-label text-label-sm text-pure-white bg-charcoal px-3.5 py-2 rounded-full transition-colors duration-state-change">BERANDA</a>
+              <a href="#armada" data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal hover:bg-pure-white/25 px-3.5 py-2 rounded-full transition-colors duration-state-change">ARMADA</a>
+              <a href="#tentang-kami" data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal hover:bg-pure-white/25 px-3.5 py-2 rounded-full transition-colors duration-state-change">TENTANG KAMI</a>
+              <a href="#kontak" data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal hover:bg-pure-white/25 px-3.5 py-2 rounded-full transition-colors duration-state-change">KONTAK</a>
+              <a href="#cara-pesan" data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal hover:bg-pure-white/25 px-3.5 py-2 rounded-full transition-colors duration-state-change">FAQ</a>
+            </div>
+            <a href="../customer-auth-login/LoginPelanggan.html" class="inline-flex items-center justify-center gap-gutter-xs bg-charcoal text-pure-white border border-pure-white/40 hover:bg-charcoal-elevated px-4 py-2 rounded-full transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wide">Masuk</span>
+            </a>
+            <a href="#unggulan" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-pure-white text-charcoal-text hover:bg-soft-gray px-5 py-2 rounded-full shadow-sm transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wide">PESAN SEKARANG</span>
+            </a>
+          </nav>
+        </header>
+
+        <!-- Hero Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl mb-12">
+          <!-- Left Copy -->
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+            <span class="inline-flex items-center gap-gutter-xs bg-light-primary text-pure-white px-4 py-1.5 rounded-full">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider">SEWA BUS PARIWISATA NYAMAN &amp; TERPERCAYA</span>
+            </span>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile lg:text-display-xl text-pure-white uppercase text-balance">
+              SEWA BUS PARIWISATA
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
+              Nikmati kemudahan pemesanan armada secara langsung melalui website kami dan buat perjalanan wisata Anda makin praktis bersama keluarga maupun instansi.
+            </p>
+          </div>
+
+          <!-- Right Circular Photo Accent -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="relative p-2 rounded-full bg-charcoal-elevated border-4 border-brand-orange shadow-2xl">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvyghuCa9slHrnxm1w2xBuLkBFguIs2PgGb3GHbPCo0D-mEbAliTDSQuRMAFLhUHjNwMr08nZJ0uJ_2k4hvrfEkdVzuB9NL-kn9M625Zn9EAaktgCcGvx4o-4EsGEcEKu2czUZNTBBMKy44tX_z3ukHmb_sut1cmx6YuAITykLlXQhdnceTDJ_wwobvcY_IvbGGiXZH-j16AdOH14M3aJw1t44m-tjKbtIWA1KRFioIYlSfHsQz_lEV3QJnA" alt="Bus Pariwisata Modern Nafira Trans di Yogyakarta" class="w-72 h-72 lg:w-80 lg:h-80 object-cover rounded-full">
+            </div>
+          </div>
+        </div>
+
+        <!-- Booking / Availability Search Card -->
+        <form id="availability-form" class="bg-pure-white text-charcoal-text rounded-xl p-6 shadow-2xl border border-light-outline-variant">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-end">
+            <!-- Tanggal Berangkat -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-text uppercase flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">calendar_today</span>
+                <span>TANGGAL BERANGKAT</span>
+              </span>
+              <input type="text" id="tgl-berangkat" value="11/10/2026" class="w-full rounded-md border border-light-outline-variant bg-soft-gray px-4 py-3 font-mono text-mono-md text-charcoal-text tabular-nums focus:border-brand-orange focus:ring-brand-orange">
+            </label>
+
+            <!-- Tanggal Selesai -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-text uppercase flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">calendar_today</span>
+                <span>TANGGAL SELESAI</span>
+              </span>
+              <input type="text" id="tgl-selesai" value="11/15/2026" class="w-full rounded-md border border-light-outline-variant bg-soft-gray px-4 py-3 font-mono text-mono-md text-charcoal-text tabular-nums focus:border-brand-orange focus:ring-brand-orange">
+            </label>
+
+            <!-- Jenis Armada -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-text uppercase flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">directions_bus</span>
+                <span>JENIS ARMADA</span>
+              </span>
+              <select id="jenis-armada" class="w-full rounded-md border border-light-outline-variant bg-soft-gray px-4 py-3 font-body text-body-md text-charcoal-text focus:border-brand-orange focus:ring-brand-orange">
+                <option value="all">Semua Jenis Bus</option>
+                <option value="big-luxury">Big Bus Legrest (32 Kursi)</option>
+                <option value="big-exec">Big Bus Executive (50–59 Kursi)</option>
+                <option value="medium">Medium Bus (35 Kursi)</option>
+                <option value="elf">Elf Long (19 Kursi)</option>
+              </select>
+            </label>
+
+            <!-- Submit CTA -->
+            <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary hover:bg-brand-orange-hover text-pure-white px-6 py-3.5 rounded-full shadow-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Cek Ketersediaan</span>
+            </button>
+          </div>
+          <p id="availability-feedback" class="hidden mt-4 text-body-md text-emerald-text font-label bg-emerald-bg px-4 py-2 rounded-md"></p>
+        </form>
+
+      </div>
+    </section>
+
+    <!-- Overlapping 4 Highlight Feature Strip -->
+    <div class="relative z-10 -mt-14 max-w-7xl w-full mx-auto px-page-margin">
+      <div class="bg-brand-orange text-charcoal rounded-2xl shadow-2xl px-6 py-7 lg:px-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg divide-y sm:divide-y-0 lg:divide-x divide-charcoal/15">
+          <!-- Item 1 -->
+          <div class="flex items-center gap-gutter-md lg:pr-4 pt-2 sm:pt-0">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-charcoal text-pure-white shrink-0">
+              <span class="material-symbols-outlined text-headline-md text-pure-white" aria-hidden="true">directions_bus</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-charcoal">6 Unit Armada</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-charcoal">4 Big Bus, Medium &amp; Elf</span>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="flex items-center gap-gutter-md lg:px-4 pt-4 sm:pt-0">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-charcoal text-pure-white shrink-0">
+              <span class="material-symbols-outlined text-headline-md text-pure-white" aria-hidden="true">qr_code_2</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-charcoal">Midtrans Snap</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-charcoal">VA, QRIS, E-Wallet Otomatis</span>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="flex items-center gap-gutter-md lg:px-4 pt-4 sm:pt-0">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-charcoal text-pure-white shrink-0">
+              <span class="material-symbols-outlined text-headline-md text-pure-white" aria-hidden="true">receipt_long</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-charcoal">Invoice PDF Gmail</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-charcoal">Kirim Otomatis Tanpa Manual</span>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="flex items-center gap-gutter-md lg:pl-4 pt-4 sm:pt-0">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-charcoal text-pure-white shrink-0">
+              <span class="material-symbols-outlined text-headline-md text-pure-white" aria-hidden="true">gps_fixed</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-charcoal">Panic Button &amp; GPS</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-charcoal">Pantau &amp; Tanggap Darurat</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. FLEET CATALOG SECTION -->
+    <section id="armada" class="bg-pure-white py-section-lg">
+      <div class="max-w-7xl mx-auto px-page-margin">
+        <!-- Section Header -->
+        <div class="flex flex-col items-start gap-gutter-sm mb-12 max-w-2xl">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase tracking-widest">PILIHAN TERBAIK</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-charcoal-text text-balance">
+            Katalog Bus Nafira Trans
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-muted-slate text-pretty">
+            Armada terawat berkala, mesin tangguh, fasilitas hiburan lengkap, serta didukung pengemudi berpengalaman
+          </p>
+        </div>
+
+        <!-- 2x2 Grid of Fleet Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch">
+
+          <!-- Fleet Card 1 -->
+          <article data-fleet="big-luxury" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="fleet-card bg-pure-white rounded-xl border border-light-outline-variant shadow-sm hover:shadow-md transition-shadow duration-surface-enter overflow-hidden flex flex-col justify-between h-full">
+            <div>
+              <div class="relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLEG6UdsfWWGnEGsTKHnoehYXwFOLLwTqfv8lnC5zVu6d_2I0MvhkupnvUNha4VAo8q8ae4c8fdbpzzXKLjEWvWbq-rq4mHaYP48Nn-l9zIKxMsqW1A1-VCNz0n7cL96tosnNG4Pg9IV4S_QOxFb_KxzRledvax8C-7BYQ68P5MgVttDqEZVXoMpfyt-xz3w1BhsY_kORVd-f1LNXGZkSPtHDvXVEVTE_G8WDzgjtrAHLM1kJScwV8" alt="Big Bus Pariwisata Luxury Nafira Trans" class="w-full h-64 object-cover">
+              </div>
+              <div class="p-6 flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-light-primary text-pure-white">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Big Bus Luxury</span>
+                  </span>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-emerald-bg text-emerald-text">
+                    <span class="w-2 h-2 rounded-full bg-emerald-text" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Tersedia</span>
+                  </span>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate">Kapasitas Maksimal</span>
+                  <p data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal-text tabular-nums">32 Kursi (Legrest)</p>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal-text">Big Bus Legrest</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Pilihan ideal untuk studi tur sekolah, kampus, dan wisata jarak jauh</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="px-6 pb-6 pt-2 flex flex-wrap items-center justify-between gap-gutter-sm border-t border-light-outline-variant/60 mt-2">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-charcoal-text tabular-nums">Rp 3.500.000 <span class="font-body text-body-md text-muted-slate">/hari</span></span>
+              <a href="../customer-booking/PemesananArmada.html" class="inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Pesan Sekarang</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Fleet Card 2 -->
+          <article data-fleet="big-exec" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="fleet-card bg-pure-white rounded-xl border border-light-outline-variant shadow-sm hover:shadow-md transition-shadow duration-surface-enter overflow-hidden flex flex-col justify-between h-full">
+            <div>
+              <div class="relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwAAITYyVJ-32oi74xYVHkc3l2zDOS6xX5vw0aSABFlwWdXF6E_EcX8ylKKd4jutWuaM3rmL9Sh4XqjPvz1nncw3d8_uFeP-wBKZ1uxiDa1nIPM02gUEdzLVcsvOAB-nsjK8f2IA1Fge0VRqpld-tmOCx8PnSaDi6q9IXXRtTdwV4yLo9KE_pGjx0_BrdqYt8kVJ8X6miNWc7yG7y3_Wti7DMEz3jU7FBIZKXC3X00_2nSZN6xF-jEOjhl" alt="Big Bus Executive SHD Nafira Trans" class="w-full h-64 object-cover">
+              </div>
+              <div class="p-6 flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-light-primary text-pure-white">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Big Bus Executive</span>
+                  </span>
+                  <span role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-emerald-bg text-emerald-text">
+                    <span class="w-2 h-2 rounded-full bg-emerald-text" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Tersedia</span>
+                  </span>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate">Kapasitas Maksimal</span>
+                  <p data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal-text tabular-nums">50 / 59 Kursi</p>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal-text">Big Bus Executive SHD</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Kenyamanan ekstra untuk rombongan besar instansi dan wisata luar kota</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="px-6 pb-6 pt-2 flex flex-wrap items-center justify-between gap-gutter-sm border-t border-light-outline-variant/60 mt-2">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-charcoal-text tabular-nums">Rp 3.900.000 <span class="font-body text-body-md text-muted-slate">/hari</span></span>
+              <a href="../customer-booking/PemesananArmada.html" class="inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Pesan Sekarang</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Fleet Card 3 -->
+          <article data-fleet="medium" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="fleet-card bg-pure-white rounded-xl border border-light-outline-variant shadow-sm hover:shadow-md transition-shadow duration-surface-enter overflow-hidden flex flex-col justify-between h-full">
+            <div>
+              <div class="relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlvqZHX5iyo1Ud3ykRPYw87IVS526d5E3ukeVt2r-N4SpfX0UWYbV6XEjskCbXCBVckuosuj1EmLnr7kzj8djvlIXnyaWxtz3JPks96p5lSXuhoVC6gBnFmzik44tPKrhVmZ8l-LprMj8TDV0r9SLu38smXJ2E-VlTWPcBWiGvj0ajT93rnRYLXKa6qt65BVknUV9VH1AfgUDXlMNCwTFRDOK2KjvfOMOiTE_dXCVYtlh5uN3qS4mWOaeD" alt="Medium Bus Pariwisata Nafira Trans" class="w-full h-64 object-cover">
+              </div>
+              <div class="p-6 flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-light-primary text-pure-white">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Medium Bus</span>
+                  </span>
+                  <span role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-emerald-bg text-emerald-text">
+                    <span class="w-2 h-2 rounded-full bg-emerald-text" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Tersedia</span>
+                  </span>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate">Kapasitas Maksimal</span>
+                  <p data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal-text tabular-nums">35 Kursi</p>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal-text">Medium Bus Pariwisata</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Lincah dan nyaman untuk wisata alam maupun rombongan keluarga</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="px-6 pb-6 pt-2 flex flex-wrap items-center justify-between gap-gutter-sm border-t border-light-outline-variant/60 mt-2">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-charcoal-text tabular-nums">Rp 2.400.000 <span class="font-body text-body-md text-muted-slate">/hari</span></span>
+              <a href="../customer-booking/PemesananArmada.html" class="inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Pesan Sekarang</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Fleet Card 4 -->
+          <article data-fleet="elf" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="fleet-card bg-pure-white rounded-xl border border-light-outline-variant shadow-sm hover:shadow-md transition-shadow duration-surface-enter overflow-hidden flex flex-col justify-between h-full">
+            <div>
+              <div class="relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8Emyi_1xkIpVVVkQZEzs4mFhBwV7_z153QEHSGJZ8tHF37nu-ans-QPLjK-DYIO4N2OoPc3af55PYOJvgyptA3e-Jx8-d1n4t3vFcw-O7vG7x0dNucPDgwxc60bn_TvNKC9AETZjKI6UsACepVkeRKi0GRgTBnanr_bhoujkR2H2l-qEzn7lMsQRjDuzbLSMaRn_tsZgokpfGooUGfLbiQT4zyp54P7cGMrGnUlj4OHLpNXGqTm0YkN61Axk" alt="Elf Long Pariwisata Nafira Trans" class="w-full h-64 object-cover">
+              </div>
+              <div class="p-6 flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-light-primary text-pure-white">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Elf Long</span>
+                  </span>
+                  <span role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-emerald-bg text-emerald-text">
+                    <span class="w-2 h-2 rounded-full bg-emerald-text" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Tersedia</span>
+                  </span>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate">Kapasitas Maksimal</span>
+                  <p data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal-text tabular-nums">19 Kursi</p>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal-text">Isuzu Elf Long</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Kabin lega dan praktis untuk liburan keluarga kecil atau perjalanan dinas</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="px-6 pb-6 pt-2 flex flex-wrap items-center justify-between gap-gutter-sm border-t border-light-outline-variant/60 mt-2">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-charcoal-text tabular-nums">Rp 1.450.000 <span class="font-body text-body-md text-muted-slate">/hari</span></span>
+              <a href="../customer-booking/PemesananArmada.html" class="inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Pesan Sekarang</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT US SECTION -->
+    <section id="tentang-kami" class="bg-soft-gray py-section-lg">
+      <div class="max-w-7xl mx-auto px-page-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
+
+          <!-- Left Side: Overlapping 2-Photo Collage + Pills -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center px-5 py-2 rounded-full bg-charcoal text-pure-white">
+                <span data-design-text-token="title-md" class="font-title text-title-md">Tentang Kami</span>
+              </span>
+              <button type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Putar video profil Nafira Trans" class="inline-flex items-center gap-gutter-xs pr-4 pl-1.5 py-1.5 rounded-full bg-pure-white border border-light-outline-variant shadow-sm hover:border-brand-orange transition-colors duration-state-change">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-pure-white">
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-text uppercase tracking-wider">PLAY</span>
+              </button>
+            </div>
+
+            <!-- Collage -->
+            <div class="relative pb-12 pr-6">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCKa8rq-XXeua3QeLp-he4I73vlRWkpETGpyQMdd4axpzUJF3Y8YaJEQCVqnm7N0Pz_aZ8zRHm-Xl7XL5NUqjJmQ8NV_RsvwBjapKXGSuEekuHBOaxsb40fP0mvbBh_H06sLx54AuFqnZCeh3K3htYudkPLlh5PaJ3jxgPC_hYww8s9NsiHAUAMrn0UMQW7lros5K4SAtAO2ThmphY4iZqt9UOnvKDXbpRF4QjO0ABRNQ3zdO5MZLK0ALtVg" alt="Interior kabin mewah bus pariwisata Nafira Trans" class="w-11/12 h-80 object-cover rounded-2xl shadow-lg border-4 border-pure-white">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAFJBGsnYt49soZcJOEjeVAMoamtBgPK7qlhfHHzBYlYvwu1WsQF0tbfgdhOGv7_tPA5gvEBDudClclJRwOFTunFicuDqG7HGTReKb28LaJ-oP6YeGeOnKass_ai11gJ3EuuO2XR6vrEwdSbp1j5a3ZUfiIoDIimCdPT1w3GlODcVUx9PHH0NskSMav-3yoL6avpwrDjXhq3_aQien8lf4-Yqjv-Q78FFlsttdkigEmCT7e0HMSxlkp4BIP" alt="Pengemudi profesional Nafira Trans" class="w-56 h-56 object-cover rounded-2xl shadow-2xl border-4 border-pure-white absolute bottom-0 right-0">
+            </div>
+          </div>
+
+          <!-- Right Side: Copy, Stat Cards & CTA -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase tracking-widest">PROFILE &amp; KEUNGGULAN</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-charcoal-text text-balance">
+                Mengenal Lebih Dekat Nafira Trans
+              </h2>
+            </div>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-muted-slate text-pretty">
+              Berdiri sejak tahun 2020, Nafira Trans hadir sebagai penyedia layanan sewa bus pariwisata terpercaya dengan 6 unit armada modern (4 Big Bus, 1 Medium Bus, 1 Elf Long) dan 12 staf berpengalaman. Kami menghadirkan pemesanan online anti double-booking, pembayaran otomatis Midtrans, serta fitur keselamatan Panic Button GPS.
+            </p>
+
+            <!-- Stat Cards -->
+            <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="bg-pure-white rounded-xl p-5 border border-light-outline-variant shadow-sm flex items-center gap-gutter-md">
+                <span class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-light-secondary-container text-light-primary shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">directions_bus</span>
+                </span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal-text tabular-nums">6 Unit Armada</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Big Bus, Medium &amp; Elf Long</span>
+                </div>
+              </div>
+
+              <div class="bg-pure-white rounded-xl p-5 border border-light-outline-variant shadow-sm flex items-center gap-gutter-md">
+                <span class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-light-secondary-container text-light-primary shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">groups</span>
+                </span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal-text tabular-nums">Sejak 2020</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">12 Tim &amp; Pengemudi Andal</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="#kontak" class="inline-flex items-center gap-gutter-sm px-7 py-3.5 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white shadow-md transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Hubungi Kami</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 3-STEP BOOKING PROCESS (Vibrant Orange Full-Width Section) -->
+    <section id="cara-pesan" class="bg-brand-orange py-section-lg">
+      <div class="max-w-7xl mx-auto px-page-margin">
+        <div class="text-center mb-12">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-pure-white text-balance">
+            Cara Pemesanan 3 Langkah
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Step 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-pure-white rounded-xl p-8 shadow-xl flex flex-col items-center text-center gap-gutter-md h-full relative">
+            <div class="w-full flex items-center justify-between">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-pure-white">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">1.</span>
+              </span>
+            </div>
+            <span class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-light-secondary-container text-light-primary">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">event_available</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal-text">1. Pilih Armada &amp; Tanggal</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate text-pretty">
+              Tentukan jenis armada yang sesuai kebutuhan dan pilih jadwal keberangkatan anda
+            </p>
+          </article>
+
+          <!-- Step 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-pure-white rounded-xl p-8 shadow-xl flex flex-col items-center text-center gap-gutter-md h-full relative">
+            <div class="w-full flex items-center justify-between">
+              <span role="status" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-pure-white">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">2.</span>
+              </span>
+            </div>
+            <span class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-light-secondary-container text-light-primary">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">credit_card</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal-text">2. Pembayaran Transparan</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate text-pretty">
+              Lakukan Pembayaran dengan aman, tanpa biaya tersembunyi, dan konfirmasi instan
+            </p>
+          </article>
+
+          <!-- Step 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-pure-white rounded-xl p-8 shadow-xl flex flex-col items-center text-center gap-gutter-md h-full relative">
+            <div class="w-full flex items-center justify-between">
+              <span role="status" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-pure-white">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">3.</span>
+              </span>
+            </div>
+            <span class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-light-secondary-container text-light-primary">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">local_shipping</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal-text">3. Siap Berangkat</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate text-pretty">
+              Armada dan pengemudi siap menjemput Anda tepat waktu dilokasi yang disepakati
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WHATSAPP CONSULTATION BANNER & FEATURED FLEET DETAIL -->
+    <section id="unggulan" class="bg-pure-white py-section-lg">
+      <div class="max-w-5xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+
+        <!-- WhatsApp Consultation Banner -->
+        <div class="bg-charcoal banner-ambient-glow text-pure-white rounded-2xl p-8 md:p-10 shadow-xl flex flex-col items-center text-center gap-gutter-lg border border-dark-outline-variant">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-pure-white max-w-2xl text-balance">
+            Ingin Konsultasi Rute atau Minta Penawaran Khusus?
+          </h2>
+          <a href="#kontak" class="inline-flex items-center justify-center gap-gutter-sm bg-whatsapp hover:bg-emerald-text text-pure-white px-7 py-3.5 rounded-full shadow-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Hubungi Tim Nafira (WhatsApp)</span>
+          </a>
+        </div>
+
+        <!-- Featured Fleet Showcase Card -->
+        <article class="bg-soft-gray rounded-2xl p-8 md:p-10 border border-light-outline-variant shadow-sm flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-light-primary text-pure-white">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Big Bus Luxury</span>
+            </span>
+            <span role="status" class="inline-flex items-center gap-gutter-xs px-4 py-1.5 rounded-full bg-emerald-bg text-emerald-text">
+              <span class="w-2 h-2 rounded-full bg-emerald-text" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Tersedia</span>
+            </span>
+          </div>
+
+          <div class="text-center">
+            <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-charcoal-text">
+              Big Bus Nafira Trans
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg pt-2">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate uppercase">Kapasitas Maksimal</span>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal-text tabular-nums">30 / 40 / 50 / 59 Kursi</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal-text">Big Bus Pariwisata</h4>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Pilihan ideal untuk studi tur sekolah dan acara lainnya</p>
+            </div>
+          </div>
+
+          <!-- 2x2 Facility Pills -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="bg-pure-white rounded-full px-5 py-3 border border-light-outline-variant flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-charcoal-text">AC &amp; Reclining Seat</span>
+            </div>
+            <div class="bg-pure-white rounded-full px-5 py-3 border border-light-outline-variant flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-charcoal-text">LED TV &amp; Karaoke</span>
+            </div>
+            <div class="bg-pure-white rounded-full px-5 py-3 border border-light-outline-variant flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-charcoal-text">Charging Port</span>
+            </div>
+            <div class="bg-pure-white rounded-full px-5 py-3 border border-light-outline-variant flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-charcoal-text">Bagasi Luas</span>
+            </div>
+          </div>
+
+          <div class="pt-6 border-t border-light-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate">Tarif Sewa</span>
+              <div class="flex items-baseline gap-gutter-xs">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal-text tabular-nums">Rp 3.500.000</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">/hari</span>
+              </div>
+            </div>
+            <button type="button" id="btn-book-featured" class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white shadow-md transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Pesan Sekarang</span>
+            </button>
+          </div>
+          <p id="booking-confirm-msg" class="hidden text-body-md text-emerald-text font-label bg-emerald-bg px-4 py-2.5 rounded-md"></p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 6. FOOTER -->
+    <footer id="kontak" class="bg-charcoal text-pure-white pt-16 pb-8 mt-auto">
+      <div class="max-w-7xl mx-auto px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl pb-12 border-b border-dark-outline-variant">
+
+          <!-- Left Column: Brand Summary & White Logo Badge -->
+          <div class="flex flex-col items-start gap-gutter-md">
+            <div class="inline-flex items-center gap-gutter-sm bg-pure-white text-charcoal-text px-4 py-2 rounded-full">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-orange text-pure-white">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_bus</span>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg text-charcoal-text leading-none">NAFIRA TRANS</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tracking-wider">YOGYAKARTA</span>
+              </div>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant max-w-xs text-pretty">
+              Penyedia jasa sewa bus pariwisata terpercaya di Yogyakarta untuk perjalanan keluarga, studi tur sekolah, dan kunjungan instansi.
+            </p>
+          </div>
+
+          <!-- Center Column: Quick Links -->
+          <div class="flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-brand-orange">Quick Links</h3>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li><a href="#beranda" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant hover:text-pure-white transition-colors duration-state-change">Beranda</a></li>
+              <li><a href="#armada" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant hover:text-pure-white transition-colors duration-state-change">Armada</a></li>
+              <li><a href="#tentang-kami" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant hover:text-pure-white transition-colors duration-state-change">Tentang Kami</a></li>
+              <li><a href="#cara-pesan" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant hover:text-pure-white transition-colors duration-state-change">Cara Pemesanan</a></li>
+              <li><a href="#unggulan" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant hover:text-pure-white transition-colors duration-state-change">Big Bus Luxury</a></li>
+            </ul>
+          </div>
+
+          <!-- Right Column: Social Media -->
+          <div class="flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-brand-orange">Social Media</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-balance">
+              Ikuti pembaruan armada dan promo rute wisata terbaru kami.
+            </p>
+            <div class="flex items-center gap-gutter-sm">
+              <a href="#kontak" aria-label="Instagram Nafira Trans" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-charcoal-elevated border border-dark-outline-variant text-pure-white hover:bg-brand-orange hover:border-brand-orange transition-colors duration-state-change">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.95 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8A3.2 3.2 0 1 0 12 15.2 3.2 3.2 0 0 0 12 8.8z"></path></svg>
+              </a>
+              <a href="#kontak" aria-label="Facebook Nafira Trans" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-charcoal-elevated border border-dark-outline-variant text-pure-white hover:bg-brand-orange hover:border-brand-orange transition-colors duration-state-change">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.75l.41-3.2H13.5V8.55c0-.93.26-1.56 1.59-1.56h1.7V4.12A22.7 22.7 0 0 0 14.32 4c-2.45 0-4.12 1.5-4.12 4.24v2.36H7.45v3.2h2.75V22h3.3z"></path></svg>
+              </a>
+              <a href="#kontak" aria-label="LinkedIn Nafira Trans" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-charcoal-elevated border border-dark-outline-variant text-pure-white hover:bg-brand-orange hover:border-brand-orange transition-colors duration-state-change">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5h3.38V8.5zM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92zM20.44 13.02c0-3.16-1.69-4.63-3.94-4.63-1.82 0-2.63 1-3.09 1.7V8.5h-3.37c.04.95 0 11 0 11h3.37v-6.14c0-.33.02-.66.12-.9.26-.66.86-1.34 1.87-1.34 1.32 0 1.85 1 1.85 2.48v5.9h3.39v-6.48z"></path></svg>
+              </a>
+              <a href="#kontak" aria-label="YouTube Nafira Trans" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-charcoal-elevated border border-dark-outline-variant text-pure-white hover:bg-brand-orange hover:border-brand-orange transition-colors duration-state-change">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 0 0 2.42 7.2 28.8 28.8 0 0 0 1.96 12a28.8 28.8 0 0 0 .46 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22.04 12a28.8 28.8 0 0 0-.46-4.81zM9.95 15.02V8.98L15.22 12l-5.27 3.02z"></path></svg>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-dark-on-surface-variant">
+          <p data-design-text-token="body-md" class="font-body text-body-md">© 2026 Nafira Trans Yogyakarta. All rights reserved.</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md">Bus Pariwisata Yogyakarta • Aman, Nyaman, Terpercaya</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('availability-form');
+      var feedback = document.getElementById('availability-feedback');
+      var select = document.getElementById('jenis-armada');
+      var cards = document.querySelectorAll('.fleet-card');
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var tglBerangkat = document.getElementById('tgl-berangkat').value;
+          var tglSelesai = document.getElementById('tgl-selesai').value;
+          var selected = select.value;
+
+          cards.forEach(function (card) {
+            if (selected === 'all' || card.getAttribute('data-fleet') === selected) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+
+          feedback.textContent = 'Armada tersedia untuk jadwal ' + tglBerangkat + ' – ' + tglSelesai + '. Silakan pilih bus di katalog bawah.';
+          feedback.classList.remove('hidden');
+        });
+      }
+
+      var bookBtn = document.getElementById('btn-book-featured');
+      var bookMsg = document.getElementById('booking-confirm-msg');
+      if (bookBtn && bookMsg) {
+        bookBtn.addEventListener('click', function () {
+          bookMsg.textContent = 'Permintaan reservasi Big Bus Nafira Trans dicatat. Tim kami siap membantu konfirmasi jadwal Anda.';
+          bookMsg.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C02 Registrasi Pelanggan — Nafira Trans</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#F26522',
+        'brand-orange-hover': '#D95314',
+        'charcoal': '#141210',
+        'charcoal-elevated': '#1E1B18',
+        'charcoal-text': '#1A1A1A',
+        'muted-slate': '#5A5A5A',
+        'soft-gray': '#F6F7F9',
+        'pure-white': '#FFFFFF',
+        'emerald-bg': '#ECFDF5',
+        'emerald-text': '#047857',
+        'status-blue-bg': '#EFF6FF',
+        'status-blue-text': '#1D4ED8',
+        'status-amber-bg': '#FEF3C7',
+        'status-amber-text': '#92400E',
+        'whatsapp': '#15803D',
+        'light-primary': '#A63B00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F26522',
+        'light-on-primary-container': '#4F1800',
+        'light-secondary': '#924A2C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCE',
+        'light-on-secondary-container': '#581E03',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1A1A1A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F6F7F9',
+        'light-surface-container': '#F3EDE9',
+        'light-surface-container-high': '#EDE7E3',
+        'light-on-surface': '#1A1A1A',
+        'light-on-surface-variant': '#5A5A5A',
+        'light-outline': '#8D7166',
+        'light-outline-variant': '#E5E7EB',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFB599',
+        'dark-on-primary': '#5A1C00',
+        'dark-primary-container': '#F26522',
+        'dark-on-primary-container': '#2A2A2A',
+        'dark-secondary': '#FFB599',
+        'dark-on-secondary': '#581E03',
+        'dark-background': '#141210',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#141210',
+        'dark-surface-container-low': '#1D1B19',
+        'dark-surface-container': '#211F1D',
+        'dark-surface-container-high': '#2C2927',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-variant': '#D6D3D1',
+        'dark-outline': '#A88A7F',
+        'dark-outline-variant': '#373432',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-charcoal text-charcoal-text font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col items-center justify-center p-6 md:p-10 relative overflow-hidden" style="background: radial-gradient(circle at top right, rgba(242,101,34,0.18), transparent 52%), radial-gradient(circle at bottom left, rgba(242,101,34,0.10), transparent 45%), #141210;" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <div class="w-full max-w-5xl flex flex-col gap-gutter-lg relative z-10">
+      <!-- Top Bar: Back Link & Logo -->
+      <header class="flex items-center justify-between gap-gutter-md">
+        <a href="../nafiratrans-landing/NafiraTransLanding.html" class="inline-flex items-center gap-gutter-sm text-dark-on-surface-variant hover:text-pure-white transition-colors duration-state-change font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Kembali ke Beranda</span>
+        </a>
+        <a href="../nafiratrans-landing/NafiraTransLanding.html" class="inline-flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-brand-orange text-pure-white shadow-sm">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_bus</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-pure-white tracking-tight">Nafira Trans</span>
+        </a>
+      </header>
+
+      <!-- Main Split Card -->
+      <main class="w-full bg-pure-white rounded-2xl shadow-2xl border border-light-outline-variant p-3 md:p-4 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Left Photo Panel -->
+        <section class="lg:col-span-6 relative rounded-xl overflow-hidden min-h-[320px] lg:min-h-[620px] flex flex-col justify-between p-6 md:p-8 bg-charcoal-elevated">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwAAITYyVJ-32oi74xYVHkc3l2zDOS6xX5vw0aSABFlwWdXF6E_EcX8ylKKd4jutWuaM3rmL9Sh4XqjPvz1nncw3d8_uFeP-wBKZ1uxiDa1nIPM02gUEdzLVcsvOAB-nsjK8f2IA1Fge0VRqpld-tmOCx8PnSaDi6q9IXXRtTdwV4yLo9KE_pGjx0_BrdqYt8kVJ8X6miNWc7yG7y3_Wti7DMEz3jU7FBIZKXC3X00_2nSZN6xF-jEOjhl" alt="Armada Bus Pariwisata VIP Nafira Trans" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(20,18,16,0.35) 0%, rgba(20,18,16,0.65) 50%, rgba(20,18,16,0.94) 100%);"></div>
+
+          <!-- Top Trust Badge -->
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="inline-flex items-center gap-gutter-sm px-4 py-2 rounded-full bg-charcoal/85 border border-pure-white/15 text-pure-white">
+              <span class="material-symbols-outlined text-brand-orange text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Pemesanan Bus Pariwisata 24/7</span>
+            </span>
+          </div>
+
+          <!-- Bottom Caption -->
+          <div class="relative z-10 flex flex-col gap-gutter-sm max-w-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary uppercase tracking-wider">Reservasi Cepat &amp; Anti Double-Booking</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white text-balance">Mulai Rencanakan Perjalanan Rombongan Anda</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">Daftar gratis untuk cek ketersediaan armada secara real-time, pesan bus pariwisata, dan akses layanan darurat perjalanan.</p>
+          </div>
+        </section>
+
+        <!-- Right Form Panel -->
+        <section class="lg:col-span-6 flex flex-col justify-center p-4 md:p-8 lg:px-10 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal-text">Daftar Akun Baru</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate text-pretty">Buat akun pelanggan Nafira Trans untuk kemudahan reservasi bus pariwisata.</p>
+          </div>
+
+          <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+            <!-- Nama Lengkap -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-text">Nama Lengkap</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-title-md text-muted-slate absolute left-4 pointer-events-none" aria-hidden="true">person</span>
+                <input type="text" placeholder="Contoh: Budi Santoso" class="w-full rounded-md border border-light-outline-variant bg-soft-gray pl-11 pr-4 py-3 font-body text-body-md text-charcoal-text placeholder:text-muted-slate focus:bg-pure-white focus:border-brand-orange focus:ring-brand-orange">
+              </div>
+            </label>
+
+            <!-- Email -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-text">Email</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-title-md text-muted-slate absolute left-4 pointer-events-none" aria-hidden="true">mail</span>
+                <input type="email" placeholder="nama@email.com" class="w-full rounded-md border border-light-outline-variant bg-soft-gray pl-11 pr-4 py-3 font-body text-body-md text-charcoal-text placeholder:text-muted-slate focus:bg-pure-white focus:border-brand-orange focus:ring-brand-orange">
+              </div>
+            </label>
+
+            <!-- Nomor HP / WhatsApp -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-text">Nomor HP / WhatsApp</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-title-md text-muted-slate absolute left-4 pointer-events-none" aria-hidden="true">call</span>
+                <input type="tel" placeholder="0812-3456-7890" class="w-full rounded-md border border-light-outline-variant bg-soft-gray pl-11 pr-4 py-3 font-body text-body-md text-charcoal-text placeholder:text-muted-slate tabular-nums focus:bg-pure-white focus:border-brand-orange focus:ring-brand-orange">
+              </div>
+            </label>
+
+            <!-- Kata Sandi & Konfirmasi Kata Sandi -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="reg-password" data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-text">Kata Sandi</label>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-title-md text-muted-slate absolute left-3.5 pointer-events-none" aria-hidden="true">lock</span>
+                  <input id="reg-password" type="password" placeholder="Min. 8 karakter" class="w-full rounded-md border border-light-outline-variant bg-soft-gray pl-10 pr-10 py-3 font-body text-body-md text-charcoal-text placeholder:text-muted-slate focus:bg-pure-white focus:border-brand-orange focus:ring-brand-orange">
+                  <button type="button" data-toggle-target="reg-password" aria-label="Tampilkan kata sandi" class="absolute right-2.5 p-1 rounded-full text-muted-slate hover:text-charcoal-text transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="reg-password-confirm" data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-text">Konfirmasi Kata Sandi</label>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-title-md text-muted-slate absolute left-3.5 pointer-events-none" aria-hidden="true">lock</span>
+                  <input id="reg-password-confirm" type="password" placeholder="Ulangi kata sandi" class="w-full rounded-md border border-light-outline-variant bg-soft-gray pl-10 pr-10 py-3 font-body text-body-md text-charcoal-text placeholder:text-muted-slate focus:bg-pure-white focus:border-brand-orange focus:ring-brand-orange">
+                  <button type="button" data-toggle-target="reg-password-confirm" aria-label="Tampilkan konfirmasi kata sandi" class="absolute right-2.5 p-1 rounded-full text-muted-slate hover:text-charcoal-text transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Primary CTA -->
+            <a href="../customer-auth-login/LoginPelanggan.html" class="w-full mt-2 inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded-full bg-light-primary hover:bg-brand-orange text-pure-white font-label text-label-lg transition-colors duration-state-change shadow-sm">
+              <span data-design-text-token="label-lg">Daftar Sekarang</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <!-- Divider -->
+            <div class="flex items-center gap-gutter-md my-1" role="separator" aria-label="atau">
+              <div class="flex-1 h-px bg-light-outline-variant"></div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate">atau</span>
+              <div class="flex-1 h-px bg-light-outline-variant"></div>
+            </div>
+
+            <!-- Google OAuth Button -->
+            <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded-full bg-pure-white hover:bg-soft-gray border border-light-outline-variant text-charcoal-text font-label text-label-lg transition-colors duration-state-change">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+                <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.105-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.225 1.18-3.24 0-5.985-2.19-6.965-5.13H1.04v3.14C3.055 21.18 7.215 24 12 24Z"></path>
+                <path fill="#FBBC05" d="M5.035 14.04A7.19 7.19 0 0 1 4.65 12c0-.71.13-1.4.385-2.04V6.82H1.04A11.97 11.97 0 0 0 0 12c0 1.93.46 3.75 1.04 5.18l3.995-3.14Z"></path>
+                <path fill="#EA4335" d="M12 4.75c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.075 1.19 15.3 0 12 0 7.215 0 3.055 2.82 1.04 6.82l3.995 3.14c.98-2.94 3.725-5.21 6.965-5.21Z"></path>
+              </svg>
+              <span data-design-text-token="label-lg">Daftar dengan Google</span>
+            </button>
+          </form>
+
+          <!-- Bottom Login Link -->
+          <div class="pt-4 border-t border-light-outline-variant text-center">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">
+              Sudah punya akun?
+              <a href="../customer-auth-login/LoginPelanggan.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:text-brand-orange-hover hover:underline ml-1">Masuk di sini</a>
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('[data-toggle-target]');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-toggle-target');
+          var input = document.getElementById(targetId);
+          if (!input) return;
+          var isHidden = input.type === 'password';
+          input.type = isHidden ? 'text' : 'password';
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
