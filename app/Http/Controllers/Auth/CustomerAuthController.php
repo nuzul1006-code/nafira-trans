@@ -14,7 +14,7 @@ use Illuminate\View\View;
 class CustomerAuthController extends Controller
 {
     /**
-     * Show the customer login page.
+     * Show the customer login page (C01).
      */
     public function showLogin(): View
     {
@@ -35,7 +35,8 @@ class CustomerAuthController extends Controller
             'password.required' => 'Kata sandi wajib diisi.',
         ]);
 
-        $user = User::where('email', $credentials['email'])->first();
+        $email = mb_strtolower($credentials['email']);
+        $user = User::where('email', $email)->first();
 
         if ($user && ! $user->is_active) {
             return back()
@@ -43,7 +44,7 @@ class CustomerAuthController extends Controller
                 ->onlyInput('email');
         }
 
-        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (! Auth::attempt(['email' => $email, 'password' => $credentials['password']], $request->boolean('remember'))) {
             return back()
                 ->withErrors(['email' => 'Email atau kata sandi yang Anda masukkan salah.'])
                 ->onlyInput('email');
@@ -51,12 +52,12 @@ class CustomerAuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('pelanggan.dashboard'))
+        return redirect()->intended(route(Auth::user()->dashboardRouteName()))
             ->with('status', 'Berhasil masuk sebagai ' . Auth::user()->name . '.');
     }
 
     /**
-     * Show the customer registration page.
+     * Show the customer registration page (C02).
      */
     public function showRegister(): View
     {
@@ -68,10 +69,13 @@ class CustomerAuthController extends Controller
      */
     public function register(Request $request): RedirectResponse
     {
+        $normalizedPhone = preg_replace('/[\s\-]+/', '', (string) $request->input('no_hp'));
+        $request->merge(['no_hp' => $normalizedPhone]);
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'string', 'email', 'max:100', 'unique:users,email'],
-            'no_hp' => ['required', 'string', 'min:9', 'max:15'],
+            'no_hp' => ['required', 'string', 'regex:/^(08|628)[0-9]{8,11}$/'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ], [
             'name.required' => 'Nama lengkap wajib diisi.',
@@ -80,8 +84,7 @@ class CustomerAuthController extends Controller
             'email.email' => 'Format alamat email tidak valid.',
             'email.unique' => 'Email ini sudah terdaftar. Silakan masuk dengan akun Anda.',
             'no_hp.required' => 'Nomor HP / WhatsApp wajib diisi.',
-            'no_hp.min' => 'Nomor HP / WhatsApp minimal 9 digit.',
-            'no_hp.max' => 'Nomor HP / WhatsApp maksimal 15 karakter.',
+            'no_hp.regex' => 'Nomor HP harus diawali 08 atau 628 dan terdiri dari 10–13 digit angka.',
             'password.required' => 'Kata sandi wajib diisi.',
             'password.min' => 'Kata sandi minimal 8 karakter.',
             'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
@@ -104,7 +107,7 @@ class CustomerAuthController extends Controller
     }
 
     /**
-     * Show the Google OAuth account picker screen.
+     * Show the Google OAuth account picker screen (C01b).
      */
     public function showGooglePicker(Request $request): View
     {
@@ -175,7 +178,7 @@ class CustomerAuthController extends Controller
         Auth::login($user, true);
         $request->session()->regenerate();
 
-        return redirect()->intended(route('pelanggan.dashboard'))
+        return redirect()->intended(route($user->dashboardRouteName()))
             ->with('status', 'Berhasil masuk dengan akun Google (' . $user->email . ').');
     }
 

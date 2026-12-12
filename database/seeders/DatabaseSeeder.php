@@ -13,9 +13,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call(BusSeeder::class);
+        $this->call([
+            BusSeeder::class,
+            DriverSeeder::class,
+        ]);
 
-        $pelangganDemo = [
+        $accounts = [
             [
                 'name' => 'Budi Santoso',
                 'email' => 'budi.santoso@gmail.com',
@@ -30,9 +33,30 @@ class DatabaseSeeder extends Seeder
                 'role' => User::ROLE_PELANGGAN,
                 'google_id' => 'demo-google-siti-rahma',
             ],
+            [
+                'name' => 'Admin Operasional',
+                'email' => 'admin@nafiratrans.com',
+                'no_hp' => '087842877701',
+                'role' => User::ROLE_ADMIN,
+                'google_id' => null,
+            ],
+            [
+                'name' => 'Hanif Fakhru',
+                'email' => 'owner@nafiratrans.com',
+                'no_hp' => '087842877707',
+                'role' => User::ROLE_OWNER,
+                'google_id' => null,
+            ],
+            [
+                'name' => 'Staf Operasional',
+                'email' => 'karyawan@nafiratrans.com',
+                'no_hp' => '087842877702',
+                'role' => User::ROLE_KARYAWAN,
+                'google_id' => null,
+            ],
         ];
 
-        foreach ($pelangganDemo as $akun) {
+        foreach ($accounts as $akun) {
             User::updateOrCreate(
                 ['email' => $akun['email']],
                 [
@@ -46,5 +70,7 @@ class DatabaseSeeder extends Seeder
                 ]
             );
         }
+
+        $this->call(BookingScheduleSeeder::class);
     }
 }

@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K03 Jadwal Keberangkatan (Karyawan) — Nafira Trans</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#F26522',
+        'brand-orange-hover': '#D95314',
+        'charcoal': '#141210',
+        'charcoal-elevated': '#1E1B18',
+        'charcoal-text': '#1A1A1A',
+        'muted-slate': '#5A5A5A',
+        'soft-gray': '#F6F7F9',
+        'pure-white': '#FFFFFF',
+        'emerald-bg': '#ECFDF5',
+        'emerald-text': '#047857',
+        'status-blue-bg': '#EFF6FF',
+        'status-blue-text': '#1D4ED8',
+        'status-amber-bg': '#FEF3C7',
+        'status-amber-text': '#92400E',
+        'whatsapp': '#15803D',
+        'light-primary': '#A63B00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F26522',
+        'light-on-primary-container': '#4F1800',
+        'light-secondary': '#924A2C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCE',
+        'light-on-secondary-container': '#581E03',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1A1A1A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F6F7F9',
+        'light-surface-container': '#F3EDE9',
+        'light-surface-container-high': '#EDE7E3',
+        'light-on-surface': '#1A1A1A',
+        'light-on-surface-variant': '#5A5A5A',
+        'light-outline': '#8D7166',
+        'light-outline-variant': '#E5E7EB',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFB599',
+        'dark-on-primary': '#5A1C00',
+        'dark-primary-container': '#F26522',
+        'dark-on-primary-container': '#2A2A2A',
+        'dark-secondary': '#FFB599',
+        'dark-on-secondary': '#581E03',
+        'dark-background': '#141210',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#141210',
+        'dark-surface-container-low': '#1D1B19',
+        'dark-surface-container': '#211F1D',
+        'dark-surface-container-high': '#2C2927',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-variant': '#D6D3D1',
+        'dark-outline': '#A88A7F',
+        'dark-outline-variant': '#373432',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-soft-gray text-charcoal-text font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Dark Charcoal Sidebar (Restricted 4-Item Karyawan RBAC Menu) -->
+    <aside class="w-full lg:w-72 bg-charcoal text-pure-white flex flex-col justify-between p-6 shrink-0">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm pb-4 border-b border-dark-outline-variant">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-orange text-pure-white shrink-0">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_bus</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-pure-white whitespace-nowrap">STAFF PANEL</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-orange whitespace-nowrap">Karyawan • Nafira</span>
+          </div>
+        </div>
+
+        <nav aria-label="Menu Karyawan" class="flex flex-col gap-gutter-xs">
+          <a href="../staff-home/DashboardKaryawan.html" class="flex items-center gap-gutter-sm px-4 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-charcoal-elevated">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg whitespace-nowrap">Dashboard Karyawan</span>
+          </a>
+          <a href="../staff-orders/DaftarPemesananKaryawan.html" class="flex items-center gap-gutter-sm px-4 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-charcoal-elevated">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">receipt_long</span>
+            <span class="font-label text-label-lg truncate">Daftar Pemesanan (Lihat)</span>
+          </a>
+          <a href="#k04" class="flex items-center gap-gutter-sm px-4 py-2.5 rounded-xl bg-light-primary text-pure-white">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">event</span>
+            <span class="font-label text-label-lg whitespace-nowrap">Jadwal Keberangkatan</span>
+          </a>
+          <a href="../staff-incidents/PenangananLaporanKaryawan.html" class="flex items-center justify-between gap-gutter-sm px-4 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-charcoal-elevated">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">warning</span>
+              <span class="font-label text-label-lg truncate">Laporan Kejadian &amp; Panic</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-light-error text-pure-white font-label text-label-sm shrink-0">1</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-6 border-t border-dark-outline-variant">
+        <a href="../admin-auth-login/LoginAdmin.html" class="flex items-center gap-gutter-sm px-4 py-2 rounded-xl text-dark-on-surface-variant hover:text-pure-white">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span class="font-label text-label-lg">Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div id="k04" class="flex-1 flex flex-col">
+      <!-- Unified White Top Header Bar -->
+      <header class="bg-pure-white border-b border-light-outline-variant px-6 py-3.5 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-xs font-label text-label-sm">
+          <span class="text-muted-slate">Staff Panel</span>
+          <span class="text-muted-slate">/</span>
+          <span class="text-charcoal-text">Jadwal Keberangkatan</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <a href="../staff-incidents/PenangananLaporanKaryawan.html" class="inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-soft-gray border border-light-outline-variant hover:bg-pure-white transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-error" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">notifications_active</span>
+            <span class="px-2 py-0.5 rounded-full bg-light-error text-pure-white font-label text-label-sm">1 Darurat</span>
+          </a>
+          <div class="flex items-center gap-gutter-sm pl-3 border-l border-light-outline-variant">
+            <span class="w-9 h-9 rounded-full bg-charcoal text-pure-white flex items-center justify-center font-label text-label-sm shrink-0">RP</span>
+            <div class="flex flex-col leading-tight">
+              <span class="font-label text-label-sm text-charcoal-text">Rizky Pratama • 0812-3456-7890</span>
+              <span class="font-body text-body-md text-muted-slate">rizky@nafiratrans.com</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 md:p-8 flex flex-col gap-gutter-lg">
+
+        <!-- Top Header & Read-Only Pill -->
+        <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+          <div>
+            <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">K03 • SPJ &amp; Jadwal Tugas Karyawan</span>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal-text">Surat Perintah Jalan (SPJ) &amp; Jadwal Saya</h1>
+            <p class="font-body text-body-md text-muted-slate mt-1">
+              Menampilkan data akun karyawan (Nama, Nomor HP, Email) dan rincian SPJ tugas Anda. Jadwal keseluruhan armada hanya dapat dilihat oleh Admin &amp; Owner.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-pure-white border border-light-outline-variant font-label text-label-sm text-muted-slate shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment</span>
+            <span>Khusus Tugas &amp; SPJ Saya</span>
+          </span>
+        </div>
+
+        <!-- Karyawan Account & Active SPJ Info Card -->
+        <section class="bg-pure-white rounded-2xl border border-light-outline-variant shadow-sm p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div>
+            <span class="font-label text-label-sm text-muted-slate uppercase">Nama Karyawan</span>
+            <p class="font-title text-title-md text-charcoal-text mt-0.5">Rizky Pratama</p>
+          </div>
+          <div>
+            <span class="font-label text-label-sm text-muted-slate uppercase">Nomor HP</span>
+            <p class="font-mono text-mono-md text-charcoal-text mt-0.5">0812-3456-7890</p>
+          </div>
+          <div>
+            <span class="font-label text-label-sm text-muted-slate uppercase">Email Akun</span>
+            <p class="font-body text-body-md text-charcoal-text mt-0.5">rizky@nafiratrans.com</p>
+          </div>
+          <div>
+            <span class="font-label text-label-sm text-muted-slate uppercase">SPJ Aktif Saat Ini</span>
+            <p class="font-mono text-mono-md font-title text-light-primary mt-0.5">SPJ-2026-089</p>
+          </div>
+        </section>
+
+        <!-- Filter Bar: Quick Date Tabs + Date Range Picker + Search -->
+        <section aria-label="Filter Jadwal" class="bg-pure-white rounded-2xl border border-light-outline-variant shadow-sm p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-xs bg-soft-gray p-1 rounded-full w-fit">
+            <button type="button" class="px-4 py-1.5 rounded-full bg-charcoal text-pure-white font-label text-label-sm">Hari Ini</button>
+            <button type="button" class="px-4 py-1.5 rounded-full text-charcoal-text hover:bg-pure-white font-label text-label-sm">Minggu Ini</button>
+            <button type="button" class="px-4 py-1.5 rounded-full text-charcoal-text hover:bg-pure-white font-label text-label-sm">Semua SPJ</button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm flex-1 lg:justify-end">
+            <div class="inline-flex items-center gap-2 rounded-xl border border-light-outline-variant bg-soft-gray px-3 py-2">
+              <span class="material-symbols-outlined text-title-md text-muted-slate" aria-hidden="true">date_range</span>
+              <input type="date" aria-label="Tanggal Mulai" value="2026-12-11" class="bg-transparent border-0 p-0 font-body text-body-md text-charcoal-text focus:ring-0">
+              <span class="text-muted-slate">–</span>
+              <input type="date" aria-label="Tanggal Selesai" value="2026-12-21" class="bg-transparent border-0 p-0 font-body text-body-md text-charcoal-text focus:ring-0">
+            </div>
+            <div class="relative sm:w-64">
+              <span class="material-symbols-outlined text-title-md text-muted-slate absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input type="search" placeholder="Cari nomor SPJ / rute..." class="w-full rounded-xl border border-light-outline-variant bg-soft-gray pl-10 pr-4 py-2 font-body text-body-md text-charcoal-text focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+            </div>
+          </div>
+        </section>
+
+        <!-- Clean White Table Card -->
+        <section class="bg-pure-white rounded-2xl border border-light-outline-variant shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-soft-gray border-b border-light-outline-variant text-muted-slate font-label text-label-sm uppercase">
+                  <th class="py-4 px-6">Nomor SPJ &amp; Trip</th>
+                  <th class="py-4 px-6">Waktu Berangkat &amp; Kembali</th>
+                  <th class="py-4 px-6">Unit Armada &amp; Plat</th>
+                  <th class="py-4 px-6">Pengemudi Bertugas &amp; No. HP</th>
+                  <th class="py-4 px-6">Rute &amp; Titik Jemput</th>
+                  <th class="py-4 px-6">Status SPJ</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant font-body text-body-md">
+                <tr>
+                  <td class="py-4 px-6">
+                    <span class="font-mono text-mono-md font-title text-light-primary block">SPJ-2026-089</span>
+                    <span class="font-mono text-mono-md text-muted-slate">NF-2026-089</span>
+                  </td>
+                  <td class="py-4 px-6 tabular-nums">
+                    <span class="font-title block">11 Des 2026 • 06:00 WIB</span>
+                    <span class="text-muted-slate">Kembali: 13 Des 2026 • 22:00</span>
+                  </td>
+                  <td class="py-4 px-6">
+                    <span class="font-title block">Big Bus Legrest</span>
+                    <span class="font-mono text-mono-md text-muted-slate">AB 7012 NF</span>
+                  </td>
+                  <td class="py-4 px-6">
+                    <span class="font-title block">Raka Pratama</span>
+                    <span class="font-mono text-mono-md text-muted-slate">0812-7788-1122</span>
+                  </td>
+                  <td class="py-4 px-6">
+                    <span class="font-title block">Malang &amp; Batu</span>
+                    <span class="text-muted-slate">Jl. Kaliurang KM 7, Sleman</span>
+                  </td>
+                  <td class="py-4 px-6"><span class="px-3 py-1 rounded-full bg-status-blue-bg text-status-blue-text font-label text-label-sm">Berjalan</span></td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 font-mono text-mono-md">NF-2026-091</td>
+                  <td class="py-4 px-6 tabular-nums">
+                    <span class="font-title block">12 Des 2026 • 19:00 WIB</span>
+                    <span class="text-muted-slate">Kembali: 14 Des 2026 • 21:00</span>
+                  </td>
+                  <td class="py-4 px-6">
+                    <span class="font-title block">Big Bus VIP 50 Kursi</span>
+                    <span class="font-mono text-mono-md text-muted-slate">AB 1003 NF</span>
+                  </td>
+                  <td class="py-4 px-6">
+                    <span class="font-title block">Agus Setiawan</span>
+                    <span class="font-mono text-mono-md text-muted-slate">0813-9012-3344</span>
+                  </td>
+                  <td class="py-4 px-6">
+                    <span class="font-title block">Bandung &amp; Lembang</span>
+                    <span class="text-muted-slate">Jl. Sudirman No. 45, Yogyakarta</span>
+                  </td>
+                  <td class="py-4 px-6"><span class="px-3 py-1 rounded-full bg-status-amber-bg text-status-amber-text font-label text-label-sm">Terjadwal</span></td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 font-mono text-mono-md">NF-2026-092</td>
+                  <td class="py-4 px-6 tabular-nums">
+                    <span class="font-title block">20 Des 2026 • 05:30 WIB</span>
+                    <span class="text-muted-slate">Kembali: 21 Des 2026 • 20:00</span>
+                  </td>
+                  <td class="py-4 px-6">
+                    <span class="font-title block">Medium Bus Pariwisata</span>
+                    <span class="font-mono text-mono-md text-muted-slate">AB 1005 NF</span>
+                  </td>
+                  <td class="py-4 px-6">
+                    <span class="font-title block">Dedi Kurniawan</span>
+                    <span class="font-mono text-mono-md text-muted-slate">0819-2233-4455</span>
+                  </td>
+                  <td class="py-4 px-6">
+                    <span class="font-title block">Dieng Plateau</span>
+                    <span class="text-muted-slate">Ringroad Utara, Depok, Sleman</span>
+                  </td>
+                  <td class="py-4 px-6"><span class="px-3 py-1 rounded-full bg-status-amber-bg text-status-amber-text font-label text-label-sm">Terjadwal</span></td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 font-mono text-mono-md">NF-2026-084</td>
+                  <td class="py-4 px-6 tabular-nums">
+                    <span class="font-title block">02 Des 2026 • 06:00 WIB</span>
+                    <span class="text-muted-slate">Kembali: 03 Des 2026 • 21:00</span>
+                  </td>
+                  <td class="py-4 px-6">
+                    <span class="font-title block">Big Bus Pariwisata</span>
+                    <span class="font-mono text-mono-md text-muted-slate">AB 1002 NF</span>
+                  </td>
+                  <td class="py-4 px-6">
+                    <span class="font-title block">Slamet Riyadi</span>
+                    <span class="font-mono text-mono-md text-muted-slate">0815-4455-6677</span>
+                  </td>
+                  <td class="py-4 px-6">
+                    <span class="font-title block">Semarang &amp; Solo</span>
+                    <span class="text-muted-slate">Jl. Yos Sudarso No. 7, Kotabaru</span>
+                  </td>
+                  <td class="py-4 px-6"><span class="px-3 py-1 rounded-full bg-emerald-bg text-emerald-text font-label text-label-sm">Selesai</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+
+</body></html>

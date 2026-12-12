@@ -21,16 +21,16 @@
         <!-- Floating Header -->
         <header class="flex flex-col lg:flex-row items-center justify-between gap-gutter-md mb-12 lg:mb-16">
           <a href="{{ route('home') }}" class="shrink-0">
-            <x-brand-badge subtitle="BUS PARIWISATA INDONESIA" />
+            <x-brand-badge subtitle="BUS PARIWISATA INDRAMAYU" />
           </a>
 
           <!-- Vibrant Orange Pill Navigation Bar -->
           <nav aria-label="Navigasi Utama" class="w-full lg:w-auto bg-brand-orange rounded-full px-3 py-2 shadow-xl flex flex-wrap items-center justify-center lg:justify-between gap-gutter-xs lg:gap-gutter-sm">
             <div class="flex flex-wrap items-center justify-center gap-gutter-xs lg:gap-gutter-sm px-2">
               <a href="#beranda" class="font-label text-label-sm text-pure-white bg-charcoal px-3.5 py-2 rounded-full transition-colors duration-state-change">BERANDA</a>
-              <a href="#armada" class="font-label text-label-sm text-charcoal hover:bg-pure-white/25 px-3.5 py-2 rounded-full transition-colors duration-state-change">ARMADA</a>
+              <a href="{{ route('armada.index') }}" class="font-label text-label-sm text-charcoal hover:bg-pure-white/25 px-3.5 py-2 rounded-full transition-colors duration-state-change">ARMADA</a>
+              <a href="{{ route('kalender.index') }}" class="font-label text-label-sm text-charcoal hover:bg-pure-white/25 px-3.5 py-2 rounded-full transition-colors duration-state-change">KALENDER</a>
               <a href="#tentang-kami" class="font-label text-label-sm text-charcoal hover:bg-pure-white/25 px-3.5 py-2 rounded-full transition-colors duration-state-change">TENTANG KAMI</a>
-              <a href="#cara-pesan" class="font-label text-label-sm text-charcoal hover:bg-pure-white/25 px-3.5 py-2 rounded-full transition-colors duration-state-change">CARA PESAN</a>
               <a href="#kontak" class="font-label text-label-sm text-charcoal hover:bg-pure-white/25 px-3.5 py-2 rounded-full transition-colors duration-state-change">KONTAK</a>
             </div>
 
@@ -280,10 +280,15 @@
                 <span class="font-title text-title-md text-charcoal-text tabular-nums">
                   {{ $bus->formattedTarif() }} <span class="font-body text-body-md text-muted-slate">/hari</span>
                 </span>
-                <a href="{{ $actionUrl }}" class="inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white transition-colors duration-state-change">
-                  <span class="font-label text-label-lg">Pesan Sekarang</span>
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-                </a>
+                <div class="flex items-center gap-gutter-xs">
+                  <a href="{{ route('armada.show', $bus) }}" class="inline-flex items-center px-4 py-2.5 rounded-full border border-light-outline-variant hover:border-brand-orange text-charcoal-text font-label text-label-sm transition-colors duration-state-change">
+                    Detail
+                  </a>
+                  <a href="{{ route('kalender.index', ['bus' => $bus->id]) }}" class="inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white transition-colors duration-state-change">
+                    <span class="font-label text-label-lg">Cek Jadwal</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
               </footer>
             </article>
           @endforeach
@@ -495,62 +500,7 @@
     </section>
 
     <!-- 6. FOOTER -->
-    <footer id="kontak" class="bg-charcoal text-pure-white pt-16 pb-8 mt-auto">
-      <div class="max-w-7xl mx-auto px-page-margin">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl pb-12 border-b border-dark-outline-variant">
-
-          <!-- Left Column: Brand Summary & White Logo Badge -->
-          <div class="flex flex-col items-start gap-gutter-md">
-            <x-brand-badge subtitle="SEJAK 2020 • INDRAMAYU" size="sm" />
-            <p class="font-body text-body-md text-dark-on-surface-variant max-w-xs text-pretty">
-              Jl. Raya Ibu Tin, Pekandangan, Kec. Indramayu, Kabupaten Indramayu, Jawa Barat 45255.
-            </p>
-            <p class="font-mono text-body-md text-dark-primary">
-              WhatsApp: 0878-4287-7707
-            </p>
-          </div>
-
-          <!-- Center Column: Quick Links -->
-          <div class="flex flex-col gap-gutter-md">
-            <h3 class="font-title text-title-md text-brand-orange">Navigasi Cepat</h3>
-            <ul class="flex flex-col gap-gutter-sm">
-              <li><a href="#beranda" class="font-body text-body-md text-dark-on-surface-variant hover:text-pure-white transition-colors duration-state-change">Beranda</a></li>
-              <li><a href="#armada" class="font-body text-body-md text-dark-on-surface-variant hover:text-pure-white transition-colors duration-state-change">Katalog Armada (6 Unit)</a></li>
-              <li><a href="#tentang-kami" class="font-body text-body-md text-dark-on-surface-variant hover:text-pure-white transition-colors duration-state-change">Tentang Nafira Trans</a></li>
-              <li><a href="#cara-pesan" class="font-body text-body-md text-dark-on-surface-variant hover:text-pure-white transition-colors duration-state-change">Cara Pemesanan</a></li>
-              @guest
-                <li><a href="{{ route('login') }}" class="font-body text-body-md text-dark-on-surface-variant hover:text-pure-white transition-colors duration-state-change">Masuk Pelanggan</a></li>
-                <li><a href="{{ route('register') }}" class="font-body text-body-md text-dark-on-surface-variant hover:text-pure-white transition-colors duration-state-change">Daftar Akun Baru</a></li>
-              @endguest
-            </ul>
-          </div>
-
-          <!-- Right Column: Operational Info -->
-          <div class="flex flex-col gap-gutter-md">
-            <h3 class="font-title text-title-md text-brand-orange">Layanan &amp; Akses</h3>
-            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
-              Pemesanan online 24/7 untuk wisata keluarga, study tour sekolah/kampus, gathering instansi, serta rute Jawa &amp; Bali.
-            </p>
-            <div class="flex flex-wrap gap-gutter-sm">
-              <a href="{{ route('login') }}" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-charcoal-elevated border border-dark-outline-variant text-pure-white hover:bg-brand-orange hover:border-brand-orange transition-colors duration-state-change font-label text-label-sm">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
-                <span>Portal Pelanggan</span>
-              </a>
-              <a href="https://wa.me/6287842877707" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-whatsapp text-pure-white hover:bg-emerald-text transition-colors duration-state-change font-label text-label-sm">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
-                <span>Chat WhatsApp</span>
-              </a>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-dark-on-surface-variant">
-          <p class="font-body text-body-md">© {{ date('Y') }} PO Nafira Trans. Seluruh hak cipta dilindungi.</p>
-          <p class="font-body text-body-md">Sistem Informasi Pemesanan &amp; Penjadwalan Bus Pariwisata</p>
-        </div>
-      </div>
-    </footer>
+    <x-footer />
 
   </div>
 @endsection

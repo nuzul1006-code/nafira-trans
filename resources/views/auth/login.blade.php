@@ -108,10 +108,14 @@
           </form>
 
           <!-- Bottom Register Link -->
-          <div class="pt-4 border-t border-light-outline-variant text-center">
+          <div class="pt-4 border-t border-light-outline-variant text-center flex flex-col gap-gutter-xs">
             <p class="font-body text-body-md text-muted-slate">
               Belum punya akun?
               <a href="{{ route('register') }}" class="font-label text-label-lg text-light-primary hover:text-brand-orange-hover hover:underline ml-1">Daftar Sekarang</a>
+            </p>
+            <p class="font-body text-label-sm text-muted-slate">
+              Staf / Admin / Owner?
+              <a href="{{ route('staff.login') }}" class="font-label text-label-sm text-charcoal-text hover:text-light-primary hover:underline ml-1">Masuk Portal Internal</a>
             </p>
           </div>
         </section>

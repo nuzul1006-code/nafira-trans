@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -15,6 +16,12 @@ class User extends Authenticatable
     public const ROLE_ADMIN = 'Admin';
     public const ROLE_OWNER = 'Owner';
     public const ROLE_KARYAWAN = 'Karyawan';
+
+    public const STAFF_ROLES = [
+        self::ROLE_ADMIN,
+        self::ROLE_OWNER,
+        self::ROLE_KARYAWAN,
+    ];
 
     /**
      * The attributes that are mass assignable.
@@ -54,6 +61,49 @@ class User extends Authenticatable
             'password' => 'hashed',
             'is_active' => 'boolean',
         ];
+    }
+
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(Booking::class);
+    }
+
+    public function incidentReports(): HasMany
+    {
+        return $this->hasMany(IncidentReport::class);
+    }
+
+    public function handledIncidents(): HasMany
+    {
+        return $this->hasMany(IncidentReport::class, 'handled_by');
+    }
+
+    public function locationLogs(): HasMany
+    {
+        return $this->hasMany(LocationLog::class);
+    }
+
+    public function hasRole(string ...$roles): bool
+    {
+        return in_array($this->role, $roles, true);
+    }
+
+    public function isStaff(): bool
+    {
+        return in_array($this->role, self::STAFF_ROLES, true);
+    }
+
+    /**
+     * Resolve the default dashboard route name for the user's role.
+     */
+    public function dashboardRouteName(): string
+    {
+        return match ($this->role) {
+            self::ROLE_ADMIN => 'admin.dashboard',
+            self::ROLE_OWNER => 'owner.dashboard',
+            self::ROLE_KARYAWAN => 'karyawan.dashboard',
+            default => 'pelanggan.dashboard',
+        };
     }
 
     /**

@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O01 Dashboard Owner — Nafira Trans</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#F26522',
+        'brand-orange-hover': '#D95314',
+        'charcoal': '#141210',
+        'charcoal-elevated': '#1E1B18',
+        'charcoal-text': '#1A1A1A',
+        'muted-slate': '#5A5A5A',
+        'soft-gray': '#F6F7F9',
+        'pure-white': '#FFFFFF',
+        'emerald-bg': '#ECFDF5',
+        'emerald-text': '#047857',
+        'status-blue-bg': '#EFF6FF',
+        'status-blue-text': '#1D4ED8',
+        'status-amber-bg': '#FEF3C7',
+        'status-amber-text': '#92400E',
+        'whatsapp': '#15803D',
+        'light-primary': '#A63B00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F26522',
+        'light-on-primary-container': '#4F1800',
+        'light-secondary': '#924A2C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCE',
+        'light-on-secondary-container': '#581E03',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1A1A1A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F6F7F9',
+        'light-surface-container': '#F3EDE9',
+        'light-surface-container-high': '#EDE7E3',
+        'light-on-surface': '#1A1A1A',
+        'light-on-surface-variant': '#5A5A5A',
+        'light-outline': '#8D7166',
+        'light-outline-variant': '#E5E7EB',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFB599',
+        'dark-on-primary': '#5A1C00',
+        'dark-primary-container': '#F26522',
+        'dark-on-primary-container': '#2A2A2A',
+        'dark-secondary': '#FFB599',
+        'dark-on-secondary': '#581E03',
+        'dark-background': '#141210',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#141210',
+        'dark-surface-container-low': '#1D1B19',
+        'dark-surface-container': '#211F1D',
+        'dark-surface-container-high': '#2C2927',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-variant': '#D6D3D1',
+        'dark-outline': '#A88A7F',
+        'dark-outline-variant': '#373432',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-soft-gray text-charcoal-text font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Dark Charcoal Sidebar -->
+    <aside class="w-full lg:w-72 bg-charcoal text-pure-white flex flex-col justify-between p-6 shrink-0">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm pb-4 border-b border-dark-outline-variant">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-orange text-pure-white shrink-0">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">analytics</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-pure-white whitespace-nowrap">OWNER PANEL</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-orange whitespace-nowrap">Eksekutif • Nafira</span>
+          </div>
+        </div>
+
+        <nav aria-label="Menu Owner" class="flex flex-col gap-gutter-xs">
+          <a href="#o01" class="flex items-center gap-gutter-sm px-4 py-2.5 rounded-xl bg-light-primary text-pure-white">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">O01 Dashboard</span>
+          </a>
+          <a href="../owner-bookings-report/LaporanPemesanan.html" class="flex items-center gap-gutter-sm px-4 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-charcoal-elevated">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">O02 Pemesanan</span>
+          </a>
+          <a href="../owner-revenue-report/LaporanPendapatan.html" class="flex items-center gap-gutter-sm px-4 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-charcoal-elevated">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">O03 Pendapatan</span>
+          </a>
+          <a href="../owner-refund-report/LaporanRefund.html" class="flex items-center gap-gutter-sm px-4 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-charcoal-elevated">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">assignment_return</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">O04 Batal &amp; Refund</span>
+          </a>
+          <a href="../owner-schedule/PantauJadwalArmada.html" class="flex items-center gap-gutter-sm px-4 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-charcoal-elevated">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">O05 Jadwal &amp; SPJ</span>
+          </a>
+          <a href="../owner-staff/DataKaryawanOwner.html" class="flex items-center gap-gutter-sm px-4 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-charcoal-elevated">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">O06 Data Karyawan</span>
+          </a>
+          <a href="../owner-incidents/DataKejadianOwner.html" class="flex items-center gap-gutter-sm px-4 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-charcoal-elevated">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">warning</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">O07 Data Kejadian</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-6 border-t border-dark-outline-variant">
+        <a href="../admin-auth-login/LoginAdmin.html" class="flex items-center gap-gutter-sm px-4 py-2 rounded-xl text-dark-on-surface-variant hover:text-pure-white">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div id="o01" class="flex-1 flex flex-col">
+      <header class="bg-pure-white border-b border-light-outline-variant px-6 py-4 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase tracking-wider">O01 • Ringkasan Eksekutif</span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal-text">Dashboard Owner Nafira Trans</h1>
+        </div>
+        <span class="px-4 py-2 rounded-full bg-soft-gray border border-light-outline-variant font-label text-label-sm text-charcoal-text">Periode: Desember 2026</span>
+      </header>
+
+      <main class="flex-1 p-6 md:p-8 flex flex-col gap-gutter-xl">
+
+        <!-- 4 KPI Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg">
+          <article class="bg-pure-white rounded-2xl border border-light-outline-variant shadow-sm p-6 flex flex-col gap-2">
+            <span class="font-label text-label-sm text-muted-slate uppercase">Total Pendapatan</span>
+            <span class="font-headline text-headline-md text-charcoal-text tabular-nums">Rp 148,5 Jt</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-bg text-emerald-text font-label text-label-sm w-fit">+18,4% vs bln lalu</span>
+          </article>
+          <article class="bg-pure-white rounded-2xl border border-light-outline-variant shadow-sm p-6 flex flex-col gap-2">
+            <span class="font-label text-label-sm text-muted-slate uppercase">Total Pemesanan</span>
+            <span class="font-headline text-headline-md text-charcoal-text tabular-nums">42 Trip</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-status-blue-bg text-status-blue-text font-label text-label-sm w-fit">6 Unit Aktif</span>
+          </article>
+          <article class="bg-pure-white rounded-2xl border border-light-outline-variant shadow-sm p-6 flex flex-col gap-2">
+            <span class="font-label text-label-sm text-muted-slate uppercase">Okupansi Armada</span>
+            <span class="font-headline text-headline-md text-light-primary tabular-nums">86,7%</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-bg text-emerald-text font-label text-label-sm w-fit">Puncak Liburan</span>
+          </article>
+          <article class="bg-pure-white rounded-2xl border border-light-outline-variant shadow-sm p-6 flex flex-col gap-2">
+            <span class="font-label text-label-sm text-muted-slate uppercase">Pembatalan &amp; Refund</span>
+            <span class="font-headline text-headline-md text-charcoal-text tabular-nums">2 Kasus</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-status-amber-bg text-status-amber-text font-label text-label-sm w-fit">Rp 3,2 Jt diproses</span>
+          </article>
+        </section>
+
+        <!-- Charts Row (Chart.js Style Visuals) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <!-- Monthly Revenue Bar Chart -->
+          <article class="lg:col-span-8 bg-pure-white rounded-2xl border border-light-outline-variant shadow-sm p-6 flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal-text">Grafik Pendapatan Bulanan (2026)</h2>
+                <p class="font-body text-body-md text-muted-slate">Dalam jutaan Rupiah • Sumber Midtrans &amp; Tunai</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-soft-gray font-label text-label-sm text-charcoal-text">Chart.js Analytics</span>
+            </div>
+
+            <div class="grid grid-cols-6 gap-gutter-md items-end h-56 pt-4 border-b border-light-outline-variant pb-2">
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-mono-md text-muted-slate tabular-nums">84</span>
+                <div class="w-full max-w-12 rounded-t-xl bg-soft-gray border border-light-outline-variant" style="height: 55%;"></div>
+                <span class="font-label text-label-sm text-muted-slate">Jul</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-mono-md text-muted-slate tabular-nums">96</span>
+                <div class="w-full max-w-12 rounded-t-xl bg-soft-gray border border-light-outline-variant" style="height: 64%;"></div>
+                <span class="font-label text-label-sm text-muted-slate">Agu</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-mono-md text-muted-slate tabular-nums">91</span>
+                <div class="w-full max-w-12 rounded-t-xl bg-soft-gray border border-light-outline-variant" style="height: 60%;"></div>
+                <span class="font-label text-label-sm text-muted-slate">Sep</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-mono-md text-muted-slate tabular-nums">112</span>
+                <div class="w-full max-w-12 rounded-t-xl bg-charcoal" style="height: 75%;"></div>
+                <span class="font-label text-label-sm text-charcoal-text">Okt</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-mono-md text-muted-slate tabular-nums">125</span>
+                <div class="w-full max-w-12 rounded-t-xl bg-charcoal" style="height: 84%;"></div>
+                <span class="font-label text-label-sm text-charcoal-text">Nov</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-mono-md text-light-primary tabular-nums">148</span>
+                <div class="w-full max-w-12 rounded-t-xl bg-brand-orange" style="height: 96%;"></div>
+                <span class="font-label text-label-sm text-light-primary">Des</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Fleet Utilization Breakdown -->
+          <article class="lg:col-span-4 bg-pure-white rounded-2xl border border-light-outline-variant shadow-sm p-6 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal-text">Pemesanan per Kategori</h2>
+            <div class="flex flex-col gap-gutter-md pt-2">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between font-body text-body-md"><span>Big Bus (4 Unit)</span><span class="font-title tabular-nums">26 Trip (62%)</span></div>
+                <div class="w-full h-3 rounded-full bg-soft-gray overflow-hidden"><div class="h-full bg-brand-orange rounded-full" style="width: 62%;"></div></div>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between font-body text-body-md"><span>Medium Bus (1 Unit)</span><span class="font-title tabular-nums">10 Trip (24%)</span></div>
+                <div class="w-full h-3 rounded-full bg-soft-gray overflow-hidden"><div class="h-full bg-charcoal rounded-full" style="width: 24%;"></div></div>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between font-body text-body-md"><span>Isuzu Elf Long (1 Unit)</span><span class="font-title tabular-nums">6 Trip (14%)</span></div>
+                <div class="w-full h-3 rounded-full bg-soft-gray overflow-hidden"><div class="h-full bg-emerald-text rounded-full" style="width: 14%;"></div></div>
+              </div>
+            </div>
+            <a href="../owner-bookings-report/LaporanPemesanan.html" class="mt-auto inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-light-primary text-pure-white font-label text-label-sm uppercase">Buka Laporan Lengkap</a>
+          </article>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+
+</body></html>
