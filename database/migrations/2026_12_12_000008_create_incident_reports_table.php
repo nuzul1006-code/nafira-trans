@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('jenis', 50);
             $table->boolean('is_panic')->default(false);
             $table->text('deskripsi')->nullable();
-            $table->string('foto', 255)->nullable();
+            $table->string('foto', 1024)->nullable();
             $table->decimal('latitude', 10, 8)->nullable();
             $table->decimal('longitude', 11, 8)->nullable();
             $table->float('akurasi_m')->nullable();

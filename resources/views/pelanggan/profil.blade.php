@@ -179,6 +179,20 @@
           <div class="bg-pure-white rounded-2xl border border-light-outline-variant shadow-sm p-6 flex flex-col gap-gutter-md">
             <h3 class="font-headline text-title-md text-charcoal-text">Pintasan Akun</h3>
             <div class="flex flex-col gap-gutter-sm">
+              <a href="{{ route('pelanggan.pemesanan.create') }}" class="flex items-center justify-between p-3.5 rounded-xl border border-light-primary/30 bg-light-secondary-container/40 hover:bg-light-secondary-container transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">add_circle</span>
+                  <span class="font-label text-label-sm text-charcoal-text">Buat Pemesanan Baru</span>
+                </div>
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">chevron_right</span>
+              </a>
+              <a href="{{ route('pelanggan.pemesanan.index') }}" class="flex items-center justify-between p-3.5 rounded-xl border border-light-outline-variant hover:bg-soft-gray transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">receipt_long</span>
+                  <span class="font-label text-label-sm text-charcoal-text">Riwayat Pemesanan</span>
+                </div>
+                <span class="material-symbols-outlined text-title-md text-muted-slate" aria-hidden="true">chevron_right</span>
+              </a>
               <a href="{{ route('pelanggan.dashboard') }}" class="flex items-center justify-between p-3.5 rounded-xl border border-light-outline-variant hover:bg-soft-gray transition-colors duration-state-change">
                 <div class="flex items-center gap-gutter-sm">
                   <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">dashboard</span>

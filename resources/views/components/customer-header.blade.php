@@ -13,7 +13,9 @@
 
       @auth
         @if (Auth::user()->role === \App\Models\User::ROLE_PELANGGAN)
+          <a href="{{ route('pelanggan.pemesanan.index') }}" class="font-label text-label-sm px-3.5 py-2 rounded-full transition-colors duration-state-change {{ $active === 'riwayat' ? 'text-pure-white bg-charcoal' : 'text-charcoal hover:bg-pure-white/25' }}">Riwayat</a>
           <a href="{{ route('pelanggan.dashboard') }}" class="font-label text-label-sm px-3.5 py-2 rounded-full transition-colors duration-state-change {{ $active === 'dashboard' ? 'text-pure-white bg-charcoal' : 'text-charcoal hover:bg-pure-white/25' }}">Portal</a>
+          <a href="{{ route('pelanggan.pemesanan.create') }}" class="inline-flex items-center px-4 py-2 rounded-full font-label text-label-sm uppercase {{ $active === 'pesan' ? 'bg-charcoal text-pure-white' : 'bg-pure-white text-charcoal-text hover:bg-soft-gray' }}">Pesan Sekarang</a>
 
           <div class="relative ml-1 shrink-0">
             <button id="customer-account-pill" type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="customer-account-dropdown" class="inline-flex items-center gap-gutter-xs bg-pure-white text-charcoal-text hover:bg-soft-gray pl-1.5 pr-3 py-1 rounded-full shadow-md transition-colors duration-state-change">
@@ -31,6 +33,10 @@
                 <a href="{{ route('pelanggan.profil') }}" role="menuitem" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-xl {{ $active === 'profil' ? 'bg-soft-gray text-light-primary' : 'text-charcoal-text hover:bg-soft-gray' }} font-label text-label-sm">
                   <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
                   <span>Profil Saya</span>
+                </a>
+                <a href="{{ route('pelanggan.pemesanan.index') }}" role="menuitem" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-xl text-charcoal-text hover:bg-soft-gray font-label text-label-sm">
+                  <span class="material-symbols-outlined text-title-md text-muted-slate" aria-hidden="true">receipt_long</span>
+                  <span>Riwayat Pemesanan</span>
                 </a>
                 <a href="{{ route('pelanggan.dashboard') }}" role="menuitem" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-xl text-charcoal-text hover:bg-soft-gray font-label text-label-sm">
                   <span class="material-symbols-outlined text-title-md text-muted-slate" aria-hidden="true">dashboard</span>

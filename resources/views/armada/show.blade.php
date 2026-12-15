@@ -118,13 +118,25 @@
 
           <!-- Actions -->
           <div class="flex flex-col gap-gutter-sm pt-2">
-            <a href="{{ route('kalender.index', ['bus' => $bus->id]) }}" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-full bg-light-primary hover:bg-brand-orange text-pure-white font-label text-label-lg uppercase transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            @if (auth()->user()?->isStaff())
+              <a href="{{ route(auth()->user()->dashboardRouteName()) }}" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-full bg-charcoal hover:bg-brand-orange text-pure-white font-label text-label-lg uppercase transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+                <span>Buka Dashboard Staf</span>
+              </a>
+            @elseif ($bus->isTersedia())
+              <a href="{{ route('pelanggan.pemesanan.create', ['bus' => $bus->id]) }}" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-full bg-light-primary hover:bg-brand-orange text-pure-white font-label text-label-lg uppercase transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_available</span>
+                <span>Pesan Armada Ini</span>
+              </a>
+            @else
+              <span class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-full bg-soft-gray border border-light-outline-variant text-muted-slate font-label text-label-lg uppercase cursor-not-allowed">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">block</span>
+                <span>Unit Sedang Tidak Tersedia</span>
+              </span>
+            @endif
+            <a href="{{ route('kalender.index', ['bus' => $bus->id]) }}" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3 rounded-full border border-light-outline-variant bg-pure-white hover:bg-soft-gray text-charcoal-text font-label text-label-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">calendar_month</span>
               <span>Cek Kalender Ketersediaan</span>
-            </a>
-            <a href="{{ auth()->check() ? route('pelanggan.dashboard') : route('login') }}" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3 rounded-full border border-light-outline-variant bg-pure-white hover:bg-soft-gray text-charcoal-text font-label text-label-sm transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">event_available</span>
-              <span>{{ auth()->check() ? 'Buka Portal Pelanggan' : 'Masuk untuk Memesan' }}</span>
             </a>
           </div>
         </aside>

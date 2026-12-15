@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\CustomerAuthController;
 use App\Http\Controllers\Auth\StaffAuthController;
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BusCatalogController;
 use App\Http\Controllers\CustomerDashboardController;
 use App\Http\Controllers\CustomerProfileController;
@@ -46,6 +47,14 @@ Route::middleware(['auth', 'role:Pelanggan'])->prefix('pelanggan')->name('pelang
     Route::get('/profil', [CustomerProfileController::class, 'edit'])->name('profil');
     Route::put('/profil', [CustomerProfileController::class, 'updateProfile'])->name('profil.update');
     Route::put('/profil/password', [CustomerProfileController::class, 'updatePassword'])->name('profil.password');
+
+    // Pemesanan (C05, C08)
+    Route::get('/pemesanan', [BookingController::class, 'index'])->name('pemesanan.index');
+    Route::get('/pemesanan/baru', [BookingController::class, 'create'])->name('pemesanan.create');
+    Route::get('/pemesanan/ketersediaan', [BookingController::class, 'availability'])->name('pemesanan.availability');
+    Route::post('/pemesanan', [BookingController::class, 'store'])->name('pemesanan.store');
+    Route::get('/pemesanan/{booking}', [BookingController::class, 'show'])->name('pemesanan.show');
+    Route::post('/pemesanan/{booking}/batal', [BookingController::class, 'cancel'])->name('pemesanan.cancel');
 });
 
 // Portal Internal RBAC (Admin, Owner, Karyawan)

@@ -19,10 +19,10 @@ return new class extends Migration
             $table->string('plat_nomor', 15)->unique();
             $table->unsignedInteger('kapasitas');
             $table->string('label_kapasitas', 60);
-            $table->string('deskripsi', 255)->nullable();
-            $table->string('fasilitas', 255)->nullable();
+            $table->text('deskripsi')->nullable();
+            $table->string('fasilitas', 500)->nullable();
             $table->decimal('tarif_per_hari', 12, 2);
-            $table->string('foto', 255)->nullable();
+            $table->string('foto', 1024)->nullable();
             $table->string('status', 30)->default('Tersedia');
             $table->timestamps();
         });

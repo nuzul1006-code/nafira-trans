@@ -35,7 +35,7 @@
             </div>
 
             @auth
-              <a href="{{ route('pelanggan.dashboard') }}" class="inline-flex items-center justify-center gap-gutter-xs bg-charcoal text-pure-white border border-pure-white/40 hover:bg-charcoal-elevated px-4 py-2 rounded-full transition-colors duration-state-change shrink-0">
+              <a href="{{ route(Auth::user()->dashboardRouteName()) }}" class="inline-flex items-center justify-center gap-gutter-xs bg-charcoal text-pure-white border border-pure-white/40 hover:bg-charcoal-elevated px-4 py-2 rounded-full transition-colors duration-state-change shrink-0">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_circle</span>
                 <span class="font-label text-label-sm uppercase tracking-wide">{{ Str::limit(Auth::user()->name, 16) }}</span>
               </a>
@@ -230,7 +230,11 @@
           @foreach ($buses as $bus)
             @php
               $isHidden = $selectedCategory !== 'all' && $bus->kategori !== $selectedCategory;
-              $actionUrl = auth()->check() ? route('pelanggan.dashboard') : route('login');
+              $bookParams = array_filter([
+                'bus' => $bus->id,
+                'tgl_mulai' => $hasSearchFilter ? $tglBerangkat : null,
+                'tgl_selesai' => $hasSearchFilter ? $tglSelesai : null,
+              ]);
             @endphp
             <article
               data-fleet="{{ $bus->kategori }}"
@@ -280,14 +284,23 @@
                 <span class="font-title text-title-md text-charcoal-text tabular-nums">
                   {{ $bus->formattedTarif() }} <span class="font-body text-body-md text-muted-slate">/hari</span>
                 </span>
-                <div class="flex items-center gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
                   <a href="{{ route('armada.show', $bus) }}" class="inline-flex items-center px-4 py-2.5 rounded-full border border-light-outline-variant hover:border-brand-orange text-charcoal-text font-label text-label-sm transition-colors duration-state-change">
                     Detail
                   </a>
-                  <a href="{{ route('kalender.index', ['bus' => $bus->id]) }}" class="inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white transition-colors duration-state-change">
-                    <span class="font-label text-label-lg">Cek Jadwal</span>
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  <a href="{{ route('kalender.index', ['bus' => $bus->id]) }}" class="inline-flex items-center px-4 py-2.5 rounded-full border border-light-outline-variant hover:border-brand-orange text-charcoal-text font-label text-label-sm transition-colors duration-state-change">
+                    Jadwal
                   </a>
+                  @if (auth()->user()?->isStaff())
+                    <a href="{{ route(auth()->user()->dashboardRouteName()) }}" class="inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded-full bg-charcoal hover:bg-brand-orange text-pure-white transition-colors duration-state-change">
+                      <span class="font-label text-label-lg">Dashboard</span>
+                    </a>
+                  @elseif ($bus->isTersedia())
+                    <a href="{{ route('pelanggan.pemesanan.create', $bookParams) }}" data-bus-id="{{ $bus->id }}" class="fleet-book-link inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white transition-colors duration-state-change">
+                      <span class="font-label text-label-lg">Pesan</span>
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                    </a>
+                  @endif
                 </div>
               </footer>
             </article>
@@ -488,10 +501,17 @@
                   <span class="font-body text-body-md text-muted-slate">/hari</span>
                 </div>
               </div>
-              <a href="{{ auth()->check() ? route('pelanggan.dashboard') : route('register') }}" class="inline-flex items-center justify-center gap-gutter-xs px-8 py-3.5 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white shadow-md transition-colors duration-state-change">
-                <span class="font-label text-label-lg">{{ auth()->check() ? 'Buka Portal Pelanggan' : 'Daftar & Pesan Sekarang' }}</span>
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-              </a>
+              @if (auth()->user()?->isStaff())
+                <a href="{{ route(auth()->user()->dashboardRouteName()) }}" class="inline-flex items-center justify-center gap-gutter-xs px-8 py-3.5 rounded-full bg-charcoal hover:bg-brand-orange text-pure-white shadow-md transition-colors duration-state-change">
+                  <span class="font-label text-label-lg">Buka Dashboard Staf</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              @else
+                <a href="{{ route('pelanggan.pemesanan.create', ['bus' => $featuredBus->id]) }}" class="inline-flex items-center justify-center gap-gutter-xs px-8 py-3.5 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white shadow-md transition-colors duration-state-change">
+                  <span class="font-label text-label-lg">Pesan Armada Ini</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              @endif
             </div>
           </article>
         @endif
@@ -549,7 +569,16 @@
           var selected = select.value;
 
           applyFleetFilter(selected);
-          feedback.textContent = 'Armada tersedia untuk jadwal ' + tglBerangkat + ' s.d. ' + tglSelesai + '. Silakan pilih bus di katalog bawah.';
+          var bookBaseUrl = @json(route('pelanggan.pemesanan.create'));
+          document.querySelectorAll('.fleet-book-link').forEach(function (link) {
+            var busId = link.getAttribute('data-bus-id');
+            var params = new URLSearchParams();
+            if (busId) params.set('bus', busId);
+            if (tglBerangkat) params.set('tgl_mulai', tglBerangkat);
+            if (tglSelesai) params.set('tgl_selesai', tglSelesai);
+            link.href = bookBaseUrl + '?' + params.toString();
+          });
+          feedback.textContent = 'Armada tersedia untuk jadwal ' + tglBerangkat + ' s.d. ' + tglSelesai + '. Klik tombol Pesan pada bus pilihan Anda.';
           feedback.classList.remove('hidden');
 
           var armadaSection = document.getElementById('armada');

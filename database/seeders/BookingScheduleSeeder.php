@@ -102,7 +102,9 @@ class BookingScheduleSeeder extends Seeder
                     'titik_jemput' => $item['titik_jemput'],
                     'jumlah_penumpang' => $item['jumlah_penumpang'],
                     'total_biaya' => $total,
-                    'batas_bayar' => $item['tgl_mulai']->copy()->subDay()->setTime(18, 0),
+                    'batas_bayar' => $item['status'] === Booking::STATUS_MENUNGGU_PEMBAYARAN
+                        ? now()->addHours(Booking::BATAS_BAYAR_JAM)
+                        : $item['tgl_mulai']->copy()->subDay()->setTime(18, 0),
                     'status' => $item['status'],
                 ]
             );

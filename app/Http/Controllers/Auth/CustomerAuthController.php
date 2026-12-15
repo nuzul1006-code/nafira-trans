@@ -102,7 +102,7 @@ class CustomerAuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('pelanggan.dashboard')
+        return redirect()->intended(route('pelanggan.dashboard'))
             ->with('status', 'Pendaftaran berhasil! Selamat datang di Nafira Trans, ' . $user->name . '.');
     }
 

@@ -64,7 +64,7 @@ class Bus extends Model
         $monthEnd = $monthStart->copy()->endOfMonth();
 
         $bookings = $this->bookings()
-            ->where('status', '!=', Booking::STATUS_DIBATALKAN)
+            ->aktif()
             ->whereDate('tgl_mulai', '<=', $monthEnd->toDateString())
             ->whereDate('tgl_selesai', '>=', $monthStart->toDateString())
             ->get(['tgl_mulai', 'tgl_selesai']);

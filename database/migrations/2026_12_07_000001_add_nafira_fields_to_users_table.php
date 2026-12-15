@@ -15,7 +15,7 @@ return new class extends Migration
             $table->string('no_hp', 20)->nullable()->after('password');
             $table->string('role', 20)->default('Pelanggan')->after('no_hp');
             $table->string('google_id')->nullable()->unique()->after('role');
-            $table->string('avatar')->nullable()->after('google_id');
+            $table->string('avatar', 1024)->nullable()->after('google_id');
             $table->boolean('is_active')->default(true)->after('avatar');
         });
     }

@@ -92,10 +92,17 @@
             <a id="detail-bus-link" href="{{ $selectedBus ? route('armada.show', $selectedBus) : route('armada.index') }}" class="inline-flex items-center justify-center gap-gutter-xs px-5 py-3 rounded-full border border-light-outline-variant bg-pure-white hover:bg-soft-gray text-charcoal-text font-label text-label-sm">
               <span>Lihat Detail Bus</span>
             </a>
-            <a href="{{ auth()->check() ? route('pelanggan.dashboard') : route('login') }}" class="inline-flex items-center justify-center gap-gutter-xs px-6 py-3 rounded-full bg-light-primary hover:bg-brand-orange text-pure-white font-label text-label-lg uppercase transition-colors duration-state-change">
-              <span>{{ auth()->check() ? 'Portal Pelanggan' : 'Masuk untuk Pesan' }}</span>
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-            </a>
+            @if (auth()->user()?->isStaff())
+              <a href="{{ route(auth()->user()->dashboardRouteName()) }}" class="inline-flex items-center justify-center gap-gutter-xs px-6 py-3 rounded-full bg-charcoal hover:bg-brand-orange text-pure-white font-label text-label-lg uppercase transition-colors duration-state-change">
+                <span>Dashboard Staf</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            @else
+              <a id="booking-cta-link" href="{{ route('pelanggan.pemesanan.create', array_filter(['bus' => $selectedBus?->id])) }}" class="inline-flex items-center justify-center gap-gutter-xs px-6 py-3 rounded-full bg-light-primary hover:bg-brand-orange text-pure-white font-label text-label-lg uppercase transition-colors duration-state-change">
+                <span id="booking-cta-label">Lanjut ke Form Pemesanan</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            @endif
           </div>
         </div>
       </section>
@@ -120,8 +127,11 @@
       var monthLabel = document.getElementById('month-label');
       var summary = document.getElementById('selection-summary');
       var detailLink = document.getElementById('detail-bus-link');
+      var bookingCtaLink = document.getElementById('booking-cta-link');
       var eventsEndpoint = @json(route('kalender.events'));
       var detailBaseUrl = @json(url('/armada'));
+      var bookingBaseUrl = @json(route('pelanggan.pemesanan.create'));
+      var minBookingDate = @json(now()->addDay()->toDateString());
 
       function formatRupiah(amount) {
         return 'Rp ' + Number(amount).toLocaleString('id-ID');
@@ -131,16 +141,34 @@
         return n < 10 ? '0' + n : String(n);
       }
 
+      function updateBookingLink(sortedDates) {
+        if (!bookingCtaLink || !selector) return;
+        var params = new URLSearchParams();
+        if (selector.value) {
+          params.set('bus', selector.value);
+        }
+        if (sortedDates.length > 0) {
+          params.set('tgl_mulai', sortedDates[0]);
+          params.set('tgl_selesai', sortedDates[sortedDates.length - 1]);
+        }
+        var qs = params.toString();
+        bookingCtaLink.href = bookingBaseUrl + (qs ? '?' + qs : '');
+      }
+
       function updateSummary() {
         var opt = selector.options[selector.selectedIndex];
         var rate = Number(opt ? opt.dataset.rate : 0);
         var sorted = Array.from(selectedDates).sort();
+        updateBookingLink(sorted);
         if (sorted.length === 0) {
-          summary.textContent = 'Klik tanggal tersedia di atas untuk menghitung estimasi biaya sewa.';
+          summary.textContent = 'Klik tanggal tersedia (minimal H-1) di atas untuk menghitung estimasi biaya sewa.';
           return;
         }
-        var total = sorted.length * rate;
-        summary.textContent = sorted.length + ' Hari dipilih (' + sorted[0] + (sorted.length > 1 ? ' s.d. ' + sorted[sorted.length - 1] : '') + ') • Estimasi ' + formatRupiah(total);
+        var startDate = new Date(sorted[0] + 'T00:00:00');
+        var endDate = new Date(sorted[sorted.length - 1] + 'T00:00:00');
+        var rangeDays = Math.round((endDate - startDate) / 86400000) + 1;
+        var total = rangeDays * rate;
+        summary.textContent = rangeDays + ' Hari sewa (' + sorted[0] + (rangeDays > 1 ? ' s.d. ' + sorted[sorted.length - 1] : '') + ') • Estimasi ' + formatRupiah(total);
       }
 
       function renderCalendar() {
@@ -160,6 +188,7 @@
         for (var day = 1; day <= daysInMonth; day++) {
           var dateStr = currentYear + '-' + pad2(currentMonth) + '-' + pad2(day);
           var isBooked = bookedDates.has(dateStr);
+          var isPastOrToday = dateStr < minBookingDate;
           var isSelected = selectedDates.has(dateStr);
 
           var btn = document.createElement('button');
@@ -171,13 +200,17 @@
             btn.disabled = true;
             btn.title = 'Sudah dipesan';
             btn.className = 'h-14 rounded-xl border border-light-error/40 bg-light-error/10 text-light-error font-label text-label-lg cursor-not-allowed line-through';
+          } else if (isPastOrToday) {
+            btn.disabled = true;
+            btn.title = 'Pemesanan minimal H-1 sebelum keberangkatan';
+            btn.className = 'h-14 rounded-xl border border-light-outline-variant/60 bg-soft-gray text-muted-slate/60 font-label text-label-lg cursor-not-allowed';
           } else if (isSelected) {
             btn.className = 'h-14 rounded-xl border border-light-primary bg-light-primary text-pure-white font-label text-label-lg shadow-sm';
           } else {
             btn.className = 'h-14 rounded-xl border border-emerald-text/30 bg-emerald-bg text-emerald-text hover:border-brand-orange font-label text-label-lg transition-colors duration-state-change';
           }
 
-          if (!isBooked) {
+          if (!isBooked && !isPastOrToday) {
             btn.addEventListener('click', (function (d) {
               return function () {
                 if (selectedDates.has(d)) {
