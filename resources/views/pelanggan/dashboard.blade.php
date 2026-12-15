@@ -18,7 +18,7 @@
       <!-- Customer Profile Summary -->
       <section class="bg-pure-white rounded-2xl border border-light-outline-variant p-6 md:p-8 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
         <div class="flex items-center gap-gutter-md">
-          <span class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-orange text-pure-white font-headline text-headline-md shrink-0">
+          <span class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-light-primary text-pure-white font-headline text-headline-md shrink-0">
             {{ $user->initials() }}
           </span>
           <div class="flex flex-col gap-gutter-xs">
@@ -55,7 +55,7 @@
       <section class="bg-pure-white rounded-2xl border border-light-outline-variant p-6 md:p-8 shadow-sm flex flex-col gap-gutter-md">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
           <div>
-            <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">C08 • Ringkasan Pesanan</span>
+            <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">Ringkasan Pesanan</span>
             <h2 class="font-headline text-title-lg text-charcoal-text">Pesanan Terbaru Saya</h2>
           </div>
           <a href="{{ route('pelanggan.pemesanan.index') }}" class="inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-sm">
@@ -108,7 +108,7 @@
           Pemesanan armada (C05) kini dilengkapi validasi aturan H-1, kapasitas kursi, kalkulasi tarif otomatis, serta proteksi transaksi <code class="font-mono text-dark-primary">DB::transaction + lockForUpdate()</code> untuk mencegah jadwal ganda. Tahap berikutnya akan mengaktifkan pembayaran otomatis Midtrans Snap &amp; E-Invoice PDF.
         </p>
         <div class="flex flex-wrap gap-gutter-sm pt-1">
-          <a href="{{ route('pelanggan.pemesanan.create') }}" class="inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded-full bg-brand-orange hover:bg-brand-orange-hover text-pure-white font-label text-label-sm">
+          <a href="{{ route('pelanggan.pemesanan.create') }}" class="inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded-full bg-brand-orange hover:bg-brand-orange-hover text-charcoal font-label text-label-sm">
             <span>Buat Pemesanan Baru</span>
           </a>
           <a href="{{ route('kalender.index') }}" class="inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded-full bg-pure-white text-charcoal-text hover:bg-soft-gray font-label text-label-sm">

@@ -6,7 +6,7 @@
 @section('content')
   @php $selectedRole = old('role', 'Admin'); @endphp
 
-  <div class="min-h-screen flex flex-col items-center justify-center p-6 relative overflow-hidden" style="background: radial-gradient(circle at top right, rgba(242,101,34,0.18), transparent 52%), #141210;">
+  <div class="min-h-screen flex flex-col items-center justify-center p-6 relative overflow-hidden" style="background: radial-gradient(circle at top right, rgba(88,197,254,0.20), transparent 52%), #19475F;">
 
     <main class="w-full max-w-md bg-pure-white rounded-3xl shadow-2xl border border-light-outline-variant p-8 flex flex-col gap-gutter-lg relative z-10">
       <!-- Brand Header -->
@@ -15,7 +15,7 @@
           <img src="{{ asset('logo-nafira-trans.png') }}" alt="Logo Nafira Trans" class="w-full h-full object-contain">
         </div>
         <div>
-          <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">A01 • PORTAL INTERNAL RBAC</span>
+          <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">PORTAL INTERNAL RBAC</span>
           <h1 class="font-headline text-headline-md text-charcoal-text mt-1">Masuk Portal Internal</h1>
           <p class="font-body text-body-md text-muted-slate mt-1 text-pretty">Akses terpadu untuk Admin, Owner, dan Karyawan PO Nafira Trans sesuai hak akses akun.</p>
         </div>
@@ -85,7 +85,7 @@
         </div>
 
         <div class="flex flex-col gap-gutter-sm mt-1">
-          <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-full bg-light-primary hover:bg-brand-orange text-pure-white font-label text-label-lg uppercase transition-colors duration-state-change shadow-sm">
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white font-label text-label-lg uppercase transition-colors duration-state-change shadow-sm">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
             <span>Masuk ke Dashboard</span>
           </button>
@@ -94,8 +94,10 @@
       </form>
 
       <div class="pt-4 border-t border-light-outline-variant flex items-center justify-between text-body-md">
-        <a href="{{ route('home') }}" class="inline-flex items-center gap-1 text-muted-slate hover:text-charcoal-text font-label text-label-sm">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <a href="{{ route('home') }}" class="inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full bg-black hover:bg-neutral-800 text-pure-white font-label text-label-sm shadow-sm hover:shadow-md transition-all duration-state-change group">
+          <span class="w-6 h-6 rounded-full bg-pure-white/15 group-hover:bg-pure-white/25 text-pure-white flex items-center justify-center transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md group-hover:-translate-x-0.5 transition-transform duration-state-change" aria-hidden="true">arrow_back</span>
+          </span>
           <span>Kembali ke Beranda</span>
         </a>
         <a href="{{ route('login') }}" class="font-label text-label-sm text-light-primary hover:underline">Login Pelanggan</a>

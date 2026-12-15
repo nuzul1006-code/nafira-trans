@@ -26,7 +26,7 @@
       <!-- Header -->
       <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
         <div>
-          <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">C05 • Formulir Reservasi Resmi</span>
+          <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">Formulir Reservasi Resmi</span>
           <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-charcoal-text">Form Pemesanan Armada</h1>
         </div>
         <a href="{{ route('kalender.index', ['bus' => $busId]) }}" class="inline-flex items-center gap-gutter-xs text-light-primary font-label text-label-sm hover:underline">
@@ -184,7 +184,7 @@
           </div>
 
           <div class="flex flex-col gap-gutter-sm">
-            <button id="submit-btn" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-full bg-light-primary hover:bg-brand-orange text-pure-white font-label text-label-lg uppercase transition-colors duration-state-change disabled:opacity-50 disabled:cursor-not-allowed">
+            <button id="submit-btn" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white font-label text-label-lg uppercase transition-colors duration-state-change disabled:opacity-50 disabled:cursor-not-allowed">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
               <span>Kirim Pesanan</span>
             </button>

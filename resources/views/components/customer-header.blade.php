@@ -15,7 +15,7 @@
         @if (Auth::user()->role === \App\Models\User::ROLE_PELANGGAN)
           <a href="{{ route('pelanggan.pemesanan.index') }}" class="font-label text-label-sm px-3.5 py-2 rounded-full transition-colors duration-state-change {{ $active === 'riwayat' ? 'text-pure-white bg-charcoal' : 'text-charcoal hover:bg-pure-white/25' }}">Riwayat</a>
           <a href="{{ route('pelanggan.dashboard') }}" class="font-label text-label-sm px-3.5 py-2 rounded-full transition-colors duration-state-change {{ $active === 'dashboard' ? 'text-pure-white bg-charcoal' : 'text-charcoal hover:bg-pure-white/25' }}">Portal</a>
-          <a href="{{ route('pelanggan.pemesanan.create') }}" class="inline-flex items-center px-4 py-2 rounded-full font-label text-label-sm uppercase {{ $active === 'pesan' ? 'bg-charcoal text-pure-white' : 'bg-pure-white text-charcoal-text hover:bg-soft-gray' }}">Pesan Sekarang</a>
+          <a href="{{ route('pelanggan.pemesanan.create') }}" class="inline-flex items-center px-4 py-2 rounded-full font-label text-label-sm ml-1 {{ $active === 'pesan' ? 'bg-charcoal text-pure-white' : 'bg-pure-white text-charcoal-text hover:bg-soft-gray' }}">Pesan Sekarang</a>
 
           <div class="relative ml-1 shrink-0">
             <button id="customer-account-pill" type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="customer-account-dropdown" class="inline-flex items-center gap-gutter-xs bg-pure-white text-charcoal-text hover:bg-soft-gray pl-1.5 pr-3 py-1 rounded-full shadow-md transition-colors duration-state-change">
@@ -59,7 +59,7 @@
             </div>
           </div>
         @else
-          <a href="{{ route(Auth::user()->dashboardRouteName()) }}" class="inline-flex items-center gap-gutter-xs bg-charcoal text-pure-white px-4 py-2 rounded-full ml-1 font-label text-label-sm uppercase">
+          <a href="{{ route(Auth::user()->dashboardRouteName()) }}" class="inline-flex items-center gap-gutter-xs bg-charcoal text-pure-white px-4 py-2 rounded-full ml-1 font-label text-label-sm">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield_person</span>
             <span>Dashboard {{ Auth::user()->role }}</span>
           </a>
@@ -67,10 +67,10 @@
       @else
         <a href="{{ route('login') }}" class="inline-flex items-center gap-gutter-xs bg-charcoal text-pure-white border border-pure-white/40 hover:bg-charcoal-elevated px-4 py-2 rounded-full ml-1 transition-colors duration-state-change shrink-0">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
-          <span class="font-label text-label-sm uppercase">Masuk</span>
+          <span class="font-label text-label-sm">Masuk</span>
         </a>
-        <a href="{{ route('register') }}" class="inline-flex items-center bg-pure-white text-charcoal-text hover:bg-soft-gray px-4 py-2 rounded-full ml-1 font-label text-label-sm uppercase">
-          Daftar
+        <a href="{{ route('pelanggan.pemesanan.create') }}" class="inline-flex items-center bg-pure-white text-charcoal-text hover:bg-soft-gray px-4 py-2 rounded-full ml-1 font-label text-label-sm">
+          Pesan Sekarang
         </a>
       @endauth
     </nav>

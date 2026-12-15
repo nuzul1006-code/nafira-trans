@@ -24,34 +24,34 @@
             <x-brand-badge subtitle="BUS PARIWISATA INDRAMAYU" />
           </a>
 
-          <!-- Vibrant Orange Pill Navigation Bar -->
+          <!-- Sky Blue Pill Navigation Bar -->
           <nav aria-label="Navigasi Utama" class="w-full lg:w-auto bg-brand-orange rounded-full px-3 py-2 shadow-xl flex flex-wrap items-center justify-center lg:justify-between gap-gutter-xs lg:gap-gutter-sm">
             <div class="flex flex-wrap items-center justify-center gap-gutter-xs lg:gap-gutter-sm px-2">
-              <a href="#beranda" class="font-label text-label-sm text-pure-white bg-charcoal px-3.5 py-2 rounded-full transition-colors duration-state-change">BERANDA</a>
-              <a href="{{ route('armada.index') }}" class="font-label text-label-sm text-charcoal hover:bg-pure-white/25 px-3.5 py-2 rounded-full transition-colors duration-state-change">ARMADA</a>
-              <a href="{{ route('kalender.index') }}" class="font-label text-label-sm text-charcoal hover:bg-pure-white/25 px-3.5 py-2 rounded-full transition-colors duration-state-change">KALENDER</a>
-              <a href="#tentang-kami" class="font-label text-label-sm text-charcoal hover:bg-pure-white/25 px-3.5 py-2 rounded-full transition-colors duration-state-change">TENTANG KAMI</a>
-              <a href="#kontak" class="font-label text-label-sm text-charcoal hover:bg-pure-white/25 px-3.5 py-2 rounded-full transition-colors duration-state-change">KONTAK</a>
+              <a href="#beranda" class="font-label text-label-sm text-pure-white bg-charcoal px-3.5 py-2 rounded-full transition-colors duration-state-change">Beranda</a>
+              <a href="{{ route('armada.index') }}" class="font-label text-label-sm text-charcoal hover:bg-pure-white/25 px-3.5 py-2 rounded-full transition-colors duration-state-change">Armada</a>
+              <a href="{{ route('kalender.index') }}" class="font-label text-label-sm text-charcoal hover:bg-pure-white/25 px-3.5 py-2 rounded-full transition-colors duration-state-change">Kalender</a>
+              <a href="#tentang-kami" class="font-label text-label-sm text-charcoal hover:bg-pure-white/25 px-3.5 py-2 rounded-full transition-colors duration-state-change">Tentang Kami</a>
+              <a href="#kontak" class="font-label text-label-sm text-charcoal hover:bg-pure-white/25 px-3.5 py-2 rounded-full transition-colors duration-state-change">Kontak</a>
             </div>
 
             @auth
               <a href="{{ route(Auth::user()->dashboardRouteName()) }}" class="inline-flex items-center justify-center gap-gutter-xs bg-charcoal text-pure-white border border-pure-white/40 hover:bg-charcoal-elevated px-4 py-2 rounded-full transition-colors duration-state-change shrink-0">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_circle</span>
-                <span class="font-label text-label-sm uppercase tracking-wide">{{ Str::limit(Auth::user()->name, 16) }}</span>
+                <span class="font-label text-label-sm">{{ Str::limit(Auth::user()->name, 16) }}</span>
               </a>
               <form method="POST" action="{{ route('logout') }}" class="inline">
                 @csrf
-                <button type="submit" class="inline-flex items-center justify-center bg-pure-white text-charcoal-text hover:bg-soft-gray px-4 py-2 rounded-full shadow-sm transition-colors duration-state-change shrink-0 font-label text-label-sm uppercase tracking-wide">
+                <button type="submit" class="inline-flex items-center justify-center bg-pure-white text-charcoal-text hover:bg-soft-gray px-4 py-2 rounded-full shadow-sm transition-colors duration-state-change shrink-0 font-label text-label-sm">
                   Keluar
                 </button>
               </form>
             @else
               <a href="{{ route('login') }}" class="inline-flex items-center justify-center gap-gutter-xs bg-charcoal text-pure-white border border-pure-white/40 hover:bg-charcoal-elevated px-4 py-2 rounded-full transition-colors duration-state-change shrink-0">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
-                <span class="font-label text-label-sm uppercase tracking-wide">Masuk</span>
+                <span class="font-label text-label-sm">Masuk</span>
               </a>
-              <a href="{{ route('register') }}" class="inline-flex items-center justify-center bg-pure-white text-charcoal-text hover:bg-soft-gray px-5 py-2 rounded-full shadow-sm transition-colors duration-state-change shrink-0">
-                <span class="font-label text-label-sm uppercase tracking-wide">DAFTAR SEKARANG</span>
+              <a href="{{ route('pelanggan.pemesanan.create') }}" class="inline-flex items-center justify-center bg-pure-white text-charcoal-text hover:bg-soft-gray px-5 py-2 rounded-full shadow-sm transition-colors duration-state-change shrink-0">
+                <span class="font-label text-label-sm">Pesan Sekarang</span>
               </a>
             @endauth
           </nav>
@@ -79,7 +79,7 @@
           <div class="lg:col-span-5 flex justify-center lg:justify-end">
             <div class="relative p-2 rounded-full bg-charcoal-elevated border-4 border-brand-orange shadow-2xl">
               <img
-                src="https://lh3.googleusercontent.com/aida/ALJJyrBvyghuCa9slHrnxm1w2xBuLkBFguIs2PgGb3GHbPCo0D-mEbAliTDSQuRMAFLhUHjNwMr08nZJ0uJ_2k4hvrfEkdVzuB9NL-kn9M625Zn9EAaktgCcGvx4o-4EsGEcEKu2czUZNTBBMKy44tX_z3ukHmb_sut1cmx6YuAITykLlXQhdnceTDJ_wwobvcY_IvbGGiXZH-j16AdOH14M3aJw1t44m-tjKbtIWA1KRFioIYlSfHsQz_lEV3QJnA"
+                src="https://lh3.googleusercontent.com/aida/ALJJyrBnddtlU6-86ADV1sVvf14o5SAWWiMEAKqt5zM5LdVMBQiTdgqHMSFeBqolXQ_Wqjump1Yts-H3sze0XYs9ztK0s0aXiUFkh9004y53U0bgSihzp52x8xrE9UnBWi6Iq0aQ5hUtdzZl6Y5FnObiUyfoPa9V583V-OGYkYtvFWtVuWVk_w7D5GleuYSog4wgvglp_XrAdmPU9omGYCb-vkqZB5ZzjgVPEPFA3Dtm9RlH7SioeAISamcIDaBzOg"
                 alt="Bus Pariwisata Modern PO Nafira Trans"
                 data-fallback="true"
                 class="w-72 h-72 lg:w-80 lg:h-80 object-cover rounded-full"
@@ -292,7 +292,7 @@
                     Jadwal
                   </a>
                   @if (auth()->user()?->isStaff())
-                    <a href="{{ route(auth()->user()->dashboardRouteName()) }}" class="inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded-full bg-charcoal hover:bg-brand-orange text-pure-white transition-colors duration-state-change">
+                    <a href="{{ route(auth()->user()->dashboardRouteName()) }}" class="inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded-full bg-charcoal hover:bg-charcoal-elevated text-pure-white transition-colors duration-state-change">
                       <span class="font-label text-label-lg">Dashboard</span>
                     </a>
                   @elseif ($bus->isTersedia())
@@ -328,13 +328,13 @@
             <!-- Collage -->
             <div class="relative pb-12 pr-6">
               <img
-                src="https://lh3.googleusercontent.com/aida/ALJJyrBCKa8rq-XXeua3QeLp-he4I73vlRWkpETGpyQMdd4axpzUJF3Y8YaJEQCVqnm7N0Pz_aZ8zRHm-Xl7XL5NUqjJmQ8NV_RsvwBjapKXGSuEekuHBOaxsb40fP0mvbBh_H06sLx54AuFqnZCeh3K3htYudkPLlh5PaJ3jxgPC_hYww8s9NsiHAUAMrn0UMQW7lros5K4SAtAO2ThmphY4iZqt9UOnvKDXbpRF4QjO0ABRNQ3zdO5MZLK0ALtVg"
+                src="https://lh3.googleusercontent.com/aida/ALJJyrDI13rwB38o1xmj7PnnxSPUhaDZgF7i8sJBhCq2QgUbuprqVtu3pPq8o_iUdi9KII4pgIy2XTX6mPsvVm5ZLCsf0VzlvES_HN_o9Tai4o73ZLB7NogpR0IPK-vZLEV6cK-EnMCi6DDYTWqrkzLUvKD9vpq7UVbkmiyWXgpn96FJFMbfD7CEGLze0_aHvSeupjka2ZF4rG6rw47B6KUWnx1Bt4mylxTVNWF5I58vfL_CDBwjVmM9ML-rRCrKPQ"
                 alt="Interior kabin mewah bus pariwisata Nafira Trans"
                 data-fallback="true"
                 class="w-11/12 h-80 object-cover rounded-2xl shadow-lg border-4 border-pure-white"
               >
               <img
-                src="https://lh3.googleusercontent.com/aida/ALJJyrAFJBGsnYt49soZcJOEjeVAMoamtBgPK7qlhfHHzBYlYvwu1WsQF0tbfgdhOGv7_tPA5gvEBDudClclJRwOFTunFicuDqG7HGTReKb28LaJ-oP6YeGeOnKass_ai11gJ3EuuO2XR6vrEwdSbp1j5a3ZUfiIoDIimCdPT1w3GlODcVUx9PHH0NskSMav-3yoL6avpwrDjXhq3_aQien8lf4-Yqjv-Q78FFlsttdkigEmCT7e0HMSxlkp4BIP"
+                src="https://lh3.googleusercontent.com/aida/ALJJyrBZOKhivRS_h1tAIfCJW0P8Mb6EEwlgieT0ocevZVd7g98LQzein_ortU2rZvOsTOXuhzU6o_4sP-ucCZ4E60F-4vsye9uxS7ImOV4MObpKZvSya91tgK440QVpZe60CHn163NfcpSi2HEwH23wkv2QAcFffqqwwW_4Pv7lPPsXpcDVZxL4aFGmciOs9OpmeHudtzeoApPYLUiZTes_fTSbs7GoMOW9HgXapUjtgDtvgp3FYQVIgXu6H7bI"
                 alt="Pengemudi profesional Nafira Trans"
                 data-fallback="true"
                 class="w-56 h-56 object-cover rounded-2xl shadow-2xl border-4 border-pure-white absolute bottom-0 right-0"
@@ -391,7 +391,7 @@
     <section id="cara-pesan" class="bg-brand-orange py-section-lg">
       <div class="max-w-7xl mx-auto px-page-margin">
         <div class="text-center mb-12">
-          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-pure-white text-balance">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-charcoal text-balance">
             Cara Pemesanan 3 Langkah
           </h2>
         </div>
@@ -502,7 +502,7 @@
                 </div>
               </div>
               @if (auth()->user()?->isStaff())
-                <a href="{{ route(auth()->user()->dashboardRouteName()) }}" class="inline-flex items-center justify-center gap-gutter-xs px-8 py-3.5 rounded-full bg-charcoal hover:bg-brand-orange text-pure-white shadow-md transition-colors duration-state-change">
+                <a href="{{ route(auth()->user()->dashboardRouteName()) }}" class="inline-flex items-center justify-center gap-gutter-xs px-8 py-3.5 rounded-full bg-charcoal hover:bg-charcoal-elevated text-pure-white shadow-md transition-colors duration-state-change">
                   <span class="font-label text-label-lg">Buka Dashboard Staf</span>
                   <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
                 </a>

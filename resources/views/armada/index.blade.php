@@ -13,7 +13,7 @@
       <section class="bg-pure-white rounded-2xl border border-light-outline-variant shadow-sm p-6 flex flex-col gap-gutter-md">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
           <div>
-            <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">G02 • {{ $counts['all'] }} Unit Armada Resmi</span>
+            <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">{{ $counts['all'] }} Unit Armada Resmi</span>
             <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-charcoal-text">Katalog Armada Nafira Trans</h1>
           </div>
           <form method="GET" action="{{ route('armada.index') }}" class="relative w-full md:w-80">
@@ -116,7 +116,7 @@
                 <div class="grid grid-cols-2 gap-gutter-xs">
                   <a href="{{ route('armada.show', $bus) }}" class="text-center py-2.5 rounded-full border border-light-outline-variant font-label text-label-sm text-charcoal-text hover:border-brand-orange transition-colors duration-state-change">Detail</a>
                   @if (auth()->user()?->isStaff())
-                    <a href="{{ route(auth()->user()->dashboardRouteName()) }}" class="text-center py-2.5 rounded-full bg-charcoal text-pure-white font-label text-label-sm hover:bg-brand-orange transition-colors duration-state-change">Portal Staf</a>
+                    <a href="{{ route(auth()->user()->dashboardRouteName()) }}" class="text-center py-2.5 rounded-full bg-charcoal text-pure-white font-label text-label-sm hover:bg-charcoal-elevated transition-colors duration-state-change">Portal Staf</a>
                   @elseif ($bus->isTersedia())
                     <a href="{{ route('pelanggan.pemesanan.create', ['bus' => $bus->id]) }}" class="text-center py-2.5 rounded-full bg-light-primary text-pure-white font-label text-label-sm hover:bg-brand-orange-hover transition-colors duration-state-change">Pesan Sekarang</a>
                   @else

@@ -12,7 +12,7 @@
       <!-- Page Header & Bus Selector -->
       <section class="bg-pure-white rounded-2xl border border-light-outline-variant shadow-sm p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
         <div>
-          <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">G04 • Jadwal Real-Time Database</span>
+          <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">Jadwal Real-Time Database</span>
           <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-charcoal-text">Kalender Ketersediaan Armada</h1>
           <p class="font-body text-body-md text-muted-slate mt-1">Pilih unit bus untuk melihat tanggal yang sudah terisi dan memilih rentang tanggal sewa Anda.</p>
         </div>
@@ -93,12 +93,12 @@
               <span>Lihat Detail Bus</span>
             </a>
             @if (auth()->user()?->isStaff())
-              <a href="{{ route(auth()->user()->dashboardRouteName()) }}" class="inline-flex items-center justify-center gap-gutter-xs px-6 py-3 rounded-full bg-charcoal hover:bg-brand-orange text-pure-white font-label text-label-lg uppercase transition-colors duration-state-change">
+              <a href="{{ route(auth()->user()->dashboardRouteName()) }}" class="inline-flex items-center justify-center gap-gutter-xs px-6 py-3 rounded-full bg-charcoal hover:bg-charcoal-elevated text-pure-white font-label text-label-lg uppercase transition-colors duration-state-change">
                 <span>Dashboard Staf</span>
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
               </a>
             @else
-              <a id="booking-cta-link" href="{{ route('pelanggan.pemesanan.create', array_filter(['bus' => $selectedBus?->id])) }}" class="inline-flex items-center justify-center gap-gutter-xs px-6 py-3 rounded-full bg-light-primary hover:bg-brand-orange text-pure-white font-label text-label-lg uppercase transition-colors duration-state-change">
+              <a id="booking-cta-link" href="{{ route('pelanggan.pemesanan.create', array_filter(['bus' => $selectedBus?->id])) }}" class="inline-flex items-center justify-center gap-gutter-xs px-6 py-3 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white font-label text-label-lg uppercase transition-colors duration-state-change">
                 <span id="booking-cta-label">Lanjut ke Form Pemesanan</span>
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
               </a>

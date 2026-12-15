@@ -14,8 +14,8 @@ class InternalPortalController extends Controller
     public function admin(): View
     {
         return view('portal.dashboard', [
-            'portalTitle' => 'Dashboard Admin Operasional',
-            'portalCode' => 'A03 • PORTAL ADMIN',
+            'portalTitle' => 'Dashboard Admin Nafira Trans',
+            'portalCode' => 'Pusat Kendali Operasional',
             'metrics' => [
                 ['label' => 'Total Armada Bus', 'value' => Bus::count() . ' Unit', 'icon' => 'directions_bus'],
                 ['label' => 'Pengemudi Aktif', 'value' => Driver::where('status', Driver::STATUS_AKTIF)->count() . ' Orang', 'icon' => 'badge'],
@@ -29,7 +29,7 @@ class InternalPortalController extends Controller
     {
         return view('portal.dashboard', [
             'portalTitle' => 'Dashboard Executive Owner',
-            'portalCode' => 'O01 • PORTAL OWNER',
+            'portalCode' => 'Ringkasan Eksekutif',
             'metrics' => [
                 ['label' => 'Total Armada', 'value' => Bus::count() . ' Unit', 'icon' => 'directions_bus'],
                 ['label' => 'Total Pelanggan', 'value' => User::where('role', User::ROLE_PELANGGAN)->count() . ' Akun', 'icon' => 'groups'],
@@ -43,7 +43,7 @@ class InternalPortalController extends Controller
     {
         return view('portal.dashboard', [
             'portalTitle' => 'Dashboard Operasional Karyawan',
-            'portalCode' => 'K01 • PORTAL KARYAWAN',
+            'portalCode' => 'Operasional & SPJ Karyawan',
             'metrics' => [
                 ['label' => 'Armada Tersedia', 'value' => Bus::where('status', Bus::STATUS_TERSEDIA)->count() . ' Unit', 'icon' => 'directions_bus'],
                 ['label' => 'Pesanan Terjadwal', 'value' => Booking::where('status', Booking::STATUS_DIPROSES)->count() . ' Trip', 'icon' => 'calendar_month'],

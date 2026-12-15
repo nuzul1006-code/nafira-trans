@@ -11,7 +11,7 @@
 
       <!-- Page Heading -->
       <div class="flex flex-col gap-gutter-xs max-w-2xl">
-        <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">C04 • Akun &amp; Profil Pelanggan</span>
+        <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">Akun &amp; Profil Pelanggan</span>
         <h1 class="font-headline text-headline-md text-charcoal-text">Profil Saya</h1>
         <p class="font-body text-body-lg text-muted-slate">
           Kelola informasi pribadi, status koneksi Google, dan keamanan kata sandi akun Nafira Trans Anda.
@@ -122,7 +122,7 @@
                 <p class="font-body text-body-md text-muted-slate">
                   Pastikan nomor WhatsApp aktif untuk menerima E-Invoice dan koordinasi penjemputan.
                 </p>
-                <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs bg-light-primary hover:bg-brand-orange text-pure-white px-6 py-3 rounded-full shadow-sm transition-colors duration-state-change shrink-0">
+                <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs bg-light-primary hover:bg-brand-orange-hover text-pure-white px-6 py-3 rounded-full shadow-sm transition-colors duration-state-change shrink-0">
                   <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
                   <span class="font-label text-label-lg">Simpan Profil</span>
                 </button>
@@ -165,7 +165,7 @@
               </div>
 
               <div class="flex justify-end">
-                <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs bg-charcoal hover:bg-brand-orange text-pure-white px-6 py-3 rounded-full shadow-sm transition-colors duration-state-change">
+                <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs bg-charcoal hover:bg-charcoal-elevated text-pure-white px-6 py-3 rounded-full shadow-sm transition-colors duration-state-change">
                   <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock_reset</span>
                   <span class="font-label text-label-lg">Perbarui Kata Sandi</span>
                 </button>

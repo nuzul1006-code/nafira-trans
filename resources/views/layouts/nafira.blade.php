@@ -14,57 +14,59 @@
       theme: {
         extend: {
           colors: {
-            'brand-orange': '#F26522',
-            'brand-orange-hover': '#D95314',
-            'charcoal': '#141210',
-            'charcoal-elevated': '#1E1B18',
-            'charcoal-text': '#1A1A1A',
-            'muted-slate': '#5A5A5A',
-            'soft-gray': '#F6F7F9',
+            'brand-orange': '#58C5FE',
+            'brand-orange-hover': '#41ABFE',
+            'brand-yellow': '#3FA6AB',
+            'brand-yellow-soft': '#E0F7FA',
+            'charcoal': '#19475F',
+            'charcoal-elevated': '#215B78',
+            'charcoal-text': '#0F2A38',
+            'muted-slate': '#4B6473',
+            'soft-gray': '#F3F8FB',
             'pure-white': '#FFFFFF',
             'emerald-bg': '#ECFDF5',
             'emerald-text': '#047857',
-            'status-blue-bg': '#EFF6FF',
-            'status-blue-text': '#1D4ED8',
+            'status-blue-bg': '#E0F2FE',
+            'status-blue-text': '#19475F',
             'status-amber-bg': '#FEF3C7',
             'status-amber-text': '#92400E',
             'whatsapp': '#15803D',
-            'light-primary': '#A63B00',
+            'light-primary': '#1F6B7A',
             'light-on-primary': '#FFFFFF',
-            'light-primary-container': '#F26522',
-            'light-on-primary-container': '#4F1800',
-            'light-secondary': '#924A2C',
+            'light-primary-container': '#318E9F',
+            'light-on-primary-container': '#FFFFFF',
+            'light-secondary': '#19475F',
             'light-on-secondary': '#FFFFFF',
-            'light-secondary-container': '#FFDBCE',
-            'light-on-secondary-container': '#581E03',
+            'light-secondary-container': '#E0F2FE',
+            'light-on-secondary-container': '#19475F',
             'light-background': '#FFFFFF',
-            'light-on-background': '#1A1A1A',
+            'light-on-background': '#0F2A38',
             'light-surface': '#FFFFFF',
-            'light-surface-container-low': '#F6F7F9',
-            'light-surface-container': '#F3EDE9',
-            'light-surface-container-high': '#EDE7E3',
-            'light-on-surface': '#1A1A1A',
-            'light-on-surface-variant': '#5A5A5A',
-            'light-outline': '#8D7166',
-            'light-outline-variant': '#E5E7EB',
+            'light-surface-container-low': '#F3F8FB',
+            'light-surface-container': '#E8F4F8',
+            'light-surface-container-high': '#D4ECF4',
+            'light-on-surface': '#0F2A38',
+            'light-on-surface-variant': '#4B6473',
+            'light-outline': '#318E9F',
+            'light-outline-variant': '#D4E4ED',
             'light-error': '#BA1A1A',
             'light-on-error': '#FFFFFF',
-            'dark-primary': '#FFB599',
-            'dark-on-primary': '#5A1C00',
-            'dark-primary-container': '#F26522',
-            'dark-on-primary-container': '#2A2A2A',
-            'dark-secondary': '#FFB599',
-            'dark-on-secondary': '#581E03',
-            'dark-background': '#141210',
+            'dark-primary': '#58C5FE',
+            'dark-on-primary': '#19475F',
+            'dark-primary-container': '#318E9F',
+            'dark-on-primary-container': '#FFFFFF',
+            'dark-secondary': '#41ABFE',
+            'dark-on-secondary': '#19475F',
+            'dark-background': '#19475F',
             'dark-on-background': '#FFFFFF',
-            'dark-surface': '#141210',
-            'dark-surface-container-low': '#1D1B19',
-            'dark-surface-container': '#211F1D',
-            'dark-surface-container-high': '#2C2927',
+            'dark-surface': '#19475F',
+            'dark-surface-container-low': '#215B78',
+            'dark-surface-container': '#286A8B',
+            'dark-surface-container-high': '#318E9F',
             'dark-on-surface': '#FFFFFF',
-            'dark-on-surface-variant': '#D6D3D1',
-            'dark-outline': '#A88A7F',
-            'dark-outline-variant': '#373432',
+            'dark-on-surface-variant': '#E0F2FE',
+            'dark-outline': '#3FA6AB',
+            'dark-outline-variant': '#318E9F',
             'dark-error': '#FFB4AB',
             'dark-on-error': '#690005',
           },
@@ -136,15 +138,15 @@
       vertical-align: middle;
     }
     .hero-ambient-glow {
-      background-image: radial-gradient(circle at 75% 32%, rgba(242, 101, 34, 0.16) 0%, rgba(242, 101, 34, 0.05) 38%, rgba(20, 18, 16, 0) 68%);
+      background-image: radial-gradient(circle at 75% 32%, rgba(88, 197, 254, 0.22) 0%, rgba(63, 166, 171, 0.14) 38%, rgba(25, 71, 95, 0) 68%);
     }
     .banner-ambient-glow {
-      background-image: radial-gradient(circle at 85% 50%, rgba(242, 101, 34, 0.18) 0%, rgba(20, 18, 16, 0) 60%);
+      background-image: radial-gradient(circle at 85% 50%, rgba(88, 197, 254, 0.22) 0%, rgba(63, 166, 171, 0.10) 35%, rgba(25, 71, 95, 0) 60%);
     }
   </style>
   @stack('styles')
 </head>
-<body class="@yield('body_class', 'bg-pure-white text-charcoal-text font-body antialiased selection:bg-brand-orange selection:text-pure-white')">
+<body class="@yield('body_class', 'bg-pure-white text-charcoal-text font-body antialiased selection:bg-brand-orange selection:text-charcoal')">
   @yield('content')
 
   <script>
@@ -152,12 +154,12 @@
       var fallbackSvg = "data:image/svg+xml;utf8," + encodeURIComponent(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">' +
         '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-        '<stop offset="0%" stop-color="#1E1B18"/><stop offset="100%" stop-color="#37241A"/>' +
+        '<stop offset="0%" stop-color="#19475F"/><stop offset="100%" stop-color="#1F6B7A"/>' +
         '</linearGradient></defs>' +
         '<rect width="800" height="500" fill="url(#g)"/>' +
-        '<circle cx="400" cy="220" r="76" fill="#F26522" fill-opacity="0.18"/>' +
-        '<text x="400" y="232" text-anchor="middle" fill="#F26522" font-family="sans-serif" font-weight="800" font-size="38">NAFIRA TRANS</text>' +
-        '<text x="400" y="274" text-anchor="middle" fill="#D6D3D1" font-family="sans-serif" font-weight="600" font-size="18">BUS PARIWISATA INDONESIA</text>' +
+        '<circle cx="400" cy="220" r="76" fill="#58C5FE" fill-opacity="0.20"/>' +
+        '<text x="400" y="232" text-anchor="middle" fill="#58C5FE" font-family="sans-serif" font-weight="800" font-size="38">NAFIRA TRANS</text>' +
+        '<text x="400" y="274" text-anchor="middle" fill="#E0F2FE" font-family="sans-serif" font-weight="600" font-size="18">BUS PARIWISATA INDONESIA</text>' +
         '</svg>'
       );
       document.querySelectorAll('img[data-fallback]').forEach(function (img) {

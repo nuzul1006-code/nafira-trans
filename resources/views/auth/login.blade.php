@@ -4,7 +4,7 @@
 @section('body_class', 'bg-charcoal text-charcoal-text font-body antialiased')
 
 @section('content')
-  <div class="min-h-screen flex flex-col items-center justify-center p-6 md:p-10 relative overflow-hidden" style="background: radial-gradient(circle at top right, rgba(242,101,34,0.18), transparent 52%), radial-gradient(circle at bottom left, rgba(242,101,34,0.10), transparent 45%), #141210;">
+  <div class="min-h-screen flex flex-col items-center justify-center p-6 md:p-10 relative overflow-hidden" style="background: radial-gradient(circle at top right, rgba(88,197,254,0.20), transparent 52%), radial-gradient(circle at bottom left, rgba(63,166,171,0.14), transparent 45%), #19475F;">
 
     <div class="w-full max-w-5xl flex flex-col gap-gutter-lg relative z-10">
       <x-auth-header />
@@ -81,14 +81,14 @@
             <!-- Remember me & Forgot password -->
             <div class="flex items-center justify-between gap-gutter-sm pt-1">
               <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
-                <input type="checkbox" name="remember" value="1" @checked(old('remember')) class="rounded-sm border-light-outline-variant text-brand-orange focus:ring-brand-orange">
+                <input type="checkbox" name="remember" value="1" @checked(old('remember')) class="rounded-sm border-light-outline-variant text-light-primary focus:ring-brand-orange">
                 <span class="font-body text-body-md text-charcoal-text">Ingat saya</span>
               </label>
               <a href="{{ route('password.request') }}" class="font-label text-label-lg text-light-primary hover:text-brand-orange-hover hover:underline">Lupa Kata Sandi?</a>
             </div>
 
             <!-- Primary CTA -->
-            <button type="submit" class="w-full mt-2 inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded-full bg-light-primary hover:bg-brand-orange text-pure-white font-label text-label-lg transition-colors duration-state-change shadow-sm">
+            <button type="submit" class="w-full mt-2 inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white font-label text-label-lg transition-colors duration-state-change shadow-sm">
               <span>Masuk</span>
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
             </button>

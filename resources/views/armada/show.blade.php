@@ -11,11 +11,13 @@
 
       <!-- Breadcrumb -->
       <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-        <a href="{{ route('armada.index') }}" class="inline-flex items-center gap-gutter-xs text-light-primary font-label text-label-sm hover:underline">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
-          <span>Kembali ke Katalog Armada</span>
+        <a href="{{ route('armada.index') }}" class="inline-flex items-center gap-2.5 pl-2 pr-4 py-1.5 rounded-full bg-black hover:bg-neutral-800 text-pure-white shadow-sm hover:shadow-md transition-all duration-state-change group">
+          <span class="w-7 h-7 rounded-full bg-pure-white/15 group-hover:bg-pure-white/25 text-pure-white flex items-center justify-center transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md group-hover:-translate-x-0.5 transition-transform duration-state-change" aria-hidden="true">arrow_back</span>
+          </span>
+          <span class="font-label text-label-sm">Kembali ke Katalog Armada</span>
         </a>
-        <span class="font-label text-label-sm text-muted-slate uppercase tracking-wider">G03 • Detail Spesifikasi Armada</span>
+        <span class="font-label text-label-sm text-muted-slate uppercase tracking-wider">Detail Spesifikasi Armada</span>
       </div>
 
       <!-- Main Detail Grid -->
@@ -119,12 +121,12 @@
           <!-- Actions -->
           <div class="flex flex-col gap-gutter-sm pt-2">
             @if (auth()->user()?->isStaff())
-              <a href="{{ route(auth()->user()->dashboardRouteName()) }}" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-full bg-charcoal hover:bg-brand-orange text-pure-white font-label text-label-lg uppercase transition-colors duration-state-change">
+              <a href="{{ route(auth()->user()->dashboardRouteName()) }}" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-full bg-charcoal hover:bg-charcoal-elevated text-pure-white font-label text-label-lg uppercase transition-colors duration-state-change">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
                 <span>Buka Dashboard Staf</span>
               </a>
             @elseif ($bus->isTersedia())
-              <a href="{{ route('pelanggan.pemesanan.create', ['bus' => $bus->id]) }}" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-full bg-light-primary hover:bg-brand-orange text-pure-white font-label text-label-lg uppercase transition-colors duration-state-change">
+              <a href="{{ route('pelanggan.pemesanan.create', ['bus' => $bus->id]) }}" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white font-label text-label-lg uppercase transition-colors duration-state-change">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_available</span>
                 <span>Pesan Armada Ini</span>
               </a>

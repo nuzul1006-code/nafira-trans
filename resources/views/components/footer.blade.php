@@ -35,7 +35,7 @@
           Pemesanan online 24/7 untuk wisata keluarga, study tour sekolah/kampus, gathering instansi, serta rute Jawa &amp; Bali.
         </p>
         <div class="flex flex-wrap gap-gutter-sm">
-          <a href="{{ route('login') }}" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-charcoal-elevated border border-dark-outline-variant text-pure-white hover:bg-brand-orange hover:border-brand-orange transition-colors duration-state-change font-label text-label-sm">
+          <a href="{{ route('login') }}" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-charcoal-elevated border border-dark-outline-variant text-pure-white hover:bg-brand-orange hover:border-brand-orange hover:text-charcoal transition-colors duration-state-change font-label text-label-sm">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
             <span>Portal Pelanggan</span>
           </a>

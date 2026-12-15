@@ -57,9 +57,9 @@ class BusCatalogController extends Controller
 
         $gallery = array_values(array_filter([
             $bus->foto,
-            'https://lh3.googleusercontent.com/aida/ALJJyrAM5zJ6jnFeulC1ahuRWybbna-ZftIJGdX2TKPojGm9hTqVvFltNR_tNwdFuJaue6P29yT6vYeyvtT22YAR-0thpyjy8o2g0Mt5uD7krNc5XIyGvHpKjIxBinaeK6YiUvqpcMK0Pzenqd-T1m-SohLD5MwopfCY-LIkoco2N-ELKE6QouVLmGbr54hHv2josZiHOL0bX60koxbtvgNriSYOV6s3Lw3EgeptmDuG5vtOvAlNhvhZYJ4YOB6Bog',
-            'https://lh3.googleusercontent.com/aida/ALJJyrD19N8v3lNyIFlXXXsv_p0BOhUEWSvRgVFPXqwi_LJSya3tiEwpIQ1BYispp__CNzjXIYTMBDG4ZGtB1h1ooHSx8mqOpjc5wW2pE7xYrR6fiUjb9MJEPaXw9fQv13pO4UlkCHNL7qspTXM_pB5xeRwzP62G6K5tgBGkXryDZE6T3BrHqBjeY9ATey74N75VlyaP2yCrRffrqPN5ESYFlJdX513qEwFZCwUyI49BUIrUKHmPAiH8k_5t3Wrw',
-            'https://lh3.googleusercontent.com/aida/ALJJyrCkjAMfnhNH_1sHH9jmudp98xaa3-sVZrDqEAIha2Tj85fSVwGjTT69HbRxmpbDhhJU2pVDt70EtchGhX2BlhfyADUiUj0zbVo1294WzXMZVxkHLt6tu5PZy9Sk5zikQQ6iEPu7z2nBQj-5ghGCpzAzKmL2EOJYS1mbqvkRv8AOJ_GJ9DkqF5K_csyCa8q_Z4jPGNVicuoWvgDPiI_asYTCMT2if9pxMO9Q-mckW6tCasUS0Q6XJ_VSgfDR',
+            'https://lh3.googleusercontent.com/aida/ALJJyrDHYhB1gUzx6wu2vfrVKFQnOHvnmUGvrU1o4wvGnEyslRyf4agqQFi4m7sCeToMlxIIio_kJwCwr5jrhlUvtR-dZ2NkGWpWzCs6cAYnBYmTNyfmUzlj1ziPR8DVGVqBOipAAgTrpJBQPtTV10Lwj9Jd1xOYS63qRKsBWRWCIega1GqDXT82u0SWj_Juzjhs4HWuqZBkUKciKeFvW8pI0Bp_IJSBc6wzto8amUwoeHGFO3zi0de3id22-et32Q',
+            'https://lh3.googleusercontent.com/aida/ALJJyrDIvRwkYNK-mrIEZbIhO1XFJRccRahug5Teq3LaVx-ojTR87G-L3jikHvSbfiwWNSz1ZCWPVb2zCDHuhRSIXa4kgIJHKSzWMlNEGsEq1XJsG9T2JkGj2D8zJV4T3ND-tqOHRQZM39P5jJVhalwNpbr-0LptQCHCjJEWXvrXWs--WawoTYzbFRLuVf8o3rzKQMrr7qIr-U5HwR2boady3Vk90mDaCxaGPDo6KMIHO21L5uKB-0tKKVQxMlkD',
+            'https://lh3.googleusercontent.com/aida/ALJJyrBZOKhivRS_h1tAIfCJW0P8Mb6EEwlgieT0ocevZVd7g98LQzein_ortU2rZvOsTOXuhzU6o_4sP-ucCZ4E60F-4vsye9uxS7ImOV4MObpKZvSya91tgK440QVpZe60CHn163NfcpSi2HEwH23wkv2QAcFffqqwwW_4Pv7lPPsXpcDVZxL4aFGmciOs9OpmeHudtzeoApPYLUiZTes_fTSbs7GoMOW9HgXapUjtgDtvgp3FYQVIgXu6H7bI',
         ]));
 
         return view('armada.show', [

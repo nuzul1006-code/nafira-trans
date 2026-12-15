@@ -8,14 +8,16 @@
     $backRoute = $source === 'register' ? route('register') : route('login');
   @endphp
 
-  <div class="min-h-screen relative overflow-hidden flex items-center justify-center p-6 md:p-10" style="background: radial-gradient(circle at top right, rgba(242,101,34,0.18), transparent 52%), radial-gradient(circle at bottom left, rgba(242,101,34,0.10), transparent 45%), #141210;">
+  <div class="min-h-screen relative overflow-hidden flex items-center justify-center p-6 md:p-10" style="background: radial-gradient(circle at top right, rgba(88,197,254,0.20), transparent 52%), radial-gradient(circle at bottom left, rgba(63,166,171,0.14), transparent 45%), #19475F;">
 
     <!-- Dimmed Login Backdrop -->
     <div class="w-full max-w-5xl flex flex-col gap-gutter-lg pointer-events-none select-none" aria-hidden="true">
       <div class="flex items-center justify-between gap-gutter-md">
-        <span class="inline-flex items-center gap-gutter-sm text-dark-on-surface-variant font-label text-label-lg">
-          <span class="material-symbols-outlined text-title-md">arrow_back</span>
-          <span>Kembali ke Beranda</span>
+        <span class="inline-flex items-center gap-2.5 pl-2 pr-4 py-1.5 rounded-full bg-black border border-pure-white/20 text-pure-white shadow-sm">
+          <span class="w-7 h-7 rounded-full bg-pure-white/15 text-pure-white flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md">arrow_back</span>
+          </span>
+          <span class="font-label text-label-sm">Kembali ke Beranda</span>
         </span>
         <span class="inline-flex items-center gap-gutter-sm bg-pure-white px-3.5 py-1.5 rounded-full">
           <img src="{{ asset('logo-nafira-trans.png') }}" alt="" class="w-8 h-8 object-contain rounded-full">
@@ -117,7 +119,7 @@
               <span class="font-label text-label-sm text-charcoal-text">Alamat Gmail</span>
               <input type="email" name="email" required placeholder="akun.anda@gmail.com" class="w-full rounded-md border border-light-outline-variant bg-pure-white px-3.5 py-2.5 font-body text-body-md text-charcoal-text focus:border-brand-orange focus:ring-brand-orange">
             </label>
-            <button type="submit" class="mt-1 inline-flex items-center justify-center gap-gutter-xs px-5 py-2.5 rounded-full bg-light-primary hover:bg-brand-orange text-pure-white font-label text-label-lg transition-colors duration-state-change">
+            <button type="submit" class="mt-1 inline-flex items-center justify-center gap-gutter-xs px-5 py-2.5 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white font-label text-label-lg transition-colors duration-state-change">
               <span>Lanjutkan</span>
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
             </button>

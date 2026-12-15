@@ -33,10 +33,10 @@
       <section class="bg-pure-white rounded-2xl border border-light-outline-variant shadow-sm p-6 flex flex-col gap-gutter-md">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
           <div>
-            <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">C08 • Daftar Transaksi Pelanggan</span>
+            <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">Daftar Transaksi Pelanggan</span>
             <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-charcoal-text">Riwayat Pemesanan Saya</h1>
           </div>
-          <a href="{{ route('pelanggan.pemesanan.create') }}" class="inline-flex items-center justify-center gap-gutter-xs px-5 py-2.5 rounded-full bg-light-primary hover:bg-brand-orange text-pure-white font-label text-label-sm uppercase transition-colors duration-state-change">
+          <a href="{{ route('pelanggan.pemesanan.create') }}" class="inline-flex items-center justify-center gap-gutter-xs px-5 py-2.5 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white font-label text-label-sm uppercase transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
             <span>Pesan Armada Baru</span>
           </a>

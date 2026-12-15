@@ -20,9 +20,11 @@
       @endif
 
       <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-        <a href="{{ route('pelanggan.pemesanan.index') }}" class="inline-flex items-center gap-gutter-xs text-light-primary font-label text-label-sm hover:underline">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
-          <span>Kembali ke Riwayat Pemesanan</span>
+        <a href="{{ route('pelanggan.pemesanan.index') }}" class="inline-flex items-center gap-2.5 pl-2 pr-4 py-1.5 rounded-full bg-black hover:bg-neutral-800 text-pure-white shadow-sm hover:shadow-md transition-all duration-state-change group">
+          <span class="w-7 h-7 rounded-full bg-pure-white/15 group-hover:bg-pure-white/25 text-pure-white flex items-center justify-center transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md group-hover:-translate-x-0.5 transition-transform duration-state-change" aria-hidden="true">arrow_back</span>
+          </span>
+          <span class="font-label text-label-sm">Kembali ke Riwayat Pemesanan</span>
         </a>
         <span class="px-3 py-1 rounded-full {{ $booking->statusBadgeClass() }} font-label text-label-sm">{{ $booking->status }}</span>
       </div>
