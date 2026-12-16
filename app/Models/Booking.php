@@ -182,6 +182,8 @@ class Booking extends Model
                 'kode_booking' => sprintf('NF-%s-%03d', now()->format('Y'), $booking->id),
             ]);
 
+            Payment::ensureForBooking($booking);
+
             return $booking;
         });
     }
@@ -273,5 +275,47 @@ class Booking extends Model
             self::STATUS_SELESAI => 'bg-emerald-bg text-emerald-text',
             default => 'bg-light-error text-pure-white',
         };
+    }
+
+    public function latestPayment(): ?Payment
+    {
+        if ($this->relationLoaded('payments')) {
+            return $this->payments->sortByDesc('id')->first();
+        }
+
+        return $this->payments()->latest('id')->first();
+    }
+
+    public function paidPayment(): ?Payment
+    {
+        if ($this->relationLoaded('payments')) {
+            return $this->payments->where('status', Payment::STATUS_BERHASIL)->sortByDesc('id')->first();
+        }
+
+        return $this->payments()->where('status', Payment::STATUS_BERHASIL)->latest('id')->first();
+    }
+
+    public function isPaid(): bool
+    {
+        if (in_array($this->status, [self::STATUS_DIPROSES, self::STATUS_BERJALAN, self::STATUS_SELESAI], true)) {
+            return true;
+        }
+
+        return $this->paidPayment() !== null;
+    }
+
+    public function invoiceNumber(): string
+    {
+        $parts = explode('-', (string) $this->kode_booking);
+        if (count($parts) === 3) {
+            return sprintf('INV/%s/%s/%s', $parts[0], $parts[1], $parts[2]);
+        }
+
+        return 'INV/NF/' . now()->format('Y') . '/' . str_pad((string) $this->id, 3, '0', STR_PAD_LEFT);
+    }
+
+    public function virtualAccountNumber(): string
+    {
+        return sprintf('8077 0812 %04d %04d', (int) $this->bus_id * 100 + ((int) $this->user_id % 100), (int) $this->id);
     }
 }

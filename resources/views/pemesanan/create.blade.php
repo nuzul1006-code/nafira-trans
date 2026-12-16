@@ -188,7 +188,7 @@
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
               <span>Kirim Pesanan</span>
             </button>
-            <p class="text-center font-body text-body-md text-muted-slate">Pesanan disimpan dengan status <strong>Menunggu pembayaran</strong> dan batas bayar {{ \App\Models\Booking::BATAS_BAYAR_JAM }} jam. Pembayaran Midtrans (QRIS, VA, e-wallet) tersedia pada tahap berikutnya.</p>
+            <p class="text-center font-body text-body-md text-muted-slate">Pesanan disimpan dengan status <strong>Menunggu pembayaran</strong> (batas bayar {{ \App\Models\Booking::BATAS_BAYAR_JAM }} jam) dan dilanjutkan ke pembayaran <strong>Midtrans Snap</strong> (VA, QRIS, E-Wallet) untuk penerbitan E-Invoice PDF otomatis.</p>
           </div>
         </aside>
       </form>

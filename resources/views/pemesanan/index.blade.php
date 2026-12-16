@@ -85,10 +85,13 @@
                       <div class="inline-flex items-center gap-gutter-xs">
                         <a href="{{ route('pelanggan.pemesanan.show', $booking) }}" class="px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-pure-white hover:bg-soft-gray font-label text-label-sm text-charcoal-text">Detail</a>
                         @if ($booking->bisaDibatalkanPelanggan())
+                          <a href="{{ route('pelanggan.pembayaran.show', $booking) }}" class="px-3.5 py-1.5 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white font-label text-label-sm transition-colors duration-state-change">Bayar</a>
                           <form method="POST" action="{{ route('pelanggan.pemesanan.cancel', $booking) }}" onsubmit="return confirm('Batalkan pesanan {{ $booking->kode_booking }}?');">
                             @csrf
                             <button type="submit" class="px-3.5 py-1.5 rounded-full border border-light-error text-light-error hover:bg-light-error hover:text-pure-white font-label text-label-sm transition-colors duration-state-change">Batalkan</button>
                           </form>
+                        @elseif ($booking->isPaid())
+                          <a href="{{ route('pelanggan.pemesanan.invoice', $booking) }}" class="px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-primary hover:bg-brand-orange hover:text-charcoal font-label text-label-sm transition-colors duration-state-change">Invoice</a>
                         @elseif ($booking->status === \App\Models\Booking::STATUS_DIBATALKAN)
                           <a href="{{ route('pelanggan.pemesanan.create', ['bus' => $booking->bus_id]) }}" class="px-3.5 py-1.5 rounded-full bg-light-primary text-pure-white font-label text-label-sm">Pesan Lagi</a>
                         @endif

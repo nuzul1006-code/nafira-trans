@@ -73,10 +73,10 @@
           </div>
 
           <div class="flex flex-col sm:flex-row gap-gutter-sm">
-            <button type="button" disabled title="Pembayaran Midtrans diaktifkan pada tahap berikutnya (Sprint 3)" class="inline-flex items-center justify-center gap-gutter-xs px-6 py-3 rounded-full bg-light-primary text-pure-white font-label text-label-lg uppercase opacity-50 cursor-not-allowed">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
-              <span>Bayar Sekarang (Segera Hadir)</span>
-            </button>
+            <a href="{{ route('pelanggan.pembayaran.show', $booking) }}" class="inline-flex items-center justify-center gap-gutter-xs px-6 py-3 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white font-label text-label-lg uppercase transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+              <span>Bayar Sekarang via Midtrans</span>
+            </a>
             <form method="POST" action="{{ route('pelanggan.pemesanan.cancel', $booking) }}" onsubmit="return confirm('Batalkan pesanan {{ $booking->kode_booking }}?');">
               @csrf
               <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3 rounded-full border border-light-error text-light-error hover:bg-light-error hover:text-pure-white font-label text-label-lg transition-colors duration-state-change">
@@ -88,7 +88,19 @@
         @elseif ($booking->status === \App\Models\Booking::STATUS_DIBATALKAN)
           <div class="rounded-xl bg-light-error/10 text-light-error p-4 font-body text-body-md">Pesanan ini telah dibatalkan. Jadwal bus sudah tersedia kembali untuk pelanggan lain.</div>
         @else
-          <div class="rounded-xl bg-status-blue-bg text-status-blue-text p-4 font-body text-body-md">Pesanan sudah dibayar. Pembatalan hanya dapat dilakukan melalui pengajuan ke Admin.</div>
+          <div class="rounded-xl bg-status-blue-bg text-status-blue-text p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <span class="font-body text-body-md">Pembayaran telah terverifikasi lunas. Pembatalan setelah lunas hanya dapat dilakukan melalui pengajuan ke Admin.</span>
+            <div class="flex flex-wrap items-center gap-gutter-xs shrink-0">
+              <a href="{{ route('pelanggan.pemesanan.invoice', $booking) }}" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white font-label text-label-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+                <span>Lihat E-Invoice</span>
+              </a>
+              <a href="{{ route('pelanggan.pemesanan.invoice.pdf', $booking) }}" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-charcoal hover:bg-charcoal-elevated text-pure-white font-label text-label-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span>Unduh PDF</span>
+              </a>
+            </div>
+          </div>
         @endif
       </section>
     </main>

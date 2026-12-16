@@ -115,7 +115,7 @@ class BookingScheduleSeeder extends Seeder
                     'booking_id' => $booking->id,
                     'transaction_id' => $item['status'] === Booking::STATUS_DIPROSES ? 'MT-' . $item['kode_booking'] : null,
                     'jumlah' => $total,
-                    'metode' => $item['status'] === Booking::STATUS_DIPROSES ? 'qris' : null,
+                    'metode' => $item['status'] === Booking::STATUS_DIPROSES ? 'QRIS Instan' : 'Midtrans Snap',
                     'status' => $item['status'] === Booking::STATUS_DIPROSES ? Payment::STATUS_BERHASIL : Payment::STATUS_TERTUNDA,
                     'paid_at' => $item['status'] === Booking::STATUS_DIPROSES ? now()->subDay() : null,
                 ]
