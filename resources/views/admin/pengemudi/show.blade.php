@@ -12,8 +12,8 @@
     </div>
     <div class="flex items-center gap-gutter-sm">
       <a href="{{ route('admin.pengemudi.edit', $driver) }}" class="px-5 py-2 rounded-full bg-light-primary hover:bg-brand-orange-hover text-pure-white font-label text-label-sm">Edit Pengemudi</a>
-      <a href="{{ route('admin.pengemudi.index') }}" class="inline-flex items-center gap-2.5 pl-2 pr-4 py-1.5 rounded-full bg-black hover:bg-neutral-800 text-pure-white shadow-sm hover:shadow-md transition-all duration-state-change group">
-        <span class="w-7 h-7 rounded-full bg-pure-white/15 group-hover:bg-pure-white/25 text-pure-white flex items-center justify-center transition-colors duration-state-change">
+      <a href="{{ route('admin.pengemudi.index') }}" class="inline-flex items-center gap-2.5 pl-2 pr-4 py-1.5 rounded-full bg-pure-white hover:bg-ice-tint border border-light-outline-variant hover:border-light-primary text-charcoal-text shadow-ocean-sm transition-all duration-state-change group">
+        <span class="w-7 h-7 rounded-full bg-ice-tint text-light-primary flex items-center justify-center transition-colors duration-state-change">
           <span class="material-symbols-outlined text-title-md group-hover:-translate-x-0.5 transition-transform duration-state-change" aria-hidden="true">arrow_back</span>
         </span>
         <span class="font-label text-label-sm">Kembali</span>

@@ -14,8 +14,9 @@
       theme: {
         extend: {
           colors: {
+            /* Legacy-compatible tokens (Ocean Navy & Sky Blue mapped) */
             'brand-orange': '#58C5FE',
-            'brand-orange-hover': '#41ABFE',
+            'brand-orange-hover': '#2BB2FA',
             'brand-yellow': '#3FA6AB',
             'brand-yellow-soft': '#E0F7FA',
             'charcoal': '#19475F',
@@ -69,6 +70,17 @@
             'dark-outline-variant': '#318E9F',
             'dark-error': '#FFB4AB',
             'dark-on-error': '#690005',
+
+            /* Semantic Ocean Navy & Sky Blue Design System Tokens */
+            'ocean-deep': '#0F2A38',
+            'ocean-navy': '#19475F',
+            'ocean-mid': '#215B78',
+            'ocean-teal': '#1F6B7A',
+            'ocean-teal-hover': '#175765',
+            'sky-accent': '#58C5FE',
+            'sky-vivid': '#2BB2FA',
+            'ice-surface': '#F3F8FB',
+            'ice-tint': '#E6F3F9',
           },
           borderRadius: {
             'sm': '8px',
@@ -77,6 +89,7 @@
             'lg': '16px',
             'xl': '20px',
             '2xl': '24px',
+            '3xl': '32px',
             'full': '9999px',
           },
           spacing: {
@@ -86,8 +99,14 @@
             'gutter-lg': '24px',
             'gutter-xl': '32px',
             'section-sm': '48px',
-            'section-lg': '80px',
+            'section-lg': '84px',
             'page-margin': '24px',
+          },
+          boxShadow: {
+            'ocean-sm': '0 4px 16px -4px rgba(15, 42, 56, 0.08)',
+            'ocean-md': '0 14px 34px -12px rgba(25, 71, 95, 0.16)',
+            'ocean-lg': '0 24px 52px -16px rgba(15, 42, 56, 0.24)',
+            'sky-glow': '0 10px 28px -8px rgba(88, 197, 254, 0.42)',
           },
           fontFamily: {
             'display': ['"Plus Jakarta Sans"', 'sans-serif'],
@@ -98,26 +117,26 @@
             'mono': ['"Source Code Pro"', 'monospace'],
           },
           fontSize: {
-            'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '800' }],
-            'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '800' }],
+            'display-xl-mobile': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '800' }],
             'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
-            'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '800' }],
             'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
             'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
             'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
             'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
             'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
-            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
             'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
           },
           transitionDuration: {
-            'state-change': '150ms',
-            'surface-enter': '250ms',
+            'state-change': '180ms',
+            'surface-enter': '280ms',
           },
           transitionTimingFunction: {
-            'state-change': 'ease-out',
-            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+            'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
           },
         },
       },
@@ -126,6 +145,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
+    :root {
+      --nafira-navy-950: #0F2A38;
+      --nafira-navy-900: #19475F;
+      --nafira-navy-800: #215B78;
+      --nafira-teal-700: #1F6B7A;
+      --nafira-sky-400: #58C5FE;
+      --nafira-sky-500: #2BB2FA;
+      --nafira-ice-50: #F3F8FB;
+      --nafira-border: #D4E4ED;
+      --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
     .material-symbols-outlined {
       display: inline-block;
       width: 1em;
@@ -137,20 +173,76 @@
       direction: ltr;
       vertical-align: middle;
     }
+
     .hero-ambient-glow {
-      background-image: radial-gradient(circle at 75% 32%, rgba(88, 197, 254, 0.22) 0%, rgba(63, 166, 171, 0.14) 38%, rgba(25, 71, 95, 0) 68%);
+      background-color: #123649;
+      background-image:
+        radial-gradient(ellipse 68% 58% at 78% 18%, rgba(88, 197, 254, 0.26) 0%, rgba(31, 107, 122, 0.14) 42%, rgba(18, 54, 73, 0) 72%),
+        radial-gradient(ellipse 52% 48% at 14% 82%, rgba(63, 166, 171, 0.22) 0%, rgba(25, 71, 95, 0) 68%),
+        linear-gradient(155deg, #19475F 0%, #123649 56%, #0D2736 100%);
     }
+
+    .hero-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(224, 242, 254, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(224, 242, 254, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
     .banner-ambient-glow {
-      background-image: radial-gradient(circle at 85% 50%, rgba(88, 197, 254, 0.22) 0%, rgba(63, 166, 171, 0.10) 35%, rgba(25, 71, 95, 0) 60%);
+      background-color: #143A4E;
+      background-image:
+        radial-gradient(circle at 86% 24%, rgba(88, 197, 254, 0.28) 0%, rgba(31, 107, 122, 0.14) 38%, rgba(20, 58, 78, 0) 65%),
+        linear-gradient(135deg, #19475F 0%, #113244 100%);
+    }
+
+    .glass-nav {
+      transition: background-color 220ms var(--ease-fluid), box-shadow 220ms var(--ease-fluid), border-color 220ms var(--ease-fluid);
+    }
+
+    .glass-nav.is-scrolled {
+      background-color: rgba(15, 42, 56, 0.92);
+      box-shadow: 0 14px 32px -12px rgba(9, 26, 36, 0.45);
+      border-bottom-color: rgba(88, 197, 254, 0.22);
+    }
+
+    /* Progressive scroll reveal (visible by default without JS or under reduced motion) */
+    .js-reveal-ready [data-reveal] {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 460ms var(--ease-fluid), transform 460ms var(--ease-fluid);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .js-reveal-ready [data-reveal].is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .js-reveal-ready [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
   @stack('styles')
 </head>
-<body class="@yield('body_class', 'bg-pure-white text-charcoal-text font-body antialiased selection:bg-brand-orange selection:text-charcoal')">
+<body class="@yield('body_class', 'bg-pure-white text-charcoal-text font-body antialiased selection:bg-brand-orange selection:text-charcoal overflow-x-hidden')">
   @yield('content')
 
   <script>
     (function () {
+      /* Branded fallback SVG for missing/broken fleet images */
       var fallbackSvg = "data:image/svg+xml;utf8," + encodeURIComponent(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">' +
         '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
@@ -169,6 +261,39 @@
           img.src = fallbackSvg;
         });
       });
+
+      /* Sticky glass navbar elevation on scroll */
+      var glassNav = document.querySelector('[data-glass-nav]');
+      if (glassNav) {
+        var syncNav = function () {
+          glassNav.classList.toggle('is-scrolled', window.scrollY > 24);
+        };
+        syncNav();
+        window.addEventListener('scroll', syncNav, { passive: true });
+      }
+
+      /* Progressive scroll reveal respecting prefers-reduced-motion */
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var revealNodes = document.querySelectorAll('[data-reveal]');
+      if (!prefersReduced && 'IntersectionObserver' in window && revealNodes.length) {
+        document.documentElement.classList.add('js-reveal-ready');
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+        revealNodes.forEach(function (el) {
+          var delay = el.getAttribute('data-reveal-delay');
+          if (delay) {
+            el.style.setProperty('--reveal-delay', delay + 'ms');
+          }
+          observer.observe(el);
+        });
+      }
     })();
   </script>
   @stack('scripts')
