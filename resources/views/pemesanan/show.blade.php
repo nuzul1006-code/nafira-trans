@@ -190,6 +190,10 @@
               <span class="font-body text-body-md">Pembayaran telah terverifikasi lunas. Pembatalan setelah lunas hanya dapat dilakukan melalui pengajuan ke Admin.</span>
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <a href="{{ route('pelanggan.darurat.index', ['booking' => $booking->id]) }}" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-pure-white border border-light-outline-variant hover:border-light-primary text-charcoal-text font-label text-label-sm shadow-ocean-sm transition-all duration-state-change active:scale-[0.98]">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">gps_fixed</span>
+                <span>GPS &amp; Darurat</span>
+              </a>
               <a href="{{ route('pelanggan.pemesanan.invoice', $booking) }}" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-light-primary hover:bg-ocean-teal-hover text-pure-white font-label text-label-sm shadow-ocean-sm transition-all duration-state-change active:scale-[0.98]">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
                 <span>Lihat E-Invoice</span>

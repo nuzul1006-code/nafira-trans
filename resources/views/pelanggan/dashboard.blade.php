@@ -42,6 +42,10 @@
               <span class="material-symbols-outlined text-title-md text-brand-orange" aria-hidden="true">receipt_long</span>
               <span>Riwayat ({{ $bookingStats['total'] }})</span>
             </a>
+            <a href="{{ route('pelanggan.darurat.index') }}" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-pure-white/10 hover:bg-pure-white/20 border border-pure-white/20 text-pure-white font-label text-label-sm transition-all duration-state-change active:scale-[0.98]">
+              <span class="material-symbols-outlined text-title-md text-brand-orange" aria-hidden="true">gps_fixed</span>
+              <span>Darurat &amp; GPS</span>
+            </a>
             <a href="{{ route('pelanggan.profil') }}" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-pure-white/10 hover:bg-pure-white/20 border border-pure-white/20 text-pure-white font-label text-label-sm transition-all duration-state-change active:scale-[0.98]">
               <span class="material-symbols-outlined text-title-md text-brand-orange" aria-hidden="true">manage_accounts</span>
               <span>Kelola Profil</span>

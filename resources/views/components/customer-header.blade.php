@@ -15,6 +15,7 @@
       @auth
         @if (Auth::user()->role === \App\Models\User::ROLE_PELANGGAN)
           <a href="{{ route('pelanggan.pemesanan.index') }}" class="font-label text-label-sm px-4 py-2 rounded-full transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange {{ $active === 'riwayat' ? 'bg-brand-orange text-charcoal-text shadow-sky-glow' : 'text-dark-on-surface-variant hover:text-pure-white hover:bg-pure-white/10' }}">Riwayat</a>
+          <a href="{{ route('pelanggan.darurat.index') }}" class="font-label text-label-sm px-4 py-2 rounded-full transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange {{ $active === 'darurat' ? 'bg-brand-orange text-charcoal-text shadow-sky-glow' : 'text-dark-on-surface-variant hover:text-pure-white hover:bg-pure-white/10' }}">Darurat &amp; GPS</a>
           <a href="{{ route('pelanggan.dashboard') }}" class="font-label text-label-sm px-4 py-2 rounded-full transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange {{ $active === 'dashboard' ? 'bg-brand-orange text-charcoal-text shadow-sky-glow' : 'text-dark-on-surface-variant hover:text-pure-white hover:bg-pure-white/10' }}">Portal</a>
         @endif
       @endauth
@@ -110,6 +111,7 @@
       @auth
         @if (Auth::user()->role === \App\Models\User::ROLE_PELANGGAN)
           <a href="{{ route('pelanggan.pemesanan.index') }}" class="px-4 py-3 rounded-xl font-label text-label-lg {{ $active === 'riwayat' ? 'bg-brand-orange text-charcoal-text' : 'text-dark-on-surface-variant hover:bg-pure-white/10 hover:text-pure-white' }}">Riwayat Pemesanan</a>
+          <a href="{{ route('pelanggan.darurat.index') }}" class="px-4 py-3 rounded-xl font-label text-label-lg {{ $active === 'darurat' ? 'bg-brand-orange text-charcoal-text' : 'text-dark-on-surface-variant hover:bg-pure-white/10 hover:text-pure-white' }}">Darurat &amp; GPS</a>
           <a href="{{ route('pelanggan.dashboard') }}" class="px-4 py-3 rounded-xl font-label text-label-lg {{ $active === 'dashboard' ? 'bg-brand-orange text-charcoal-text' : 'text-dark-on-surface-variant hover:bg-pure-white/10 hover:text-pure-white' }}">Portal Pelanggan</a>
           <a href="{{ route('pelanggan.profil') }}" class="px-4 py-3 rounded-xl font-label text-label-lg {{ $active === 'profil' ? 'bg-brand-orange text-charcoal-text' : 'text-dark-on-surface-variant hover:bg-pure-white/10 hover:text-pure-white' }}">Profil Saya</a>
           <div class="pt-2 mt-1 border-t border-pure-white/10 grid grid-cols-2 gap-2">
