@@ -11,10 +11,13 @@
     <section class="relative hero-ambient-glow text-pure-white pt-9 pb-20 overflow-hidden">
       <div class="absolute inset-0 hero-grid-pattern pointer-events-none" aria-hidden="true"></div>
       <div class="relative max-w-7xl mx-auto px-page-margin">
-        <nav aria-label="Breadcrumb" class="mb-4 flex items-center gap-2 font-label text-label-sm text-dark-on-surface-variant">
-          <a href="{{ route('pelanggan.dashboard') }}" class="hover:text-brand-orange transition-colors duration-state-change">Portal Pelanggan</a>
-          <span class="material-symbols-outlined text-body-md text-brand-orange" aria-hidden="true">chevron_right</span>
-          <span class="text-pure-white">Profil Saya</span>
+        <nav aria-label="Breadcrumb" class="hero-breadcrumb mb-5">
+          <a href="{{ route('pelanggan.dashboard') }}" class="inline-flex items-center gap-1.5 text-dark-on-surface-variant hover:text-brand-orange transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[15px] text-brand-orange" aria-hidden="true">dashboard</span>
+            <span>Portal Pelanggan</span>
+          </a>
+          <span class="material-symbols-outlined text-[15px] text-brand-orange/80" aria-hidden="true">chevron_right</span>
+          <span class="text-pure-white font-semibold">Profil Saya</span>
         </nav>
 
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">

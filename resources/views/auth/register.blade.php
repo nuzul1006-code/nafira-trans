@@ -10,8 +10,8 @@
     <div class="w-full max-w-5xl flex flex-col gap-5 relative z-10">
       <x-auth-header />
 
-      <!-- Main Split Card -->
-      <main class="w-full bg-pure-white rounded-3xl shadow-ocean-lg border border-pure-white/30 p-3 md:p-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <!-- Main Split Bento Card -->
+      <main class="w-full bg-pure-white rounded-3xl shadow-ocean-lg ring-1 ring-brand-orange/25 p-3 md:p-4 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
         <x-auth-photo-panel
           subheadline="Reservasi Cepat & Anti Double-Booking"
           headline="Mulai Rencanakan Perjalanan Rombongan Anda"
@@ -20,10 +20,22 @@
         />
 
         <!-- Right Form Panel -->
-        <section class="lg:col-span-6 flex flex-col justify-center p-4 md:p-7 lg:px-9 gap-5">
-          <div class="flex flex-col gap-1.5">
-            <span class="font-label text-label-sm text-light-primary uppercase tracking-widest">REGISTRASI PELANGGAN</span>
-            <h1 class="font-headline text-[28px] leading-[34px] text-charcoal-text">Daftar Akun Baru</h1>
+        <section class="lg:col-span-6 flex flex-col justify-center p-4 sm:p-6 lg:px-9 gap-4">
+          <!-- Modern Segmented Auth Switcher (Masuk | Daftar) -->
+          <div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-soft-gray border border-light-outline-variant font-nav">
+            <a href="{{ route('login') }}" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl text-muted-slate hover:text-charcoal-text hover:bg-pure-white/80 text-[13.5px] font-medium transition-all duration-state-change">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">login</span>
+              <span>Masuk</span>
+            </a>
+            <span aria-current="page" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-gradient-to-r from-charcoal to-light-primary text-pure-white text-[13.5px] font-semibold shadow-ocean-sm">
+              <span class="material-symbols-outlined text-[17px] text-brand-orange" aria-hidden="true">person_add</span>
+              <span>Daftar Baru</span>
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span class="font-nav text-[11px] font-semibold text-light-primary uppercase tracking-[0.18em]">REGISTRASI PELANGGAN</span>
+            <h1 class="font-headline text-[26px] sm:text-[28px] leading-[34px] text-charcoal-text">Daftar Akun Baru</h1>
             <p class="font-body text-body-md text-muted-slate text-pretty">Buat akun pelanggan Nafira Trans untuk kemudahan reservasi bus pariwisata.</p>
           </div>
 
@@ -142,20 +154,20 @@
             @enderror
 
             <!-- Primary CTA -->
-            <button type="submit" class="group w-full mt-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-light-primary hover:bg-ocean-teal-hover text-pure-white font-label text-label-lg transition-all duration-state-change active:scale-[0.98] shadow-ocean-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2">
+            <button type="submit" class="group w-full mt-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-charcoal via-light-primary to-light-primary hover:brightness-110 text-pure-white font-nav text-[14.5px] font-semibold tracking-[0.015em] transition-all duration-state-change active:scale-[0.98] shadow-ocean-md hover:shadow-sky-glow cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2">
               <span>Daftar Sekarang</span>
-              <span class="material-symbols-outlined text-title-md transition-transform duration-state-change group-hover:translate-x-0.5" aria-hidden="true">arrow_forward</span>
+              <span class="material-symbols-outlined text-[19px] text-brand-orange transition-transform duration-state-change group-hover:translate-x-0.5" aria-hidden="true">arrow_forward</span>
             </button>
 
             <!-- Divider -->
             <div class="flex items-center gap-3 my-0.5" role="separator" aria-label="atau">
               <div class="flex-1 h-px bg-light-outline-variant"></div>
-              <span class="font-label text-label-sm text-muted-slate">atau</span>
+              <span class="font-nav text-[12px] font-medium text-muted-slate">atau daftar cepat</span>
               <div class="flex-1 h-px bg-light-outline-variant"></div>
             </div>
 
             <!-- Google OAuth Link -->
-            <a href="{{ route('auth.google', ['from' => 'register']) }}" class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl bg-pure-white hover:bg-soft-gray border border-light-outline-variant hover:border-light-primary text-charcoal-text font-label text-label-lg transition-all duration-state-change active:scale-[0.98]">
+            <a href="{{ route('auth.google', ['from' => 'register']) }}" class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-pure-white hover:bg-soft-gray border border-light-outline-variant hover:border-light-primary text-charcoal-text font-nav text-[14px] font-semibold shadow-ocean-sm hover:shadow-ocean-md hover:-translate-y-0.5 transition-all duration-state-change active:scale-[0.98]">
               <x-google-icon />
               <span>Daftar dengan Google</span>
             </a>

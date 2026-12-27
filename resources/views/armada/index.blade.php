@@ -7,14 +7,17 @@
   <div class="min-h-screen flex flex-col">
     <x-customer-header active="armada" />
 
-    <!-- COMPACT OCEAN NAVY CATALOG HERO -->
-    <section class="relative hero-ambient-glow text-pure-white pt-10 pb-20 overflow-hidden">
-      <div class="absolute inset-0 hero-grid-pattern pointer-events-none" aria-hidden="true"></div>
-      <div class="relative max-w-7xl mx-auto px-page-margin">
-        <nav aria-label="Breadcrumb" class="mb-4 flex items-center gap-2 font-label text-label-sm text-dark-on-surface-variant">
-          <a href="{{ route('home') }}" class="hover:text-brand-orange transition-colors duration-state-change">Beranda</a>
-          <span class="material-symbols-outlined text-body-md text-brand-orange" aria-hidden="true">chevron_right</span>
-          <span class="text-pure-white">Katalog Armada</span>
+    <!-- AUTO-SLIDING PHOTO CATALOG HERO -->
+    <section class="relative bg-ocean-deep text-pure-white pt-10 pb-20 overflow-hidden">
+      <x-auto-photo-bg :interval="5500" variant="banner" />
+      <div class="relative z-10 max-w-7xl mx-auto px-page-margin">
+        <nav aria-label="Breadcrumb" class="hero-breadcrumb mb-5">
+          <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 text-dark-on-surface-variant hover:text-brand-orange transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[15px] text-brand-orange" aria-hidden="true">home</span>
+            <span>Beranda</span>
+          </a>
+          <span class="material-symbols-outlined text-[15px] text-brand-orange/80" aria-hidden="true">chevron_right</span>
+          <span class="text-pure-white font-semibold">Katalog Armada</span>
         </nav>
 
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -32,9 +35,12 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-3 shrink-0">
-            <a href="{{ route('kalender.index') }}" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-pure-white/10 hover:bg-pure-white/20 border border-pure-white/20 text-pure-white font-label text-label-sm transition-all duration-state-change active:scale-[0.98]">
-              <span class="material-symbols-outlined text-title-md text-brand-orange" aria-hidden="true">calendar_month</span>
+            <a href="{{ route('kalender.index') }}" class="group hero-cta-pill focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">
+              <span class="hero-cta-icon">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+              </span>
               <span>Cek Kalender Ketersediaan</span>
+              <span class="material-symbols-outlined text-[17px] text-light-primary transition-transform duration-state-change group-hover:translate-x-0.5" aria-hidden="true">arrow_forward</span>
             </a>
           </div>
         </div>
@@ -144,120 +150,17 @@
           @foreach ($buses as $bus)
             @php
               $groupCat = str_starts_with($bus->kategori, 'big') ? 'big' : $bus->kategori;
-              $facilityItems = $bus->fasilitas
-                ? array_values(array_filter(array_map('trim', explode(',', $bus->fasilitas))))
-                : [];
-              $visibleFacilities = array_slice($facilityItems, 0, 3);
-              $extraFacilities = max(0, count($facilityItems) - 3);
             @endphp
-            <article
+            <x-fleet-card
+              :bus="$bus"
+              :delay="($loop->index % 3) * 65"
+              heading-tag="h2"
               data-cat="{{ $groupCat }}"
               data-price="{{ (int) $bus->tarif_per_hari }}"
               data-seats="{{ (int) $bus->kapasitas }}"
               data-order="{{ $loop->index }}"
-              data-reveal
-              data-reveal-delay="{{ ($loop->index % 3) * 65 }}"
-              class="bus-item group bg-pure-white rounded-2xl border border-light-outline-variant shadow-ocean-sm hover:shadow-ocean-lg hover:border-brand-orange/60 hover:-translate-y-1.5 transition-all duration-surface-enter overflow-hidden flex flex-col justify-between h-full"
-            >
-              <div>
-                <!-- Media Wrapper -->
-                <div class="relative overflow-hidden aspect-[16/10] bg-ocean-deep">
-                  <img
-                    src="{{ $bus->foto }}"
-                    alt="{{ $bus->nama_bus }} ({{ $bus->plat_nomor }})"
-                    data-fallback="true"
-                    loading="lazy"
-                    class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                  >
-                  <div class="absolute inset-0 bg-gradient-to-t from-ocean-deep/75 via-transparent to-ocean-deep/20 pointer-events-none" aria-hidden="true"></div>
-
-                  <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-ocean-deep/80 backdrop-blur-md border border-pure-white/20 text-pure-white font-mono text-label-sm">
-                    {{ $bus->plat_nomor }}
-                  </span>
-
-                  <span role="status" class="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full backdrop-blur-md {{ $bus->isTersedia() ? 'bg-emerald-bg/95 text-emerald-text' : 'bg-status-amber-bg/95 text-status-amber-text' }} font-label text-label-sm">
-                    <span class="w-1.5 h-1.5 rounded-full {{ $bus->isTersedia() ? 'bg-emerald-text' : 'bg-status-amber-text' }}" aria-hidden="true"></span>
-                    <span>{{ $bus->status }}</span>
-                  </span>
-
-                  <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-brand-orange text-charcoal-text font-label text-label-sm shadow-ocean-sm">
-                    {{ $bus->label_kategori }}
-                  </span>
-                </div>
-
-                <!-- Card Body -->
-                <div class="p-5 sm:p-6 flex flex-col gap-3">
-                  <h2 class="font-headline text-[20px] leading-snug text-charcoal-text group-hover:text-light-primary transition-colors duration-state-change">
-                    {{ $bus->nama_bus }}
-                  </h2>
-
-                  <div class="flex flex-wrap items-center gap-3 font-body text-body-md text-muted-slate tabular-nums">
-                    <span class="inline-flex items-center gap-1.5">
-                      <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">airline_seat_recline_extra</span>
-                      <span>{{ $bus->label_kapasitas }}</span>
-                    </span>
-                    @if ($bus->sasis)
-                      <span class="inline-flex items-center gap-1.5">
-                        <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">precision_manufacturing</span>
-                        <span>{{ $bus->sasis }}</span>
-                      </span>
-                    @endif
-                  </div>
-
-                  @if (count($visibleFacilities))
-                    <div class="flex flex-wrap gap-1.5 pt-1">
-                      @foreach ($visibleFacilities as $chip)
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-soft-gray border border-light-outline-variant/80 text-charcoal-text font-label text-[11px]">
-                          {{ $chip }}
-                        </span>
-                      @endforeach
-                      @if ($extraFacilities > 0)
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-ice-tint text-light-primary font-label text-[11px]">
-                          +{{ $extraFacilities }} lainnya
-                        </span>
-                      @endif
-                    </div>
-                  @endif
-                </div>
-              </div>
-
-              <!-- Card Footer -->
-              <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-4 border-t border-light-outline-variant/70 flex flex-col gap-3.5">
-                <div class="flex items-baseline justify-between gap-2">
-                  <div>
-                    <span class="block font-label text-[11px] uppercase tracking-wider text-muted-slate">Tarif Harian</span>
-                    <span class="font-headline text-[20px] text-charcoal-text tabular-nums">
-                      {{ $bus->formattedTarif() }}
-                    </span>
-                    <span class="font-body text-body-md text-muted-slate">/hari</span>
-                  </div>
-                  <a href="{{ route('kalender.index', ['bus' => $bus->id]) }}" class="inline-flex items-center gap-1 text-light-primary hover:text-charcoal font-label text-label-sm transition-colors duration-state-change">
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
-                    <span>Cek Jadwal</span>
-                  </a>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
-                  <a href="{{ route('armada.show', $bus) }}" class="inline-flex items-center justify-center py-2.5 px-4 rounded-xl border border-light-outline-variant hover:border-light-primary hover:bg-soft-gray font-label text-label-sm text-charcoal-text transition-all duration-state-change active:scale-[0.98]">
-                    Detail Unit
-                  </a>
-                  @if (auth()->user()?->isStaff())
-                    <a href="{{ route(auth()->user()->dashboardRouteName()) }}" class="inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-charcoal text-pure-white font-label text-label-sm hover:bg-charcoal-elevated transition-all duration-state-change active:scale-[0.98]">
-                      Portal Staf
-                    </a>
-                  @elseif ($bus->isTersedia())
-                    <a href="{{ route('pelanggan.pemesanan.create', ['bus' => $bus->id]) }}" class="inline-flex items-center justify-center gap-1 py-2.5 px-4 rounded-xl bg-light-primary text-pure-white font-label text-label-sm hover:bg-ocean-teal-hover shadow-ocean-sm transition-all duration-state-change active:scale-[0.98]">
-                      <span>Pesan</span>
-                      <span class="material-symbols-outlined text-title-md transition-transform duration-state-change group-hover:translate-x-0.5" aria-hidden="true">arrow_forward</span>
-                    </a>
-                  @else
-                    <span class="inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-soft-gray text-muted-slate font-label text-label-sm cursor-not-allowed">
-                      Tidak Tersedia
-                    </span>
-                  @endif
-                </div>
-              </div>
-            </article>
+              class="bus-item"
+            />
           @endforeach
         </section>
 

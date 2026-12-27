@@ -10,10 +10,16 @@
         <p class="font-body text-body-md text-dark-on-surface-variant max-w-xs text-pretty leading-relaxed">
           {{ config('nafira.address') }}.
         </p>
-        <a href="{{ config('nafira.whatsapp_url') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-mono text-body-md text-brand-orange hover:text-pure-white transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
-          <span>WhatsApp: {{ config('nafira.whatsapp_display') }}</span>
-        </a>
+        <div class="flex flex-col gap-1.5">
+          <a href="{{ config('nafira.whatsapp_url') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-mono text-body-md text-brand-orange hover:text-pure-white transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span>WhatsApp: {{ config('nafira.whatsapp_display') }}</span>
+          </a>
+          <a href="mailto:{{ config('nafira.email') }}" class="inline-flex items-center gap-2 font-mono text-body-md text-dark-on-surface-variant hover:text-brand-orange transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-brand-orange" aria-hidden="true">mail</span>
+            <span>{{ config('nafira.email') }}</span>
+          </a>
+        </div>
       </div>
 
       <!-- Center Column: Quick Links -->

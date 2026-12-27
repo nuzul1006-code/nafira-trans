@@ -5,62 +5,63 @@
 @section('content')
   <div class="min-h-screen flex flex-col">
 
-    <!-- STICKY GLASS NAVIGATION -->
-    <header data-glass-nav class="glass-nav bg-charcoal/85 backdrop-blur-xl text-pure-white sticky top-0 z-40 border-b border-pure-white/10">
+    <!-- MINIMALIST DARK OCEAN GLASS NAVBAR -->
+    <header id="landing-navbar" data-glass-nav class="nav-dark-minimal nav-dark-overlay fixed top-0 left-0 right-0 z-40">
       <div class="max-w-7xl mx-auto px-page-margin py-3.5 flex items-center justify-between gap-4">
-        <a href="{{ route('home') }}" class="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-full">
-          <x-brand-badge subtitle="BUS PARIWISATA INDRAMAYU" size="sm" />
+        <!-- Brand Mark -->
+        <a href="{{ route('home') }}" class="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-xl">
+          <x-brand-badge subtitle="BUS PARIWISATA • INDRAMAYU" size="sm" />
         </a>
 
-        <!-- Desktop Pill Navigation -->
-        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-1.5 bg-pure-white/10 border border-pure-white/15 backdrop-blur-md rounded-full p-1.5">
-          <a href="#beranda" class="font-label text-label-sm bg-brand-orange text-charcoal-text shadow-sky-glow px-4 py-2 rounded-full transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white">Beranda</a>
-          <a href="{{ route('armada.index') }}" class="font-label text-label-sm text-dark-on-surface-variant hover:text-pure-white hover:bg-pure-white/10 px-4 py-2 rounded-full transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">Armada</a>
-          <a href="{{ route('kalender.index') }}" class="font-label text-label-sm text-dark-on-surface-variant hover:text-pure-white hover:bg-pure-white/10 px-4 py-2 rounded-full transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">Kalender</a>
-          <a href="#tentang-kami" class="font-label text-label-sm text-dark-on-surface-variant hover:text-pure-white hover:bg-pure-white/10 px-4 py-2 rounded-full transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">Tentang Kami</a>
-          <a href="#kontak" class="font-label text-label-sm text-dark-on-surface-variant hover:text-pure-white hover:bg-pure-white/10 px-4 py-2 rounded-full transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">Kontak</a>
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-1.5">
+          <a href="#beranda" class="nav-link-minimal is-active px-3.5 py-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">Beranda</a>
+          <a href="{{ route('armada.index') }}" class="nav-link-minimal px-3.5 py-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">Armada</a>
+          <a href="{{ route('kalender.index') }}" class="nav-link-minimal px-3.5 py-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">Kalender</a>
+          <a href="#tentang-kami" class="nav-link-minimal px-3.5 py-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">Tentang Kami</a>
+          <a href="#kontak" class="nav-link-minimal px-3.5 py-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">Kontak</a>
         </nav>
 
-        <!-- Desktop Auth / CTA -->
-        <div class="hidden lg:flex items-center gap-2.5 shrink-0">
+        <!-- Desktop Auth / Primary CTA -->
+        <div class="hidden lg:flex items-center gap-2.5 shrink-0 font-nav">
           @auth
-            <a href="{{ route(Auth::user()->dashboardRouteName()) }}" class="inline-flex items-center gap-1.5 bg-pure-white/10 hover:bg-pure-white/20 border border-pure-white/20 text-pure-white px-4 py-2.5 rounded-full transition-all duration-state-change font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">
+            <a href="{{ route(Auth::user()->dashboardRouteName()) }}" class="inline-flex items-center gap-1.5 text-pure-white/95 hover:text-brand-orange hover:bg-pure-white/10 px-4 py-2 rounded-full transition-all duration-state-change text-[13.5px] font-medium tracking-[0.015em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">
               <span class="material-symbols-outlined text-title-md text-brand-orange" aria-hidden="true">account_circle</span>
               <span>{{ Str::limit(Auth::user()->name, 16) }}</span>
             </a>
             <form method="POST" action="{{ route('logout') }}" class="inline">
               @csrf
-              <button type="submit" class="inline-flex items-center justify-center bg-pure-white text-charcoal-text hover:bg-ice-tint px-4 py-2.5 rounded-full shadow-ocean-sm transition-all duration-state-change active:scale-[0.98] font-label text-label-sm cursor-pointer">
+              <button type="submit" class="inline-flex items-center justify-center bg-gradient-to-r from-brand-orange to-brand-orange-hover text-charcoal-text px-4 py-2 rounded-full shadow-sky-glow transition-all duration-state-change active:scale-[0.98] text-[13.5px] font-semibold tracking-[0.015em] cursor-pointer">
                 Keluar
               </button>
             </form>
           @else
-            <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 text-pure-white hover:text-brand-orange border border-pure-white/25 hover:border-brand-orange/60 px-4 py-2.5 rounded-full transition-all duration-state-change font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 text-pure-white/90 hover:text-brand-orange hover:bg-pure-white/10 px-4 py-2 rounded-full transition-all duration-state-change text-[13.5px] font-medium tracking-[0.015em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
               <span>Masuk</span>
             </a>
-            <a href="{{ route('pelanggan.pemesanan.create') }}" class="group inline-flex items-center gap-1.5 bg-brand-orange hover:bg-brand-orange-hover text-charcoal-text px-5 py-2.5 rounded-full shadow-sky-glow font-label text-label-sm transition-all duration-state-change active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white">
+            <a href="{{ route('pelanggan.pemesanan.create') }}" class="group inline-flex items-center gap-1.5 bg-gradient-to-r from-brand-orange to-brand-orange-hover hover:brightness-105 text-charcoal-text px-5 py-2.5 rounded-full shadow-sky-glow text-[13.5px] font-semibold tracking-[0.015em] transition-all duration-state-change active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white">
               <span>Pesan Sekarang</span>
-              <span class="material-symbols-outlined text-title-md transition-transform duration-state-change group-hover:translate-x-0.5" aria-hidden="true">arrow_forward</span>
+              <span class="material-symbols-outlined text-[18px] transition-transform duration-state-change group-hover:translate-x-0.5" aria-hidden="true">arrow_forward</span>
             </a>
           @endauth
         </div>
 
-        <!-- Mobile Menu Toggle -->
+        <!-- Mobile Menu Toggle (44x44 touch target) -->
         <button
           id="landing-mobile-toggle"
           type="button"
           aria-expanded="false"
           aria-controls="landing-mobile-menu"
           aria-label="Buka menu navigasi"
-          class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-pure-white/10 border border-pure-white/20 text-pure-white hover:bg-pure-white/20 transition-colors duration-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+          class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-pure-white/10 border border-pure-white/20 text-pure-white hover:bg-pure-white/20 transition-colors duration-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange shrink-0"
         >
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
         </button>
       </div>
 
       <!-- Mobile Navigation Drawer -->
-      <div id="landing-mobile-menu" class="hidden lg:hidden border-t border-pure-white/10 bg-ocean-deep/95 backdrop-blur-xl">
+      <div id="landing-mobile-menu" class="hidden lg:hidden border-t border-pure-white/10 bg-ocean-deep/98 backdrop-blur-xl max-h-[calc(100vh-72px)] overflow-y-auto">
         <div class="max-w-7xl mx-auto px-page-margin py-4 flex flex-col gap-2">
           <a href="#beranda" class="landing-mobile-link px-4 py-3 rounded-xl font-label text-label-lg bg-brand-orange text-charcoal-text">Beranda</a>
           <a href="{{ route('armada.index') }}" class="landing-mobile-link px-4 py-3 rounded-xl font-label text-label-lg text-dark-on-surface-variant hover:bg-pure-white/10 hover:text-pure-white">Katalog Armada</a>
@@ -84,12 +85,82 @@
       </div>
     </header>
 
-    <!-- 1. ATMOSPHERIC OCEAN NAVY HERO SECTION -->
-    <section id="beranda" class="relative hero-ambient-glow text-pure-white overflow-hidden pt-10 pb-28 lg:pt-14 lg:pb-32">
-      <div class="absolute inset-0 hero-grid-pattern pointer-events-none" aria-hidden="true"></div>
-      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-orange/15 blur-3xl pointer-events-none" aria-hidden="true"></div>
+    @php
+      $heroSlides = [
+        [
+          'src' => asset('images/hero/buspariwisata.webp'),
+          'alt' => 'Bus Pariwisata Jetbus 5 PO Nafira Trans',
+          'tag' => 'ARMADA UNGGULAN',
+          'title' => 'Bus Pariwisata Jetbus 5',
+          'subtitle' => 'Kabin Executive • Rute Jawa & Bali',
+        ],
+        [
+          'src' => asset('images/hero/bigbus.webp'),
+          'alt' => 'Big Bus High Deck 3+ PO Nafira Trans',
+          'tag' => 'KAPASITAS BESAR',
+          'title' => 'Big Bus High Deck 3+',
+          'subtitle' => 'Ideal untuk Study Tour & Rombongan Besar',
+        ],
+        [
+          'src' => asset('images/hero/mediumbus.png'),
+          'alt' => 'Medium Bus Pariwisata PO Nafira Trans',
+          'tag' => 'LINCAH & NYAMAN',
+          'title' => 'Medium Bus Pariwisata',
+          'subtitle' => '35 Kursi • Wisata Keluarga & Gathering',
+        ],
+      ];
+    @endphp
 
-      <div class="relative max-w-7xl mx-auto px-page-margin">
+    <!-- 1. FULL-BLEED SLIDING PHOTO HERO SECTION -->
+    <section
+      id="beranda"
+      data-hero-slider
+      class="relative bg-ocean-deep text-pure-white overflow-hidden pt-24 pb-24 sm:pt-28 sm:pb-28 lg:pt-32 lg:pb-32 select-none"
+    >
+      <!-- Sliding Background Photos Track -->
+      <div class="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <div
+          id="hero-bg-track"
+          class="flex h-full w-[300%] transition-transform duration-700 ease-out will-change-transform"
+          style="transform: translateX(0%);"
+        >
+          @foreach ($heroSlides as $slide)
+            <div class="relative w-1/3 h-full shrink-0">
+              <img
+                src="{{ $slide['src'] }}"
+                alt="{{ $slide['alt'] }}"
+                class="w-full h-full object-cover object-center"
+                loading="{{ $loop->first ? 'eager' : 'lazy' }}"
+              >
+            </div>
+          @endforeach
+        </div>
+
+        <!-- Ocean Navy Gradient Scrims (High Text Legibility + Clear Bus Showcase on Right) -->
+        <div class="absolute inset-0 bg-gradient-to-r from-ocean-deep/95 via-charcoal/80 to-ocean-deep/35"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-ocean-deep/90 via-transparent to-ocean-deep/55"></div>
+        <div class="absolute inset-0 hero-grid-pattern opacity-35"></div>
+      </div>
+
+      <!-- Desktop Edge Prev / Next Controls -->
+      <button
+        type="button"
+        data-hero-prev
+        aria-label="Foto latar sebelumnya"
+        class="hidden xl:inline-flex items-center justify-center absolute left-5 top-[42%] -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-ocean-deep/60 hover:bg-brand-orange text-pure-white hover:text-charcoal-text border border-pure-white/25 backdrop-blur-md shadow-ocean-md transition-all duration-state-change active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+      >
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_left</span>
+      </button>
+      <button
+        type="button"
+        data-hero-next
+        aria-label="Foto latar berikutnya"
+        class="hidden xl:inline-flex items-center justify-center absolute right-5 top-[42%] -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-ocean-deep/60 hover:bg-brand-orange text-pure-white hover:text-charcoal-text border border-pure-white/25 backdrop-blur-md shadow-ocean-md transition-all duration-state-change active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+      >
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_right</span>
+      </button>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-page-margin select-text">
 
         @if (session('status'))
           <div class="mb-8 rounded-2xl bg-emerald-bg text-emerald-text px-5 py-3.5 font-label text-label-lg flex items-center gap-3 shadow-ocean-md border border-emerald-text/15">
@@ -99,22 +170,22 @@
         @endif
 
         <!-- Hero Content Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12 mb-12 lg:mb-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-end gap-8 lg:gap-12 mb-10 lg:mb-12">
           <!-- Left Copy -->
           <div class="lg:col-span-7 flex flex-col items-start gap-6">
-            <span class="inline-flex items-center gap-2 bg-pure-white/10 backdrop-blur-md border border-brand-orange/35 text-pure-white px-4 py-1.5 rounded-full shadow-ocean-sm">
+            <span class="inline-flex items-center gap-2 bg-ocean-deep/65 backdrop-blur-md border border-brand-orange/45 text-pure-white px-4 py-1.5 rounded-full shadow-ocean-sm">
               <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse" aria-hidden="true"></span>
-              <span class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant">PO NAFIRA TRANS • INDRAMAYU SEJAK 2020</span>
+              <span class="font-label text-label-sm uppercase tracking-widest text-pure-white/95">PO NAFIRA TRANS • INDRAMAYU SEJAK 2020</span>
             </span>
 
-            <h1 class="font-display text-display-xl-mobile sm:text-[42px] sm:leading-[48px] lg:text-[54px] lg:leading-[60px] tracking-tight text-pure-white text-balance">
+            <h1 class="font-display text-display-xl-mobile sm:text-[42px] sm:leading-[48px] lg:text-[54px] lg:leading-[60px] tracking-tight text-pure-white text-balance drop-shadow-sm">
               Sewa Bus Pariwisata
               <span class="block bg-gradient-to-r from-brand-orange via-sky-200 to-pure-white bg-clip-text text-transparent">
                 Nyaman, Aman &amp; Anti Bentrok
               </span>
             </h1>
 
-            <p class="font-body text-body-lg text-dark-on-surface-variant/95 max-w-xl leading-relaxed text-pretty">
+            <p class="font-body text-body-lg text-pure-white/90 max-w-xl leading-relaxed text-pretty">
               Nikmati kemudahan pemesanan {{ $buses->count() }} unit armada resmi Nafira Trans untuk wisata keluarga, study tour, hingga gathering instansi rute Jawa–Bali — dilengkapi jadwal real-time, Midtrans otomatis, dan E-Invoice PDF.
             </p>
 
@@ -124,47 +195,64 @@
                 <span>Jelajahi Armada</span>
                 <span class="material-symbols-outlined text-title-md transition-transform duration-state-change group-hover:translate-y-0.5" aria-hidden="true">arrow_downward</span>
               </a>
-              <a href="{{ route('kalender.index') }}" class="inline-flex items-center gap-2 bg-pure-white/10 hover:bg-pure-white/20 border border-pure-white/20 text-pure-white px-6 py-3.5 rounded-full font-label text-label-lg transition-all duration-state-change active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">
+              <a href="{{ route('kalender.index') }}" class="inline-flex items-center gap-2 bg-ocean-deep/60 hover:bg-ocean-deep/80 backdrop-blur-md border border-pure-white/25 text-pure-white px-6 py-3.5 rounded-full font-label text-label-lg transition-all duration-state-change active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">
                 <span class="material-symbols-outlined text-title-md text-brand-orange" aria-hidden="true">calendar_month</span>
                 <span>Cek Kalender</span>
               </a>
             </div>
           </div>
 
-          <!-- Right Visual Frame with Floating Trust Badges -->
-          <div class="lg:col-span-5 relative">
-            <div class="relative rounded-3xl p-2 bg-gradient-to-br from-brand-orange/45 via-pure-white/15 to-light-primary/30 shadow-ocean-lg">
-              <div class="relative overflow-hidden rounded-[20px] aspect-[4/3] bg-ocean-deep">
-                <img
-                  src="https://lh3.googleusercontent.com/aida/ALJJyrBnddtlU6-86ADV1sVvf14o5SAWWiMEAKqt5zM5LdVMBQiTdgqHMSFeBqolXQ_Wqjump1Yts-H3sze0XYs9ztK0s0aXiUFkh9004y53U0bgSihzp52x8xrE9UnBWi6Iq0aQ5hUtdzZl6Y5FnObiUyfoPa9V583V-OGYkYtvFWtVuWVk_w7D5GleuYSog4wgvglp_XrAdmPU9omGYCb-vkqZB5ZzjgVPEPFA3Dtm9RlH7SioeAISamcIDaBzOg"
-                  alt="Bus Pariwisata Modern PO Nafira Trans"
-                  data-fallback="true"
-                  class="w-full h-full object-cover"
-                >
-                <div class="absolute inset-0 bg-gradient-to-t from-ocean-deep/80 via-ocean-deep/15 to-transparent" aria-hidden="true"></div>
-
-                <!-- Bottom Info Overlay inside Photo -->
-                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 rounded-2xl bg-ocean-deep/80 backdrop-blur-md border border-pure-white/15 px-4 py-3">
-                  <div>
-                    <p class="font-label text-label-sm text-brand-orange uppercase tracking-wider">Rute Jawa &amp; Bali</p>
-                    <p class="font-title text-title-md text-pure-white">Kabin Executive &amp; Legrest</p>
-                  </div>
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-bg text-emerald-text font-label text-label-sm shrink-0">
-                    <span class="w-2 h-2 rounded-full bg-emerald-text" aria-hidden="true"></span>
-                    Siap Jalan
-                  </span>
+          <!-- Right Bottom Slide Caption & Manual Slider Controls (Leaves Background Photo Open & Visible) -->
+          <div class="lg:col-span-5 flex flex-col items-start lg:items-end justify-end gap-3 lg:pb-1">
+            <div
+              data-hero-controls
+              class="w-full sm:w-auto sm:min-w-[320px] rounded-2xl bg-ocean-deep/70 backdrop-blur-xl border border-pure-white/20 p-4 shadow-ocean-lg flex flex-col gap-3"
+            >
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p id="hero-slide-tag" class="font-label text-[11px] text-brand-orange uppercase tracking-widest">{{ $heroSlides[0]['tag'] }}</p>
+                  <p id="hero-slide-title" class="font-title text-title-md text-pure-white leading-snug">{{ $heroSlides[0]['title'] }}</p>
+                  <p id="hero-slide-subtitle" class="font-body text-[12px] text-dark-on-surface-variant">{{ $heroSlides[0]['subtitle'] }}</p>
                 </div>
+                <span id="hero-slide-counter" class="font-mono text-label-sm text-brand-orange bg-pure-white/10 border border-pure-white/15 px-2.5 py-1 rounded-full shrink-0 tabular-nums">
+                  01 / 03
+                </span>
               </div>
-            </div>
 
-            <!-- Floating Top Badge -->
-            <div class="hidden sm:flex items-center gap-2.5 absolute -top-4 -left-4 rounded-2xl bg-pure-white text-charcoal-text px-4 py-2.5 shadow-ocean-lg border border-light-outline-variant">
-              <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-ice-tint text-light-primary shrink-0">
-                <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified_user</span>
-              </span>
-              <div>
-                <p class="font-label text-label-sm text-charcoal-text leading-tight">Anti Double-Booking</p>
-                <p class="font-body text-[12px] text-muted-slate leading-tight">Kunci jadwal real-time</p>
+              <div class="flex items-center justify-between gap-3 pt-2 border-t border-pure-white/15">
+                <!-- Indicator Dots -->
+                <div class="flex items-center gap-2" role="tablist" aria-label="Pilih foto latar armada">
+                  @foreach ($heroSlides as $idx => $slide)
+                    <button
+                      type="button"
+                      role="tab"
+                      data-hero-dot="{{ $idx }}"
+                      aria-label="Tampilkan foto {{ $idx + 1 }}: {{ $slide['title'] }}"
+                      aria-selected="{{ $idx === 0 ? 'true' : 'false' }}"
+                      class="h-2.5 rounded-full transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange {{ $idx === 0 ? 'w-7 bg-brand-orange' : 'w-2.5 bg-pure-white/40 hover:bg-pure-white/70' }}"
+                    ></button>
+                  @endforeach
+                </div>
+
+                <!-- Prev / Next Buttons -->
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    data-hero-prev
+                    aria-label="Geser ke foto sebelumnya"
+                    class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-pure-white/10 hover:bg-brand-orange text-pure-white hover:text-charcoal-text border border-pure-white/20 transition-all duration-state-change active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+                  >
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-hero-next
+                    aria-label="Geser ke foto berikutnya"
+                    class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-pure-white/10 hover:bg-brand-orange text-pure-white hover:text-charcoal-text border border-pure-white/20 transition-all duration-state-change active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+                  >
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -329,123 +417,15 @@
                 'tgl_mulai' => $hasSearchFilter ? $tglBerangkat : null,
                 'tgl_selesai' => $hasSearchFilter ? $tglSelesai : null,
               ]);
-              $facilityItems = $bus->fasilitas
-                ? array_values(array_filter(array_map('trim', explode(',', $bus->fasilitas))))
-                : [];
-              $visibleFacilities = array_slice($facilityItems, 0, 3);
-              $extraFacilities = max(0, count($facilityItems) - 3);
             @endphp
-            <article
+            <x-fleet-card
+              :bus="$bus"
+              :book-params="$bookParams"
+              :delay="($loop->index % 3) * 70"
+              heading-tag="h3"
               data-fleet="{{ $bus->kategori }}"
-              data-reveal
-              data-reveal-delay="{{ ($loop->index % 3) * 70 }}"
-              class="fleet-card group {{ $isHidden ? 'hidden' : '' }} bg-pure-white rounded-2xl border border-light-outline-variant shadow-ocean-sm hover:shadow-ocean-lg hover:border-brand-orange/60 hover:-translate-y-1.5 transition-all duration-surface-enter overflow-hidden flex flex-col justify-between h-full"
-            >
-              <div>
-                <!-- Media Wrapper -->
-                <div class="relative overflow-hidden aspect-[16/10] bg-ocean-deep">
-                  <img
-                    src="{{ $bus->foto }}"
-                    alt="{{ $bus->nama_bus }} Nafira Trans ({{ $bus->plat_nomor }})"
-                    data-fallback="true"
-                    loading="lazy"
-                    class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                  >
-                  <div class="absolute inset-0 bg-gradient-to-t from-ocean-deep/75 via-transparent to-ocean-deep/20 pointer-events-none" aria-hidden="true"></div>
-
-                  <!-- Top Badges -->
-                  <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-ocean-deep/80 backdrop-blur-md border border-pure-white/20 text-pure-white font-mono text-label-sm">
-                    {{ $bus->plat_nomor }}
-                  </span>
-                  <span role="status" class="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full backdrop-blur-md {{ $bus->isTersedia() ? 'bg-emerald-bg/95 text-emerald-text' : 'bg-status-amber-bg/95 text-status-amber-text' }}">
-                    <span class="w-1.5 h-1.5 rounded-full {{ $bus->isTersedia() ? 'bg-emerald-text' : 'bg-status-amber-text' }}" aria-hidden="true"></span>
-                    <span class="font-label text-label-sm">{{ $bus->status }}</span>
-                  </span>
-
-                  <!-- Bottom Category Tag -->
-                  <span class="absolute bottom-3 left-3 inline-flex items-center px-3 py-1 rounded-full bg-brand-orange text-charcoal-text font-label text-label-sm shadow-ocean-sm">
-                    {{ $bus->label_kategori }}
-                  </span>
-                </div>
-
-                <!-- Card Content -->
-                <div class="p-5 sm:p-6 flex flex-col gap-3.5">
-                  <div>
-                    <h3 class="font-headline text-[20px] leading-snug text-charcoal-text group-hover:text-light-primary transition-colors duration-state-change">
-                      {{ $bus->nama_bus }}
-                    </h3>
-                    <div class="mt-2 flex flex-wrap items-center gap-3 font-body text-body-md text-muted-slate tabular-nums">
-                      <span class="inline-flex items-center gap-1.5">
-                        <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">airline_seat_recline_extra</span>
-                        <span>{{ $bus->label_kapasitas }}</span>
-                      </span>
-                      @if ($bus->sasis)
-                        <span class="inline-flex items-center gap-1.5">
-                          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">precision_manufacturing</span>
-                          <span>{{ $bus->sasis }}</span>
-                        </span>
-                      @endif
-                    </div>
-                  </div>
-
-                  <p class="font-body text-body-md text-muted-slate line-clamp-2 leading-relaxed">
-                    {{ $bus->deskripsi }}
-                  </p>
-
-                  @if (count($visibleFacilities))
-                    <div class="flex flex-wrap gap-1.5 pt-0.5">
-                      @foreach ($visibleFacilities as $chip)
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-soft-gray border border-light-outline-variant/80 text-charcoal-text font-label text-[11px]">
-                          {{ $chip }}
-                        </span>
-                      @endforeach
-                      @if ($extraFacilities > 0)
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-ice-tint text-light-primary font-label text-[11px]">
-                          +{{ $extraFacilities }} fasilitas
-                        </span>
-                      @endif
-                    </div>
-                  @endif
-                </div>
-              </div>
-
-              <!-- Card Footer -->
-              <footer class="px-5 sm:px-6 pb-5 sm:pb-6 pt-4 border-t border-light-outline-variant/70 flex flex-col gap-3.5">
-                <div class="flex items-baseline justify-between gap-2">
-                  <div>
-                    <span class="block font-label text-[11px] uppercase tracking-wider text-muted-slate">Mulai Dari</span>
-                    <span class="font-headline text-[20px] text-charcoal-text tabular-nums">
-                      {{ $bus->formattedTarif() }}
-                    </span>
-                    <span class="font-body text-body-md text-muted-slate">/hari</span>
-                  </div>
-                  <a href="{{ route('kalender.index', ['bus' => $bus->id]) }}" class="inline-flex items-center gap-1 text-light-primary hover:text-charcoal font-label text-label-sm transition-colors duration-state-change">
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
-                    <span>Jadwal</span>
-                  </a>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
-                  <a href="{{ route('armada.show', $bus) }}" class="inline-flex items-center justify-center py-2.5 px-4 rounded-xl border border-light-outline-variant hover:border-light-primary hover:bg-soft-gray text-charcoal-text font-label text-label-sm transition-all duration-state-change active:scale-[0.98]">
-                    Detail Unit
-                  </a>
-                  @if (auth()->user()?->isStaff())
-                    <a href="{{ route(auth()->user()->dashboardRouteName()) }}" class="inline-flex items-center justify-center gap-1 py-2.5 px-4 rounded-xl bg-charcoal hover:bg-charcoal-elevated text-pure-white font-label text-label-sm transition-all duration-state-change active:scale-[0.98]">
-                      <span>Dashboard</span>
-                    </a>
-                  @elseif ($bus->isTersedia())
-                    <a href="{{ route('pelanggan.pemesanan.create', $bookParams) }}" data-bus-id="{{ $bus->id }}" class="fleet-book-link inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-light-primary hover:bg-ocean-teal-hover text-pure-white font-label text-label-sm shadow-ocean-sm transition-all duration-state-change active:scale-[0.98]">
-                      <span>Pesan</span>
-                      <span class="material-symbols-outlined text-title-md transition-transform duration-state-change group-hover:translate-x-0.5" aria-hidden="true">arrow_forward</span>
-                    </a>
-                  @else
-                    <span class="inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-soft-gray text-muted-slate font-label text-label-sm cursor-not-allowed">
-                      Perawatan
-                    </span>
-                  @endif
-                </div>
-              </footer>
-            </article>
+              class="fleet-card {{ $isHidden ? 'hidden' : '' }}"
+            />
           @endforeach
         </div>
 
@@ -476,20 +456,20 @@
             </div>
 
             <!-- Refined Photo Collage -->
-            <div class="relative pb-10 sm:pb-12 pr-4 sm:pr-8">
+            <div class="relative pb-8 sm:pb-12 pr-2 sm:pr-8">
               <div class="overflow-hidden rounded-3xl shadow-ocean-lg border-4 border-pure-white">
                 <img
-                  src="https://lh3.googleusercontent.com/aida/ALJJyrDI13rwB38o1xmj7PnnxSPUhaDZgF7i8sJBhCq2QgUbuprqVtu3pPq8o_iUdi9KII4pgIy2XTX6mPsvVm5ZLCsf0VzlvES_HN_o9Tai4o73ZLB7NogpR0IPK-vZLEV6cK-EnMCi6DDYTWqrkzLUvKD9vpq7UVbkmiyWXgpn96FJFMbfD7CEGLze0_aHvSeupjka2ZF4rG6rw47B6KUWnx1Bt4mylxTVNWF5I58vfL_CDBwjVmM9ML-rRCrKPQ"
-                  alt="Interior kabin mewah bus pariwisata Nafira Trans"
+                  src="{{ asset('images/armada/bigbus4.jpg') }}"
+                  alt="Armada Big Bus pariwisata Nafira Trans"
                   data-fallback="true"
                   loading="lazy"
-                  class="w-full h-72 sm:h-80 object-cover hover:scale-105 transition-transform duration-500 ease-out"
+                  class="w-full h-64 sm:h-80 object-cover hover:scale-105 transition-transform duration-500 ease-out"
                 >
               </div>
-              <div class="w-40 h-40 sm:w-52 sm:h-52 overflow-hidden rounded-2xl shadow-ocean-lg border-4 border-pure-white absolute bottom-0 right-0 bg-ocean-deep">
+              <div class="w-32 h-32 sm:w-52 sm:h-52 overflow-hidden rounded-2xl shadow-ocean-lg border-4 border-pure-white absolute bottom-0 right-0 bg-ocean-deep">
                 <img
-                  src="https://lh3.googleusercontent.com/aida/ALJJyrBZOKhivRS_h1tAIfCJW0P8Mb6EEwlgieT0ocevZVd7g98LQzein_ortU2rZvOsTOXuhzU6o_4sP-ucCZ4E60F-4vsye9uxS7ImOV4MObpKZvSya91tgK440QVpZe60CHn163NfcpSi2HEwH23wkv2QAcFffqqwwW_4Pv7lPPsXpcDVZxL4aFGmciOs9OpmeHudtzeoApPYLUiZTes_fTSbs7GoMOW9HgXapUjtgDtvgp3FYQVIgXu6H7bI"
-                  alt="Pengemudi profesional Nafira Trans"
+                  src="{{ asset('images/armada/mediumbus2.png') }}"
+                  alt="Armada Medium Bus pariwisata Nafira Trans"
                   data-fallback="true"
                   loading="lazy"
                   class="w-full h-full object-cover"
@@ -536,8 +516,8 @@
               </div>
             </div>
 
-            <a href="https://wa.me/6287842877707" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-light-primary hover:bg-ocean-teal-hover text-pure-white shadow-ocean-md transition-all duration-state-change active:scale-[0.98]">
-              <span class="font-label text-label-lg">Hubungi Kami (0878-4287-7707)</span>
+            <a href="{{ config('nafira.whatsapp_url') }}" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-light-primary hover:bg-ocean-teal-hover text-pure-white shadow-ocean-md transition-all duration-state-change active:scale-[0.98]">
+              <span class="font-label text-label-lg">Hubungi Kami ({{ config('nafira.whatsapp_display') }})</span>
               <span class="material-symbols-outlined text-title-md transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
             </a>
           </div>
@@ -695,7 +675,7 @@
               Tim operasional Indramayu kami siap membantu estimasi rute wisata, study tour, dan paket multi-hari.
             </p>
           </div>
-          <a href="https://wa.me/6287842877707" target="_blank" rel="noopener noreferrer" class="group shrink-0 inline-flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-emerald-text text-pure-white px-7 py-4 rounded-full shadow-ocean-lg transition-all duration-state-change active:scale-[0.98]">
+          <a href="{{ config('nafira.whatsapp_url') }}" target="_blank" rel="noopener noreferrer" class="group shrink-0 inline-flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-emerald-text text-pure-white px-7 py-4 rounded-full shadow-ocean-lg transition-all duration-state-change active:scale-[0.98]">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
             <span class="font-label text-label-lg">Hubungi Tim Nafira</span>
           </a>
@@ -727,6 +707,115 @@
             mobileToggle.setAttribute('aria-expanded', 'false');
           });
         });
+      }
+
+      /* Hero background auto + manual slider */
+      var heroSection = document.querySelector('[data-hero-slider]');
+      var heroTrack = document.getElementById('hero-bg-track');
+      if (heroSection && heroTrack) {
+        var heroSlidesData = @json($heroSlides);
+        var heroTotal = heroSlidesData.length;
+        var heroIndex = 0;
+        var heroIntervalMs = 5000;
+        var heroTimer = null;
+
+        var tagEl = document.getElementById('hero-slide-tag');
+        var titleEl = document.getElementById('hero-slide-title');
+        var subtitleEl = document.getElementById('hero-slide-subtitle');
+        var counterEl = document.getElementById('hero-slide-counter');
+        var heroDots = heroSection.querySelectorAll('[data-hero-dot]');
+        var heroPrevBtns = heroSection.querySelectorAll('[data-hero-prev]');
+        var heroNextBtns = heroSection.querySelectorAll('[data-hero-next]');
+        var heroControls = heroSection.querySelector('[data-hero-controls]');
+
+        function renderHeroSlide(nextIdx) {
+          heroIndex = (nextIdx + heroTotal) % heroTotal;
+          var offsetPercent = (heroIndex * 100) / heroTotal;
+          heroTrack.style.transform = 'translateX(-' + offsetPercent + '%)';
+
+          var activeSlide = heroSlidesData[heroIndex];
+          if (tagEl && activeSlide) tagEl.textContent = activeSlide.tag;
+          if (titleEl && activeSlide) titleEl.textContent = activeSlide.title;
+          if (subtitleEl && activeSlide) subtitleEl.textContent = activeSlide.subtitle;
+          if (counterEl) {
+            counterEl.textContent = String(heroIndex + 1).padStart(2, '0') + ' / ' + String(heroTotal).padStart(2, '0');
+          }
+
+          heroDots.forEach(function (dot) {
+            var isActive = parseInt(dot.getAttribute('data-hero-dot'), 10) === heroIndex;
+            dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            dot.classList.toggle('w-7', isActive);
+            dot.classList.toggle('bg-brand-orange', isActive);
+            dot.classList.toggle('w-2.5', !isActive);
+            dot.classList.toggle('bg-pure-white/40', !isActive);
+          });
+        }
+
+        function stopHeroAuto() {
+          if (heroTimer) {
+            clearInterval(heroTimer);
+            heroTimer = null;
+          }
+        }
+
+        function startHeroAuto() {
+          stopHeroAuto();
+          heroTimer = setInterval(function () {
+            renderHeroSlide(heroIndex + 1);
+          }, heroIntervalMs);
+        }
+
+        heroPrevBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            renderHeroSlide(heroIndex - 1);
+            startHeroAuto();
+          });
+        });
+
+        heroNextBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            renderHeroSlide(heroIndex + 1);
+            startHeroAuto();
+          });
+        });
+
+        heroDots.forEach(function (dot) {
+          dot.addEventListener('click', function () {
+            var idx = parseInt(dot.getAttribute('data-hero-dot'), 10);
+            if (!isNaN(idx)) {
+              renderHeroSlide(idx);
+              startHeroAuto();
+            }
+          });
+        });
+
+        if (heroControls) {
+          heroControls.addEventListener('mouseenter', stopHeroAuto);
+          heroControls.addEventListener('mouseleave', startHeroAuto);
+        }
+
+        /* Touch swipe support on hero section (ignore swipes inside form controls) */
+        var touchStartX = 0;
+        var touchStartY = 0;
+        heroSection.addEventListener('touchstart', function (e) {
+          if (e.target.closest('form, input, select, button, a')) return;
+          touchStartX = e.changedTouches[0].clientX;
+          touchStartY = e.changedTouches[0].clientY;
+        }, { passive: true });
+
+        heroSection.addEventListener('touchend', function (e) {
+          if (!touchStartX) return;
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          var dy = e.changedTouches[0].clientY - touchStartY;
+          touchStartX = 0;
+          touchStartY = 0;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+            renderHeroSlide(dx < 0 ? heroIndex + 1 : heroIndex - 1);
+            startHeroAuto();
+          }
+        }, { passive: true });
+
+        startHeroAuto();
       }
 
       /* Date range sync */

@@ -9,7 +9,7 @@ return [
     'fleet_count' => 6,
     'address' => 'Jl. Raya Ibu Tin, Pekandangan, Kec. Indramayu, Kabupaten Indramayu, Jawa Barat 45255',
     'city' => 'Indramayu, Jawa Barat',
-    'whatsapp_display' => '0878-4287-7707',
-    'whatsapp_url' => 'https://wa.me/6287842877707',
-    'email' => 'cs@nafiratrans.com',
+    'whatsapp_display' => '0831-1308-2460',
+    'whatsapp_url' => 'https://wa.me/6283113082460',
+    'email' => 'Haniffakhru@gmail.com',
 ];

@@ -23,20 +23,23 @@
       <div class="relative max-w-4xl mx-auto px-page-margin">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
           <div>
-            <nav aria-label="Breadcrumb" class="mb-3 flex flex-wrap items-center gap-2 font-label text-label-sm text-dark-on-surface-variant">
-              <a href="{{ route('pelanggan.pemesanan.index') }}" class="hover:text-brand-orange transition-colors duration-state-change">Riwayat Pemesanan</a>
-              <span class="material-symbols-outlined text-body-md text-brand-orange" aria-hidden="true">chevron_right</span>
-              <a href="{{ route('pelanggan.pemesanan.show', $booking) }}" class="hover:text-brand-orange transition-colors duration-state-change font-mono">{{ $booking->kode_booking }}</a>
-              <span class="material-symbols-outlined text-body-md text-brand-orange" aria-hidden="true">chevron_right</span>
-              <span class="text-pure-white">E-Invoice</span>
+            <nav aria-label="Breadcrumb" class="hero-breadcrumb mb-4">
+              <a href="{{ route('pelanggan.pemesanan.index') }}" class="inline-flex items-center gap-1.5 text-dark-on-surface-variant hover:text-brand-orange transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[15px] text-brand-orange" aria-hidden="true">receipt_long</span>
+                <span>Riwayat Pemesanan</span>
+              </a>
+              <span class="material-symbols-outlined text-[15px] text-brand-orange/80" aria-hidden="true">chevron_right</span>
+              <a href="{{ route('pelanggan.pemesanan.show', $booking) }}" class="text-dark-on-surface-variant hover:text-brand-orange transition-colors duration-state-change font-mono">{{ $booking->kode_booking }}</a>
+              <span class="material-symbols-outlined text-[15px] text-brand-orange/80" aria-hidden="true">chevron_right</span>
+              <span class="text-pure-white font-semibold">E-Invoice</span>
             </nav>
             <span class="font-label text-label-sm text-brand-orange uppercase tracking-widest">BUKTI PEMESANAN RESMI</span>
             <h1 class="font-headline text-headline-lg-mobile sm:text-[32px] text-pure-white">Pratinjau E-Invoice PDF</h1>
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-            <a href="{{ route('pelanggan.pemesanan.show', $booking) }}" class="group inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-pure-white/10 hover:bg-pure-white/20 border border-pure-white/20 text-pure-white font-label text-label-sm transition-all duration-state-change active:scale-[0.98]">
-              <span class="material-symbols-outlined text-title-md text-brand-orange transition-transform duration-state-change group-hover:-translate-x-0.5" aria-hidden="true">arrow_back</span>
+            <a href="{{ route('pelanggan.pemesanan.show', $booking) }}" class="group hero-dark-pill">
+              <span class="material-symbols-outlined text-[18px] text-brand-orange transition-transform duration-state-change group-hover:-translate-x-0.5" aria-hidden="true">arrow_back</span>
               <span>Kembali</span>
             </a>
             <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-pure-white text-charcoal-text hover:bg-ice-tint font-label text-label-sm shadow-ocean-sm transition-all duration-state-change active:scale-[0.98] cursor-pointer">

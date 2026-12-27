@@ -9,12 +9,8 @@
     <!-- Ocean Navy Sidebar -->
     <aside class="hidden lg:flex w-72 hero-ambient-glow text-pure-white flex-col justify-between p-5 border-r border-pure-white/10 lg:sticky lg:top-0 lg:h-screen shrink-0">
       <div class="flex flex-col gap-6">
-        <a href="{{ route('home') }}" class="flex items-center gap-3 pb-4 border-b border-pure-white/15">
-          <img src="{{ asset('logo-nafira-trans.png') }}" alt="Logo Nafira Trans" class="w-10 h-10 rounded-xl bg-pure-white p-1 object-contain shadow-ocean-sm shrink-0">
-          <div class="flex flex-col">
-            <span class="font-headline text-label-lg text-pure-white tracking-tight whitespace-nowrap">{{ strtoupper(Auth::user()->role) }} PANEL</span>
-            <span class="font-label text-[11px] text-brand-orange uppercase tracking-wider whitespace-nowrap">Portal Internal • Nafira</span>
-          </div>
+        <a href="{{ route('home') }}" class="pb-4 border-b border-pure-white/15">
+          <x-brand-badge title-first="NAFIRA" :title-second="strtoupper(Auth::user()->role)" subtitle="PORTAL INTERNAL" size="sm" />
         </a>
 
         <nav aria-label="Menu Portal {{ Auth::user()->role }}" class="flex flex-col gap-1.5">
@@ -50,25 +46,28 @@
 
     <!-- Main Content -->
     <div class="flex-1 flex flex-col min-w-0">
-      <header class="bg-pure-white/95 backdrop-blur-xl border-b border-light-outline-variant shadow-ocean-sm sticky top-0 z-30 px-5 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-1.5 font-label text-label-sm">
-          <span class="text-muted-slate">{{ Auth::user()->role }} Panel</span>
-          <span class="material-symbols-outlined text-body-md text-muted-slate" aria-hidden="true">chevron_right</span>
-          <span class="text-charcoal-text">Dashboard</span>
-        </div>
+      <header class="portal-bento-topbar nav-dark-minimal text-pure-white sticky top-0 z-30 lg:mx-6 lg:mt-3.5 lg:rounded-2xl px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+        <nav aria-label="Breadcrumb Portal" class="hero-breadcrumb">
+          <span class="inline-flex items-center gap-1.5 text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[15px] text-brand-orange" aria-hidden="true">dashboard</span>
+            <span>{{ Auth::user()->role }} Panel</span>
+          </span>
+          <span class="material-symbols-outlined text-[15px] text-brand-orange/80" aria-hidden="true">chevron_right</span>
+          <span class="text-pure-white font-semibold">Dashboard</span>
+        </nav>
         <div class="flex items-center gap-3">
           <div class="flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-charcoal to-light-primary text-brand-orange flex items-center justify-center font-label text-label-sm shadow-ocean-sm shrink-0">
+            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-orange to-brand-orange-hover text-charcoal-text flex items-center justify-center font-bold text-[12.5px] shadow-sky-glow shrink-0">
               {{ Auth::user()->initials() }}
             </span>
             <div class="flex flex-col leading-tight">
-              <span class="font-label text-label-sm text-charcoal-text">{{ Auth::user()->name }}</span>
-              <span class="font-body text-[12px] text-muted-slate">{{ Auth::user()->email }}</span>
+              <span class="text-[13px] font-semibold text-pure-white">{{ Auth::user()->name }}</span>
+              <span class="text-[11.5px] text-dark-on-surface-variant/85">{{ Auth::user()->email }}</span>
             </div>
           </div>
           <form method="POST" action="{{ route('logout') }}" class="lg:hidden">
             @csrf
-            <button type="submit" class="px-3.5 py-2 rounded-xl border border-light-outline-variant text-charcoal-text font-label text-label-sm cursor-pointer">Keluar</button>
+            <button type="submit" class="px-3.5 py-2 rounded-full border border-pure-white/25 text-pure-white font-label text-label-sm cursor-pointer">Keluar</button>
           </form>
         </div>
       </header>

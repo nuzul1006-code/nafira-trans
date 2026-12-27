@@ -7,23 +7,38 @@
   <div class="min-h-screen flex flex-col">
     <x-customer-header active="armada" />
 
-    <!-- COMPACT OCEAN NAVY HERO HEADER -->
-    <section class="relative hero-ambient-glow text-pure-white pt-8 pb-20 overflow-hidden">
-      <div class="absolute inset-0 hero-grid-pattern pointer-events-none" aria-hidden="true"></div>
-      <div class="relative max-w-7xl mx-auto px-page-margin">
+    <!-- BESPOKE BLURRED UNIT PHOTO HERO HEADER -->
+    <section class="relative bg-ocean-deep text-pure-white pt-8 pb-20 overflow-hidden">
+      <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <img
+          src="{{ $bus->foto }}"
+          alt=""
+          data-fallback="true"
+          class="w-full h-full object-cover object-center scale-105 blur-[3px] opacity-35"
+        >
+        <div class="absolute inset-0 bg-gradient-to-r from-ocean-deep/95 via-charcoal/85 to-ocean-deep/65"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-ocean-deep/95 via-transparent to-ocean-deep/60"></div>
+        <div class="absolute inset-0 hero-grid-pattern opacity-45"></div>
+      </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-page-margin">
 
         <!-- Breadcrumb & Back Action -->
         <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-label text-label-sm text-dark-on-surface-variant">
-            <a href="{{ route('home') }}" class="hover:text-brand-orange transition-colors duration-state-change">Beranda</a>
-            <span class="material-symbols-outlined text-body-md text-brand-orange" aria-hidden="true">chevron_right</span>
-            <a href="{{ route('armada.index') }}" class="hover:text-brand-orange transition-colors duration-state-change">Katalog Armada</a>
-            <span class="material-symbols-outlined text-body-md text-brand-orange" aria-hidden="true">chevron_right</span>
-            <span class="text-pure-white">{{ $bus->nama_bus }}</span>
+          <nav aria-label="Breadcrumb" class="hero-breadcrumb">
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 text-dark-on-surface-variant hover:text-brand-orange transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[15px] text-brand-orange" aria-hidden="true">home</span>
+              <span>Beranda</span>
+            </a>
+            <span class="material-symbols-outlined text-[15px] text-brand-orange/80" aria-hidden="true">chevron_right</span>
+            <a href="{{ route('armada.index') }}" class="text-dark-on-surface-variant hover:text-brand-orange transition-colors duration-state-change">Katalog Armada</a>
+            <span class="material-symbols-outlined text-[15px] text-brand-orange/80" aria-hidden="true">chevron_right</span>
+            <span class="text-pure-white font-semibold">{{ $bus->nama_bus }}</span>
           </nav>
 
-          <a href="{{ route('armada.index') }}" class="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pure-white/10 hover:bg-pure-white/20 border border-pure-white/20 text-pure-white font-label text-label-sm transition-all duration-state-change active:scale-[0.98]">
-            <span class="material-symbols-outlined text-title-md text-brand-orange transition-transform duration-state-change group-hover:-translate-x-0.5" aria-hidden="true">arrow_back</span>
+          <a href="{{ route('armada.index') }}" class="group hero-cta-pill focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">
+            <span class="hero-cta-icon">
+              <span class="material-symbols-outlined text-[18px] transition-transform duration-state-change group-hover:-translate-x-0.5" aria-hidden="true">arrow_back</span>
+            </span>
             <span>Kembali ke Katalog</span>
           </a>
         </div>

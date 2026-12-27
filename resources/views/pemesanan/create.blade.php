@@ -26,15 +26,20 @@
     <section class="relative hero-ambient-glow text-pure-white pt-9 pb-20 overflow-hidden">
       <div class="absolute inset-0 hero-grid-pattern pointer-events-none" aria-hidden="true"></div>
       <div class="relative max-w-7xl mx-auto px-page-margin">
-        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-label text-label-sm text-dark-on-surface-variant">
-            <a href="{{ route('home') }}" class="hover:text-brand-orange transition-colors duration-state-change">Beranda</a>
-            <span class="material-symbols-outlined text-body-md text-brand-orange" aria-hidden="true">chevron_right</span>
-            <span class="text-pure-white">Form Pemesanan</span>
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <nav aria-label="Breadcrumb" class="hero-breadcrumb">
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 text-dark-on-surface-variant hover:text-brand-orange transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[15px] text-brand-orange" aria-hidden="true">home</span>
+              <span>Beranda</span>
+            </a>
+            <span class="material-symbols-outlined text-[15px] text-brand-orange/80" aria-hidden="true">chevron_right</span>
+            <span class="text-pure-white font-semibold">Form Pemesanan</span>
           </nav>
 
-          <a href="{{ route('kalender.index', ['bus' => $busId]) }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pure-white/10 hover:bg-pure-white/20 border border-pure-white/20 text-pure-white font-label text-label-sm transition-all duration-state-change active:scale-[0.98]">
-            <span class="material-symbols-outlined text-title-md text-brand-orange" aria-hidden="true">calendar_month</span>
+          <a href="{{ route('kalender.index', ['bus' => $busId]) }}" class="group hero-cta-pill focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">
+            <span class="hero-cta-icon">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+            </span>
             <span>Ubah Tanggal di Kalender</span>
           </a>
         </div>
@@ -222,13 +227,14 @@
             </div>
 
             <div class="p-5 sm:p-6 flex flex-col gap-5">
-              <!-- Selected Bus Mini Card -->
-              <div class="flex items-center gap-3.5 bg-soft-gray border border-light-outline-variant/80 rounded-2xl p-3">
-                <img id="sum-foto" src="{{ $selectedBus?->foto }}" alt="Armada terpilih" data-fallback="true" class="w-24 h-16 rounded-xl object-cover shrink-0 bg-ocean-deep">
-                <div class="flex flex-col min-w-0">
-                  <span id="sum-kategori" class="font-label text-[11px] uppercase tracking-wider text-light-primary">{{ $selectedBus?->label_kategori }}</span>
-                  <span id="sum-nama" class="font-title text-title-md text-charcoal-text truncate">{{ $selectedBus?->nama_bus }}</span>
-                  <span id="sum-meta" class="font-body text-body-md text-muted-slate tabular-nums">{{ $selectedBus?->label_kapasitas }} • {{ $selectedBus?->plat_nomor }}</span>
+              <!-- Selected Bus Glass VIP Preview Card -->
+              <div class="relative overflow-hidden rounded-2xl aspect-[16/9] bg-ocean-deep border border-light-primary/20 shadow-ocean-sm">
+                <img id="sum-foto" src="{{ $selectedBus?->foto }}" alt="Armada terpilih" data-fallback="true" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-ocean-deep/90 via-ocean-deep/20 to-transparent pointer-events-none" aria-hidden="true"></div>
+                <div class="absolute inset-x-2.5 bottom-2.5 rounded-xl bg-ocean-deep/78 backdrop-blur-xl border border-pure-white/20 px-3.5 py-2.5 flex flex-col gap-0.5">
+                  <span id="sum-kategori" class="font-nav text-[10px] font-semibold uppercase tracking-widest text-brand-orange">{{ $selectedBus?->label_kategori }}</span>
+                  <span id="sum-nama" class="font-headline text-[16px] leading-snug text-pure-white truncate">{{ $selectedBus?->nama_bus }}</span>
+                  <span id="sum-meta" class="font-body text-[12px] text-dark-on-surface-variant tabular-nums">{{ $selectedBus?->label_kapasitas }} • {{ $selectedBus?->plat_nomor }}</span>
                 </div>
               </div>
 

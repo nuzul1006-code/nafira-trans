@@ -12,12 +12,15 @@
       <div class="absolute inset-0 hero-grid-pattern pointer-events-none" aria-hidden="true"></div>
       <div class="relative max-w-7xl mx-auto px-page-margin">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-label text-label-sm text-dark-on-surface-variant">
-            <a href="{{ route('home') }}" class="hover:text-brand-orange transition-colors duration-state-change">Beranda</a>
-            <span class="material-symbols-outlined text-body-md text-brand-orange" aria-hidden="true">chevron_right</span>
-            <a href="{{ route('pelanggan.pemesanan.show', $booking) }}" class="hover:text-brand-orange transition-colors duration-state-change font-mono">{{ $booking->kode_booking }}</a>
-            <span class="material-symbols-outlined text-body-md text-brand-orange" aria-hidden="true">chevron_right</span>
-            <span class="text-pure-white">Pembayaran</span>
+          <nav aria-label="Breadcrumb" class="hero-breadcrumb">
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 text-dark-on-surface-variant hover:text-brand-orange transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[15px] text-brand-orange" aria-hidden="true">home</span>
+              <span>Beranda</span>
+            </a>
+            <span class="material-symbols-outlined text-[15px] text-brand-orange/80" aria-hidden="true">chevron_right</span>
+            <a href="{{ route('pelanggan.pemesanan.show', $booking) }}" class="text-dark-on-surface-variant hover:text-brand-orange transition-colors duration-state-change font-mono">{{ $booking->kode_booking }}</a>
+            <span class="material-symbols-outlined text-[15px] text-brand-orange/80" aria-hidden="true">chevron_right</span>
+            <span class="text-pure-white font-semibold">Pembayaran</span>
           </nav>
 
           <!-- 3-Step Visual Progress -->

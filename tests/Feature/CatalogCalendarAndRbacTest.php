@@ -182,6 +182,24 @@ class CatalogCalendarAndRbacTest extends TestCase
         $this->actingAs($admin)->get(route('admin.dashboard'))->assertStatus(200);
         $this->actingAs($admin)->get(route('owner.dashboard'))->assertStatus(403);
 
+        // Staf (Admin/Owner/Karyawan) tidak bisa login melalui portal khusus pelanggan (/login maupun Google picker)
+        foreach ([$admin->email, $owner->email, $karyawan->email] as $staffEmail) {
+            auth()->logout();
+            $this->from(route('login'))->post(route('login.submit'), [
+                'email' => $staffEmail,
+                'password' => 'password123',
+            ])->assertRedirect(route('login'))
+                ->assertSessionHasErrors('email');
+            $this->assertGuest();
+        }
+
+        $this->post(route('auth.google.select'), [
+            'email' => $admin->email,
+            'name' => 'Admin Coba',
+        ])->assertRedirect(route('login'))
+            ->assertSessionHasErrors('email');
+        $this->assertGuest();
+
         // Owner & Karyawan bisa akses portal masing-masing
         $this->actingAs($owner)->get(route('owner.dashboard'))->assertStatus(200);
         $this->actingAs($karyawan)->get(route('karyawan.dashboard'))->assertStatus(200);

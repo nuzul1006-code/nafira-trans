@@ -18,7 +18,7 @@ class InvoicePdfService
 
         $brand = (string) config('nafira.brand', 'PO Nafira Trans');
         $address = (string) config('nafira.address', 'Indramayu, Jawa Barat');
-        $contact = config('nafira.email', 'cs@nafiratrans.com') . ' | WA ' . config('nafira.whatsapp_display', '0878-4287-7707');
+        $contact = config('nafira.email', 'Haniffakhru@gmail.com') . ' | WA ' . config('nafira.whatsapp_display', '0831-1308-2460');
 
         $invoiceNo = $booking->invoiceNumber();
         $issuedDate = ($payment?->paid_at ?? $booking->created_at ?? now())->translatedFormat('d F Y');

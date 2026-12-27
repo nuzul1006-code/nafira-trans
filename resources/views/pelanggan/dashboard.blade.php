@@ -7,10 +7,10 @@
   <div class="min-h-screen flex flex-col">
     <x-customer-header active="dashboard" />
 
-    <!-- OCEAN NAVY WELCOME HERO -->
-    <section class="relative hero-ambient-glow text-pure-white pt-9 pb-20 overflow-hidden">
-      <div class="absolute inset-0 hero-grid-pattern pointer-events-none" aria-hidden="true"></div>
-      <div class="relative max-w-7xl mx-auto px-page-margin">
+    <!-- AUTO-SLIDING PHOTO WELCOME HERO -->
+    <section class="relative bg-ocean-deep text-pure-white pt-9 pb-20 overflow-hidden">
+      <x-auto-photo-bg :interval="6000" variant="banner" />
+      <div class="relative z-10 max-w-7xl mx-auto px-page-margin">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="flex items-center gap-4">
             <span class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-orange to-light-primary text-charcoal-text font-headline text-headline-md shadow-sky-glow shrink-0">
@@ -34,20 +34,20 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-            <a href="{{ route('pelanggan.pemesanan.create') }}" class="group inline-flex items-center gap-2 px-5 py-3 rounded-full bg-brand-orange hover:bg-brand-orange-hover text-charcoal-text font-label text-label-sm shadow-sky-glow transition-all duration-state-change active:scale-[0.98]">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+            <a href="{{ route('pelanggan.pemesanan.create') }}" class="group inline-flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-brand-orange to-brand-orange-hover hover:brightness-105 text-charcoal-text font-nav font-semibold text-[13.5px] shadow-sky-glow transition-all duration-state-change active:scale-[0.98]">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
               <span>Pesan Armada</span>
             </a>
-            <a href="{{ route('pelanggan.pemesanan.index') }}" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-pure-white/10 hover:bg-pure-white/20 border border-pure-white/20 text-pure-white font-label text-label-sm transition-all duration-state-change active:scale-[0.98]">
-              <span class="material-symbols-outlined text-title-md text-brand-orange" aria-hidden="true">receipt_long</span>
+            <a href="{{ route('pelanggan.pemesanan.index') }}" class="hero-dark-pill">
+              <span class="material-symbols-outlined text-[18px] text-brand-orange" aria-hidden="true">receipt_long</span>
               <span>Riwayat ({{ $bookingStats['total'] }})</span>
             </a>
-            <a href="{{ route('pelanggan.darurat.index') }}" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-pure-white/10 hover:bg-pure-white/20 border border-pure-white/20 text-pure-white font-label text-label-sm transition-all duration-state-change active:scale-[0.98]">
-              <span class="material-symbols-outlined text-title-md text-brand-orange" aria-hidden="true">gps_fixed</span>
+            <a href="{{ route('pelanggan.darurat.index') }}" class="hero-dark-pill">
+              <span class="material-symbols-outlined text-[18px] text-brand-orange" aria-hidden="true">gps_fixed</span>
               <span>Darurat &amp; GPS</span>
             </a>
-            <a href="{{ route('pelanggan.profil') }}" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-pure-white/10 hover:bg-pure-white/20 border border-pure-white/20 text-pure-white font-label text-label-sm transition-all duration-state-change active:scale-[0.98]">
-              <span class="material-symbols-outlined text-title-md text-brand-orange" aria-hidden="true">manage_accounts</span>
+            <a href="{{ route('pelanggan.profil') }}" class="hero-dark-pill">
+              <span class="material-symbols-outlined text-[18px] text-brand-orange" aria-hidden="true">manage_accounts</span>
               <span>Kelola Profil</span>
             </a>
           </div>
@@ -187,29 +187,13 @@
           </a>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
           @foreach ($buses as $bus)
-            <article class="group bg-pure-white rounded-2xl border border-light-outline-variant shadow-ocean-sm hover:shadow-ocean-lg hover:border-brand-orange/60 hover:-translate-y-1 transition-all duration-surface-enter overflow-hidden flex flex-col justify-between">
-              <div>
-                <div class="relative overflow-hidden aspect-[16/10] bg-ocean-deep">
-                  <img src="{{ $bus->foto }}" alt="{{ $bus->nama_bus }}" data-fallback="true" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
-                  <div class="absolute inset-0 bg-gradient-to-t from-ocean-deep/70 via-transparent to-transparent" aria-hidden="true"></div>
-                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-ocean-deep/80 backdrop-blur-md border border-pure-white/20 text-pure-white font-mono text-[11px]">{{ $bus->plat_nomor }}</span>
-                  <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-brand-orange text-charcoal-text font-label text-[11px]">{{ $bus->label_kategori }}</span>
-                </div>
-                <div class="p-5 flex flex-col gap-1.5">
-                  <h3 class="font-headline text-title-lg text-charcoal-text group-hover:text-light-primary transition-colors duration-state-change">{{ $bus->nama_bus }}</h3>
-                  <p class="font-body text-body-md text-muted-slate">{{ $bus->label_kapasitas }}</p>
-                </div>
-              </div>
-              <div class="px-5 pb-5 pt-3.5 border-t border-light-outline-variant/70 flex items-center justify-between gap-2">
-                <span class="font-headline text-title-md text-ocean-navy tabular-nums">{{ $bus->formattedTarif() }}<span class="text-label-sm text-muted-slate font-body">/hari</span></span>
-                <div class="flex items-center gap-1.5">
-                  <a href="{{ route('armada.show', $bus) }}" class="px-3.5 py-2 rounded-xl border border-light-outline-variant hover:border-light-primary text-charcoal-text font-label text-label-sm transition-colors duration-state-change">Detail</a>
-                  <a href="{{ route('pelanggan.pemesanan.create', ['bus' => $bus->id]) }}" class="px-4 py-2 rounded-xl bg-light-primary hover:bg-ocean-teal-hover text-pure-white font-label text-label-sm transition-all duration-state-change active:scale-[0.98]">Pesan</a>
-                </div>
-              </div>
-            </article>
+            <x-fleet-card
+              :bus="$bus"
+              :delay="($loop->index % 3) * 65"
+              heading-tag="h3"
+            />
           @endforeach
         </div>
       </section>

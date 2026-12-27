@@ -26,7 +26,7 @@ class BusSeeder extends Seeder
                 'tahun_rilis' => '2024 (Euro 4)',
                 'konfigurasi_kursi' => '2-2 Reclining + Legrest',
                 'tarif_per_hari' => 3500000,
-                'foto' => 'https://lh3.googleusercontent.com/aida/ALJJyrDgEloN0lQVKraVuCNB8iMWHWGyckkNKuT_WOqbwIalQGEKd_3MWGIvfSxGHEHi2SZSnmbQsC_gSwgXTNpa301SKSBv2TDX-Y3KXDPe2u-iKaIdl2Qw8GFM5ih_Ko3Q1mvjg7EQYjZ8iEYAp4NOC6EdcjFCcFP2-hs65gUNoeefWPBjYB9MKILHZl8HDDl3cacHyq7sIOANeChMthOoWcymX6MisK104NajW_hE3pZx7k3BNHjqCREM',
+                'foto' => '/images/armada/buspariwisata.webp',
                 'status' => Bus::STATUS_TERSEDIA,
             ],
             [
@@ -42,7 +42,7 @@ class BusSeeder extends Seeder
                 'tahun_rilis' => '2023 (Euro 4)',
                 'konfigurasi_kursi' => '2-3 Standard Pariwisata',
                 'tarif_per_hari' => 3900000,
-                'foto' => 'https://lh3.googleusercontent.com/aida/ALJJyrAnolOC0jQsX4jtXXsGs7-bdD7dKQCLjT4QlgZkxI4tCzEHpqLQBayQY-JRbnn41Z0txaPV7NZV66fA7WHYYIBRzJRDj_IIaf981QK4E9x0elcXY5687lijZsOpx9korVaWjkDR6SqNQYixSFYfsdaMnE1UFEzPwu46ToxDJ7d4iHAVbZP7fAVgjaHr_BmW-qerN5a7XBsq4KhYLbm-KnIVSEGqw_uUZ32_bF6ZyRS13r-s7XqTpSorgXUp',
+                'foto' => '/images/armada/bigbus.webp',
                 'status' => Bus::STATUS_TERSEDIA,
             ],
             [
@@ -58,7 +58,7 @@ class BusSeeder extends Seeder
                 'tahun_rilis' => '2023 (Euro 4)',
                 'konfigurasi_kursi' => '2-2 Executive Seat',
                 'tarif_per_hari' => 3800000,
-                'foto' => 'https://lh3.googleusercontent.com/aida/ALJJyrDIvRwkYNK-mrIEZbIhO1XFJRccRahug5Teq3LaVx-ojTR87G-L3jikHvSbfiwWNSz1ZCWPVb2zCDHuhRSIXa4kgIJHKSzWMlNEGsEq1XJsG9T2JkGj2D8zJV4T3ND-tqOHRQZM39P5jJVhalwNpbr-0LptQCHCjJEWXvrXWs--WawoTYzbFRLuVf8o3rzKQMrr7qIr-U5HwR2boady3Vk90mDaCxaGPDo6KMIHO21L5uKB-0tKKVQxMlkD',
+                'foto' => '/images/armada/bigbus2.jpg',
                 'status' => Bus::STATUS_TERSEDIA,
             ],
             [
@@ -74,7 +74,7 @@ class BusSeeder extends Seeder
                 'tahun_rilis' => '2022',
                 'konfigurasi_kursi' => '2-2 Executive Seat',
                 'tarif_per_hari' => 3700000,
-                'foto' => 'https://lh3.googleusercontent.com/aida/ALJJyrBnddtlU6-86ADV1sVvf14o5SAWWiMEAKqt5zM5LdVMBQiTdgqHMSFeBqolXQ_Wqjump1Yts-H3sze0XYs9ztK0s0aXiUFkh9004y53U0bgSihzp52x8xrE9UnBWi6Iq0aQ5hUtdzZl6Y5FnObiUyfoPa9V583V-OGYkYtvFWtVuWVk_w7D5GleuYSog4wgvglp_XrAdmPU9omGYCb-vkqZB5ZzjgVPEPFA3Dtm9RlH7SioeAISamcIDaBzOg',
+                'foto' => '/images/armada/bigbus3.webp',
                 'status' => Bus::STATUS_TERSEDIA,
             ],
             [
@@ -90,7 +90,7 @@ class BusSeeder extends Seeder
                 'tahun_rilis' => '2023',
                 'konfigurasi_kursi' => '2-2 Medium Pariwisata',
                 'tarif_per_hari' => 2400000,
-                'foto' => 'https://lh3.googleusercontent.com/aida/ALJJyrCaYKR1TlaWIG0EEyHDNGdmsBiamKdSmA18yz4LvLTj9cBDegB3ADM66CXRyoKnRtZ-LzP4CYOHKi_v8pmFd6nOnb4WkoiMUhZ5rQHTQbvLEwaW_cHYl2MqMAVnWMzDkUhLPnnTmGjs3Wf-DW6HaRSySXoFDtguDIp_6yvUp1bhpCm2JKq9kaVLWGk_tZTMN83kp8y2pEwWPU9-9hdNfFY4O00SAGDQlfrV65hZYx50u5b3J-xmebdXCgk1',
+                'foto' => '/images/armada/mediumbus.png',
                 'status' => Bus::STATUS_TERSEDIA,
             ],
             [
@@ -106,7 +106,7 @@ class BusSeeder extends Seeder
                 'tahun_rilis' => '2024',
                 'konfigurasi_kursi' => '1-2 / 3 Belakang',
                 'tarif_per_hari' => 1450000,
-                'foto' => 'https://lh3.googleusercontent.com/aida/ALJJyrACrmb7xL-YqdEYH84jkkAAQjzMEwMeeDysVbyF00Dvjxe7TnXUhHR9HLoygO7azRx0S6IYa27z2o9EyMwdsUN3IpAspT2XYD_R79gUl-MnxbOu2A6g97m7VGZD0qFF_llqMY2YP9mUC29vjzCC0cmyOKuKWsKeQ3t4VHEPDRZkLGuzNjJEhzlVJMDA_S3GxYHoCyBYWddJUE-oTe_mnb06kT9ogU5ZkiaTwrcvDN_lwBeoHSBN8vY3s_mTlbY',
+                'foto' => '/images/armada/elf-long.png',
                 'status' => Bus::STATUS_TERSEDIA,
             ],
         ];

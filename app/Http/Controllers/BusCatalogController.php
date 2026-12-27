@@ -55,16 +55,34 @@ class BusCatalogController extends Controller
     {
         $upcomingBookedDates = $bus->bookedDatesInMonth((int) now()->year, (int) now()->month);
 
-        $gallery = array_values(array_filter([
-            $bus->foto,
-            'https://lh3.googleusercontent.com/aida/ALJJyrDHYhB1gUzx6wu2vfrVKFQnOHvnmUGvrU1o4wvGnEyslRyf4agqQFi4m7sCeToMlxIIio_kJwCwr5jrhlUvtR-dZ2NkGWpWzCs6cAYnBYmTNyfmUzlj1ziPR8DVGVqBOipAAgTrpJBQPtTV10Lwj9Jd1xOYS63qRKsBWRWCIega1GqDXT82u0SWj_Juzjhs4HWuqZBkUKciKeFvW8pI0Bp_IJSBc6wzto8amUwoeHGFO3zi0de3id22-et32Q',
-            'https://lh3.googleusercontent.com/aida/ALJJyrDIvRwkYNK-mrIEZbIhO1XFJRccRahug5Teq3LaVx-ojTR87G-L3jikHvSbfiwWNSz1ZCWPVb2zCDHuhRSIXa4kgIJHKSzWMlNEGsEq1XJsG9T2JkGj2D8zJV4T3ND-tqOHRQZM39P5jJVhalwNpbr-0LptQCHCjJEWXvrXWs--WawoTYzbFRLuVf8o3rzKQMrr7qIr-U5HwR2boady3Vk90mDaCxaGPDo6KMIHO21L5uKB-0tKKVQxMlkD',
-            'https://lh3.googleusercontent.com/aida/ALJJyrBZOKhivRS_h1tAIfCJW0P8Mb6EEwlgieT0ocevZVd7g98LQzein_ortU2rZvOsTOXuhzU6o_4sP-ucCZ4E60F-4vsye9uxS7ImOV4MObpKZvSya91tgK440QVpZe60CHn163NfcpSi2HEwH23wkv2QAcFffqqwwW_4Pv7lPPsXpcDVZxL4aFGmciOs9OpmeHudtzeoApPYLUiZTes_fTSbs7GoMOW9HgXapUjtgDtvgp3FYQVIgXu6H7bI',
-        ]));
+        $extraPhotos = match ($bus->kategori) {
+            'medium' => [
+                asset('images/armada/mediumbus2.png'),
+                asset('images/armada/mediumbus3.jpg'),
+                asset('images/armada/mediumbus.png'),
+            ],
+            'elf' => [
+                asset('images/armada/elf-long.png'),
+                asset('images/armada/mediumbus2.png'),
+                asset('images/armada/buspariwisata.webp'),
+            ],
+            default => [
+                asset('images/armada/bigbus4.jpg'),
+                asset('images/armada/buspariwisata.webp'),
+                asset('images/armada/bigbus.webp'),
+                asset('images/armada/bigbus2.jpg'),
+                asset('images/armada/bigbus3.webp'),
+            ],
+        };
+
+        $gallery = array_slice(array_values(array_unique(array_filter(array_merge(
+            [$bus->foto],
+            $extraPhotos
+        )))), 0, 4);
 
         return view('armada.show', [
             'bus' => $bus,
-            'gallery' => array_values(array_unique($gallery)),
+            'gallery' => $gallery,
             'upcomingBookedCount' => count($upcomingBookedDates),
         ]);
     }

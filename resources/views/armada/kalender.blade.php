@@ -7,14 +7,17 @@
   <div class="min-h-screen flex flex-col">
     <x-customer-header active="kalender" />
 
-    <!-- COMPACT OCEAN NAVY HERO HEADER -->
-    <section class="relative hero-ambient-glow text-pure-white pt-10 pb-20 overflow-hidden">
-      <div class="absolute inset-0 hero-grid-pattern pointer-events-none" aria-hidden="true"></div>
-      <div class="relative max-w-7xl mx-auto px-page-margin">
-        <nav aria-label="Breadcrumb" class="mb-4 flex items-center gap-2 font-label text-label-sm text-dark-on-surface-variant">
-          <a href="{{ route('home') }}" class="hover:text-brand-orange transition-colors duration-state-change">Beranda</a>
-          <span class="material-symbols-outlined text-body-md text-brand-orange" aria-hidden="true">chevron_right</span>
-          <span class="text-pure-white">Kalender Ketersediaan</span>
+    <!-- AUTO-SLIDING PHOTO CALENDAR HERO -->
+    <section class="relative bg-ocean-deep text-pure-white pt-10 pb-20 overflow-hidden">
+      <x-auto-photo-bg :interval="5500" variant="banner" />
+      <div class="relative z-10 max-w-7xl mx-auto px-page-margin">
+        <nav aria-label="Breadcrumb" class="hero-breadcrumb mb-5">
+          <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 text-dark-on-surface-variant hover:text-brand-orange transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[15px] text-brand-orange" aria-hidden="true">home</span>
+            <span>Beranda</span>
+          </a>
+          <span class="material-symbols-outlined text-[15px] text-brand-orange/80" aria-hidden="true">chevron_right</span>
+          <span class="text-pure-white font-semibold">Kalender Ketersediaan</span>
         </nav>
 
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -31,9 +34,12 @@
             </p>
           </div>
 
-          <a href="{{ route('armada.index') }}" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-pure-white/10 hover:bg-pure-white/20 border border-pure-white/20 text-pure-white font-label text-label-sm transition-all duration-state-change active:scale-[0.98] shrink-0">
-            <span class="material-symbols-outlined text-title-md text-brand-orange" aria-hidden="true">directions_bus</span>
+          <a href="{{ route('armada.index') }}" class="group hero-cta-pill shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">
+            <span class="hero-cta-icon">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">directions_bus</span>
+            </span>
             <span>Lihat Semua Armada</span>
+            <span class="material-symbols-outlined text-[17px] text-light-primary transition-transform duration-state-change group-hover:translate-x-0.5" aria-hidden="true">arrow_forward</span>
           </a>
         </div>
       </div>
@@ -74,7 +80,7 @@
             <button
               id="reset-selection-btn"
               type="button"
-              class="hidden sm:inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl border border-light-outline-variant bg-soft-gray hover:bg-pure-white hover:border-light-primary text-charcoal-text font-label text-label-sm transition-all duration-state-change cursor-pointer shrink-0"
+              class="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 px-4 py-3 rounded-xl border border-light-outline-variant bg-soft-gray hover:bg-pure-white hover:border-light-primary text-charcoal-text font-label text-label-sm transition-all duration-state-change cursor-pointer shrink-0"
             >
               <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">restart_alt</span>
               <span>Reset Tanggal</span>
@@ -82,30 +88,30 @@
           </div>
 
           <!-- Month Toolbar & Status Indicator -->
-          <div class="flex flex-wrap items-center justify-between gap-4">
-            <div class="flex items-center gap-2">
-              <button id="prev-month" type="button" class="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-light-outline-variant bg-soft-gray hover:bg-pure-white hover:border-light-primary text-charcoal-text transition-all duration-state-change active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange" aria-label="Bulan sebelumnya">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <button id="prev-month" type="button" class="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-light-outline-variant bg-soft-gray hover:bg-pure-white hover:border-light-primary text-charcoal-text transition-all duration-state-change active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange" aria-label="Bulan sebelumnya">
                 <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
               </button>
-              <h2 id="month-label" class="font-headline text-headline-md text-charcoal-text px-2 min-w-[170px] text-center"></h2>
-              <button id="next-month" type="button" class="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-light-outline-variant bg-soft-gray hover:bg-pure-white hover:border-light-primary text-charcoal-text transition-all duration-state-change active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange" aria-label="Bulan berikutnya">
+              <h2 id="month-label" class="font-headline text-[18px] sm:text-headline-md text-charcoal-text px-1.5 sm:px-2 min-w-[138px] sm:min-w-[170px] text-center"></h2>
+              <button id="next-month" type="button" class="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-light-outline-variant bg-soft-gray hover:bg-pure-white hover:border-light-primary text-charcoal-text transition-all duration-state-change active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange" aria-label="Bulan berikutnya">
                 <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
               </button>
             </div>
 
-            <div class="flex items-center gap-2.5">
+            <div class="flex items-center gap-2">
               <span id="calendar-loading" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ice-tint text-light-primary font-label text-label-sm">
                 <span class="w-2 h-2 rounded-full bg-light-primary animate-ping" aria-hidden="true"></span>
-                <span>Memuat jadwal...</span>
+                <span>Memuat...</span>
               </span>
-              <button id="today-month" type="button" class="px-3.5 py-2 rounded-xl border border-light-outline-variant bg-soft-gray hover:bg-pure-white hover:border-light-primary text-charcoal-text font-label text-label-sm transition-all duration-state-change cursor-pointer">
+              <button id="today-month" type="button" class="px-3.5 py-2.5 rounded-xl border border-light-outline-variant bg-soft-gray hover:bg-pure-white hover:border-light-primary text-charcoal-text font-label text-label-sm transition-all duration-state-change cursor-pointer">
                 Bulan Ini
               </button>
             </div>
           </div>
 
           <!-- Legend -->
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 rounded-xl bg-soft-gray border border-light-outline-variant/70">
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 px-3.5 sm:px-4 py-3 rounded-xl bg-soft-gray border border-light-outline-variant/70">
             <span class="inline-flex items-center gap-2 font-label text-label-sm text-charcoal-text">
               <span class="w-3.5 h-3.5 rounded-md bg-emerald-bg border border-emerald-text/50 inline-block"></span>
               <span>Tersedia</span>
@@ -125,14 +131,14 @@
           </div>
 
           <!-- 7-Column Weekday Header -->
-          <div class="grid grid-cols-7 gap-1.5 sm:gap-2 text-center">
+          <div class="grid grid-cols-7 gap-1 sm:gap-2 text-center">
             @foreach (['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'] as $dayName)
-              <span class="font-label text-label-sm text-muted-slate py-1.5 uppercase tracking-wider">{{ $dayName }}</span>
+              <span class="font-label text-[11px] sm:text-label-sm text-muted-slate py-1.5 uppercase tracking-wider">{{ $dayName }}</span>
             @endforeach
           </div>
 
           <!-- Calendar Dates Grid -->
-          <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2 transition-opacity duration-200"></div>
+          <div id="calendar-grid" class="grid grid-cols-7 gap-1 sm:gap-2 transition-opacity duration-200"></div>
 
           <!-- Helpful Hint Footer -->
           <p class="font-body text-body-md text-muted-slate flex items-center gap-2 pt-2 border-t border-light-outline-variant/60">
@@ -141,12 +147,12 @@
           </p>
         </section>
 
-        <!-- RIGHT: STICKY UNIT PREVIEW & LIVE ESTIMATOR (4 cols) -->
+        <!-- RIGHT: STICKY GLASS VIP UNIT PREVIEW & LIVE ESTIMATOR (4 cols) -->
         <aside class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-5">
-          <div class="bg-pure-white rounded-2xl border border-light-outline-variant shadow-ocean-md overflow-hidden">
+          <div class="bg-pure-white rounded-3xl border border-light-primary/25 shadow-ocean-md overflow-hidden">
 
-            <!-- Selected Bus Preview -->
-            <div class="relative aspect-[16/9] bg-ocean-deep overflow-hidden">
+            <!-- Selected Bus Glass VIP Showcase -->
+            <div class="relative aspect-[16/10] bg-ocean-deep overflow-hidden">
               <img
                 id="preview-bus-photo"
                 src="{{ $selectedBus?->foto }}"
@@ -154,16 +160,19 @@
                 data-fallback="true"
                 class="w-full h-full object-cover"
               >
-              <div class="absolute inset-0 bg-gradient-to-t from-ocean-deep/85 via-ocean-deep/20 to-transparent" aria-hidden="true"></div>
-              <span id="preview-bus-plat" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-ocean-deep/80 backdrop-blur-md border border-pure-white/20 text-pure-white font-mono text-label-sm">
-                {{ $selectedBus?->plat_nomor }}
-              </span>
-              <span id="preview-bus-kategori" class="absolute top-3 right-3 px-3 py-1 rounded-full bg-brand-orange text-charcoal-text font-label text-label-sm">
-                {{ $selectedBus?->label_kategori }}
-              </span>
-              <div class="absolute bottom-3 left-4 right-4 text-pure-white">
-                <h3 id="preview-bus-name" class="font-headline text-title-lg leading-snug">{{ $selectedBus?->nama_bus }}</h3>
-                <p id="preview-bus-meta" class="font-body text-body-md text-dark-on-surface-variant tabular-nums">
+              <div class="absolute inset-0 bg-gradient-to-t from-ocean-deep/90 via-ocean-deep/15 to-transparent" aria-hidden="true"></div>
+
+              <div class="absolute inset-x-3 bottom-3 rounded-2xl bg-ocean-deep/78 backdrop-blur-xl border border-pure-white/20 px-4 py-3 flex flex-col gap-1 shadow-ocean-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="preview-bus-kategori" class="font-nav text-[10.5px] font-semibold uppercase tracking-widest text-brand-orange">
+                    {{ $selectedBus?->label_kategori }}
+                  </span>
+                  <span id="preview-bus-plat" class="font-mono text-[11px] text-pure-white/95 bg-pure-white/12 border border-pure-white/15 px-2 py-0.5 rounded-md shrink-0">
+                    {{ $selectedBus?->plat_nomor }}
+                  </span>
+                </div>
+                <h3 id="preview-bus-name" class="font-headline text-[19px] leading-snug text-pure-white truncate">{{ $selectedBus?->nama_bus }}</h3>
+                <p id="preview-bus-meta" class="font-body text-[12.5px] text-dark-on-surface-variant tabular-nums">
                   {{ $selectedBus?->label_kapasitas }} • {{ $selectedBus?->formattedTarif() }}/hari
                 </p>
               </div>

@@ -17,11 +17,21 @@
   @php
     $activeMenu = trim($__env->yieldContent('karyawan_menu', 'dashboard'));
     $activeAlertCount = \App\Models\IncidentReport::where('status', '!=', \App\Models\IncidentReport::STATUS_SELESAI)->count();
-    $navItems = [
-      ['key' => 'dashboard', 'label' => 'Dashboard Operasional', 'icon' => 'dashboard', 'route' => 'karyawan.dashboard'],
-      ['key' => 'pemesanan', 'label' => 'Daftar Pemesanan', 'icon' => 'receipt_long', 'route' => 'karyawan.pemesanan.index'],
-      ['key' => 'jadwal', 'label' => 'Jadwal Keberangkatan', 'icon' => 'event', 'route' => 'karyawan.jadwal.index'],
-      ['key' => 'kejadian', 'label' => 'Laporan Kejadian', 'icon' => 'warning', 'route' => 'karyawan.kejadian.index', 'badge' => $activeAlertCount],
+    $navGroups = [
+      [
+        'title' => 'Utama',
+        'items' => [
+          ['key' => 'dashboard', 'label' => 'Dashboard Operasional', 'icon' => 'dashboard', 'route' => 'karyawan.dashboard'],
+        ],
+      ],
+      [
+        'title' => 'Operasional Lapangan',
+        'items' => [
+          ['key' => 'pemesanan', 'label' => 'Daftar Pemesanan', 'icon' => 'receipt_long', 'route' => 'karyawan.pemesanan.index'],
+          ['key' => 'jadwal', 'label' => 'Jadwal Keberangkatan', 'icon' => 'event', 'route' => 'karyawan.jadwal.index'],
+          ['key' => 'kejadian', 'label' => 'Laporan Kejadian', 'icon' => 'warning', 'route' => 'karyawan.kejadian.index', 'badge' => $activeAlertCount],
+        ],
+      ],
     ];
   @endphp
 
@@ -30,87 +40,52 @@
     <!-- Mobile Backdrop -->
     <div id="karyawan-sidebar-backdrop" class="hidden fixed inset-0 bg-ocean-deep/70 backdrop-blur-sm z-40 lg:hidden" aria-hidden="true"></div>
 
-    <!-- Ocean Navy Sidebar -->
-    <aside id="karyawan-sidebar" class="fixed inset-y-0 left-0 z-50 w-72 hero-ambient-glow text-pure-white flex flex-col justify-between p-5 border-r border-pure-white/10 transform -translate-x-full transition-transform duration-200 ease-out lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen shrink-0 overflow-y-auto">
-      <div class="flex flex-col gap-6">
-        <div class="flex items-center justify-between gap-2 pb-4 border-b border-pure-white/15">
-          <a href="{{ route('karyawan.dashboard') }}" class="flex items-center gap-3 min-w-0">
-            <img src="{{ asset('logo-nafira-trans.png') }}" alt="Logo Nafira Trans" class="w-10 h-10 rounded-xl bg-pure-white p-1 object-contain shadow-ocean-sm shrink-0">
-            <div class="flex flex-col min-w-0">
-              <span class="font-headline text-label-lg text-pure-white tracking-tight whitespace-nowrap">PORTAL KARYAWAN</span>
-              <span class="font-label text-[11px] text-brand-orange uppercase tracking-wider whitespace-nowrap">Lapangan • Nafira</span>
-            </div>
-          </a>
-          <button id="karyawan-sidebar-close" type="button" aria-label="Tutup menu karyawan" class="lg:hidden w-9 h-9 rounded-xl bg-pure-white/10 text-pure-white hover:bg-pure-white/20 inline-flex items-center justify-center cursor-pointer">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
-          </button>
-        </div>
-
-        <nav aria-label="Menu Karyawan" class="flex flex-col gap-1.5">
-          @foreach ($navItems as $item)
-            @php $isCurrent = $activeMenu === $item['key']; @endphp
-            <a
-              href="{{ route($item['route']) }}"
-              class="group flex items-center justify-between gap-2.5 px-4 py-2.5 rounded-xl transition-all duration-state-change {{ $isCurrent ? 'bg-brand-orange text-charcoal-text shadow-sky-glow' : 'text-dark-on-surface-variant hover:bg-pure-white/10 hover:text-pure-white' }}"
-            >
-              <span class="flex items-center gap-3 min-w-0">
-                <span class="material-symbols-outlined text-title-md shrink-0 {{ $isCurrent ? 'text-charcoal-text' : 'text-brand-orange/85 group-hover:text-brand-orange' }}" aria-hidden="true">{{ $item['icon'] }}</span>
-                <span class="font-label text-label-sm whitespace-nowrap truncate">{{ $item['label'] }}</span>
-              </span>
-              @if (!empty($item['badge']) && $item['badge'] > 0)
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold {{ $isCurrent ? 'bg-charcoal text-pure-white' : 'bg-light-error text-pure-white' }}">
-                  {{ $item['badge'] }}
-                </span>
-              @endif
-            </a>
-          @endforeach
-        </nav>
-      </div>
-
-      <div class="pt-5 mt-6 border-t border-pure-white/15 flex flex-col gap-1.5">
-        <a href="{{ route('home') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-pure-white/10 hover:text-pure-white transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-title-md text-brand-orange" aria-hidden="true">public</span>
-          <span class="font-label text-label-sm">Lihat Beranda Web</span>
-        </a>
-        <form method="POST" action="{{ route('logout') }}">
-          @csrf
-          <button type="submit" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-dark-on-surface-variant hover:bg-light-error/20 hover:text-pure-white text-left transition-colors duration-state-change cursor-pointer">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
-            <span class="font-label text-label-sm">Keluar</span>
-          </button>
-        </form>
-      </div>
-    </aside>
+    <!-- Modular Portal Sidebar -->
+    <x-portal-sidebar
+      id="karyawan-sidebar"
+      close-id="karyawan-sidebar-close"
+      aria-label="Menu Karyawan"
+      close-label="Tutup menu karyawan"
+      home-route="karyawan.dashboard"
+      title-first="NAFIRA"
+      title-second="KRU"
+      subtitle="PORTAL KARYAWAN"
+      :active-menu="$activeMenu"
+      :groups="$navGroups"
+    />
 
     <!-- Main Content Shell -->
     <div class="flex-1 flex flex-col min-w-0">
-      <header class="bg-pure-white/95 backdrop-blur-xl border-b border-light-outline-variant shadow-ocean-sm sticky top-0 z-30 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <button id="karyawan-sidebar-open" type="button" aria-label="Buka menu karyawan" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-soft-gray border border-light-outline-variant text-charcoal-text cursor-pointer">
+      <header class="portal-bento-topbar text-pure-white sticky top-0 z-30 px-3.5 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <button id="karyawan-sidebar-open" type="button" aria-label="Buka menu karyawan" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl bg-pure-white/10 border border-pure-white/20 text-pure-white hover:bg-pure-white/20 cursor-pointer shrink-0">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
           </button>
-          <nav aria-label="Breadcrumb Karyawan" class="flex items-center gap-1.5 font-label text-label-sm">
-            <a href="{{ route('karyawan.dashboard') }}" class="text-muted-slate hover:text-light-primary">Portal Karyawan</a>
-            <span class="material-symbols-outlined text-body-md text-muted-slate" aria-hidden="true">chevron_right</span>
-            <span class="text-charcoal-text">@yield('breadcrumb', 'Dashboard Operasional')</span>
+          <nav aria-label="Breadcrumb Karyawan" class="hero-breadcrumb min-w-0">
+            <a href="{{ route('karyawan.dashboard') }}" class="inline-flex items-center gap-1.5 text-dark-on-surface-variant hover:text-brand-orange transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[15px] text-brand-orange" aria-hidden="true">badge</span>
+              <span class="hidden sm:inline">Portal Karyawan</span>
+            </a>
+            <span class="material-symbols-outlined text-[15px] text-brand-orange/80 shrink-0" aria-hidden="true">chevron_right</span>
+            <span class="text-pure-white font-semibold truncate max-w-[140px] sm:max-w-none">@yield('breadcrumb', 'Dashboard Operasional')</span>
           </nav>
         </div>
 
-        <div class="flex items-center gap-3">
-          <a href="{{ route('karyawan.kejadian.index') }}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-soft-gray border border-light-outline-variant hover:border-light-primary">
-            <span class="material-symbols-outlined text-title-md {{ $activeAlertCount > 0 ? 'text-light-error' : 'text-emerald-text' }}" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">notifications_active</span>
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <a href="{{ route('karyawan.kejadian.index') }}" class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-full bg-pure-white/10 border border-brand-orange/30 hover:border-brand-orange hover:bg-pure-white/15 transition-all">
+            <span class="material-symbols-outlined text-[18px] {{ $activeAlertCount > 0 ? 'text-dark-error' : 'text-brand-orange' }}" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">notifications_active</span>
             <span class="px-2 py-0.5 rounded-full {{ $activeAlertCount > 0 ? 'bg-light-error text-pure-white' : 'bg-emerald-bg text-emerald-text' }} font-label text-[11px] tabular-nums">
-              {{ $activeAlertCount }} Aktif
+              {{ $activeAlertCount }} <span class="hidden sm:inline">Aktif</span>
             </span>
           </a>
 
-          <div class="hidden sm:flex items-center gap-2.5 pl-3 border-l border-light-outline-variant">
-            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-charcoal to-light-primary text-brand-orange flex items-center justify-center font-label text-label-sm shrink-0">
+          <div class="hidden sm:flex items-center gap-2.5 pl-3 border-l border-pure-white/15">
+            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-orange to-brand-orange-hover text-charcoal-text flex items-center justify-center font-bold text-[12.5px] shadow-sky-glow shrink-0">
               {{ Auth::user()->initials() }}
             </span>
             <div class="flex flex-col leading-tight">
-              <span class="font-label text-label-sm text-charcoal-text">{{ Auth::user()->name }}</span>
-              <span class="font-body text-[12px] text-muted-slate">{{ Auth::user()->email }}</span>
+              <span class="text-[13px] font-semibold text-pure-white">{{ Auth::user()->name }}</span>
+              <span class="text-[11.5px] text-dark-on-surface-variant/85">{{ Auth::user()->email }}</span>
             </div>
           </div>
         </div>

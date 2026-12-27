@@ -23,16 +23,21 @@
       <div class="absolute inset-0 hero-grid-pattern pointer-events-none" aria-hidden="true"></div>
       <div class="relative max-w-5xl mx-auto px-page-margin">
         <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-label text-label-sm text-dark-on-surface-variant">
-            <a href="{{ route('home') }}" class="hover:text-brand-orange transition-colors duration-state-change">Beranda</a>
-            <span class="material-symbols-outlined text-body-md text-brand-orange" aria-hidden="true">chevron_right</span>
-            <a href="{{ route('pelanggan.pemesanan.index') }}" class="hover:text-brand-orange transition-colors duration-state-change">Riwayat Pemesanan</a>
-            <span class="material-symbols-outlined text-body-md text-brand-orange" aria-hidden="true">chevron_right</span>
-            <span class="text-pure-white font-mono">{{ $booking->kode_booking }}</span>
+          <nav aria-label="Breadcrumb" class="hero-breadcrumb">
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 text-dark-on-surface-variant hover:text-brand-orange transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[15px] text-brand-orange" aria-hidden="true">home</span>
+              <span>Beranda</span>
+            </a>
+            <span class="material-symbols-outlined text-[15px] text-brand-orange/80" aria-hidden="true">chevron_right</span>
+            <a href="{{ route('pelanggan.pemesanan.index') }}" class="text-dark-on-surface-variant hover:text-brand-orange transition-colors duration-state-change">Riwayat Pemesanan</a>
+            <span class="material-symbols-outlined text-[15px] text-brand-orange/80" aria-hidden="true">chevron_right</span>
+            <span class="text-pure-white font-mono font-semibold">{{ $booking->kode_booking }}</span>
           </nav>
 
-          <a href="{{ route('pelanggan.pemesanan.index') }}" class="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pure-white/10 hover:bg-pure-white/20 border border-pure-white/20 text-pure-white font-label text-label-sm transition-all duration-state-change active:scale-[0.98]">
-            <span class="material-symbols-outlined text-title-md text-brand-orange transition-transform duration-state-change group-hover:-translate-x-0.5" aria-hidden="true">arrow_back</span>
+          <a href="{{ route('pelanggan.pemesanan.index') }}" class="group hero-cta-pill focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange">
+            <span class="hero-cta-icon">
+              <span class="material-symbols-outlined text-[18px] transition-transform duration-state-change group-hover:-translate-x-0.5" aria-hidden="true">arrow_back</span>
+            </span>
             <span>Kembali ke Riwayat</span>
           </a>
         </div>

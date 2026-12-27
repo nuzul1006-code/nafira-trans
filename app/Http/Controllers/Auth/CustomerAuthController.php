@@ -44,6 +44,12 @@ class CustomerAuthController extends Controller
                 ->onlyInput('email');
         }
 
+        if ($user && $user->isStaff()) {
+            return back()
+                ->withErrors(['email' => 'Akun staf (' . $user->role . ') tidak dapat masuk melalui portal pelanggan. Silakan gunakan halaman Masuk Portal Staf.'])
+                ->onlyInput('email');
+        }
+
         if (! Auth::attempt(['email' => $email, 'password' => $credentials['password']], $request->boolean('remember'))) {
             return back()
                 ->withErrors(['email' => 'Email atau kata sandi yang Anda masukkan salah.'])
@@ -165,6 +171,11 @@ class CustomerAuthController extends Controller
             if (! $user->is_active) {
                 return redirect()->route('login')
                     ->withErrors(['email' => 'Akun Google ini sedang dinonaktifkan dan tidak dapat digunakan.']);
+            }
+
+            if ($user->isStaff()) {
+                return redirect()->route('login')
+                    ->withErrors(['email' => 'Akun staf (' . $user->role . ') tidak dapat masuk melalui portal pelanggan atau Google. Silakan gunakan halaman Masuk Portal Staf.']);
             }
 
             if (! $user->google_id) {

@@ -11,13 +11,14 @@
 
 @section('content')
   <div class="min-h-screen flex flex-col">
-    <header class="bg-charcoal text-pure-white border-b border-pure-white/10">
-      <div class="max-w-6xl mx-auto px-page-margin py-4 flex items-center justify-between gap-4">
-        <a href="{{ route('home') }}">
+    <header data-glass-nav class="nav-dark-minimal text-pure-white sticky top-0 z-40">
+      <div class="max-w-6xl mx-auto px-page-margin py-3.5 flex items-center justify-between gap-4">
+        <a href="{{ route('home') }}" class="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-xl">
           <x-brand-badge subtitle="LIVE TRACKING PERJALANAN" size="sm" />
         </a>
-        <a href="{{ route('home') }}" class="px-4 py-2 rounded-full bg-pure-white/10 hover:bg-pure-white/20 border border-pure-white/20 font-label text-label-sm text-pure-white transition-colors duration-state-change">
-          Beranda Nafira Trans
+        <a href="{{ route('home') }}" class="nav-link-minimal inline-flex items-center gap-1.5 font-label text-label-sm px-3.5 py-2 rounded-lg">
+          <span class="material-symbols-outlined text-[18px] text-brand-orange" aria-hidden="true">home</span>
+          <span>Beranda Nafira Trans</span>
         </a>
       </div>
     </header>
